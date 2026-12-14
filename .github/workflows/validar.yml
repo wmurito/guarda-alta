@@ -8,7 +8,16 @@ jobs:
   validar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # O repositório usa o formato SHA-256 do Git, que o actions/checkout não suporta.
+      # Por isso o código é baixado com git clone direto.
+      - name: Baixar o código
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.head_ref || github.ref_name }}
+        run: |
+          git clone --depth 1 --branch "$REF" "https://x-access-token:${TOKEN}@github.com/${REPO}.git" .
+          git log --oneline -1
       - name: Baixar Godot 4.4.1
         run: |
           curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip

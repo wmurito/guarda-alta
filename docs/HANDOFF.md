@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — GPT-6 Astra (T-002)
+
+Entregas de bike em REVISAR na branch `gpt/T-002-entrega-bike`. Quatro pedidos de seis segundos, ↑/↓ mudam de faixa e → acelera. Rotas, prazos e ganhos ficam em `data/balance.json`. A gorjeta usa o ganho de dinheiro padrão da atividade.
+
+Godot 4.4.1, 86/86 verificações e retorno ao hub confirmados sem janela. Validação com ./tools/validate.sh aprovada. Claude revisa o PR e Gemini testa a jogabilidade em janela.
+
 ## 2026-12-13 — Claude (fluxo manual)
 
 - Orquestração automática removida a pedido do Murito: ele distribui as tarefas manualmente.

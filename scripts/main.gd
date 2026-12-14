@@ -2,6 +2,7 @@ extends Control
 ## Hub do dia: HUD, local atual, atividades disponíveis e transição para os minigames.
 
 const MINIGAMES := {
+	"entrega_bike": preload("res://scripts/minigames/entrega_bike.gd"),
 	"ritmo": preload("res://scripts/minigames/ritmo.gd"),
 	"combo": preload("res://scripts/minigames/combo.gd"),
 }

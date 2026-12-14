@@ -5,6 +5,7 @@
     "escala": 2,
     "animacoes": {
       "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 4, "loop": true},
+      "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true},
       "sovar": {"arquivo": "sovar.png", "quadros": 8, "fps": 8, "loop": true},
       "pedalar": {"arquivo": "pedalar.png", "quadros": 8, "fps": 12, "loop": true},
       "atender": {"arquivo": "atender.png", "quadros": 6, "fps": 6, "loop": true},

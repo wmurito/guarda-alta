@@ -2,6 +2,13 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — Claude (orquestração automática)
+
+- Orquestração pelo GitHub criada: issues + labels + workflows (ver `docs/agentes/ORQUESTRACAO.md`).
+- Pendente do Murito: cadastrar secrets (`CLAUDE_CODE_OAUTH_TOKEN`, `GEMINI_API_KEY`, `AGENTES_PAT`),
+  variáveis (`GEMINI_MODEL`, `ORQUESTRACAO_ATIVA=true`), configurar o ambiente do Codex e rodar
+  "Configurar agentes (rodar uma vez)".
+
 ## 2026-12-13 — Claude (sessão inicial)
 
 **Estado:** protótipo graybox do dia funcionando (T-001 em REVISAR). Validação verde em Godot 4.4.1.

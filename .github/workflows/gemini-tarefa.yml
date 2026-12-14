@@ -1,0 +1,81 @@
+# Gemini 4 Neon executa tarefas do seu papel (balanceamento, testes) e abre um PR.
+# O Gemini devolve os arquivos alterados num formato fixo; o workflow aplica, valida e abre o PR.
+# Por mexer em números de design, esses PRs sempre esperam o OK do Murito.
+name: "Gemini: executar tarefa"
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  executar:
+    if: vars.ORQUESTRACAO_ATIVA == 'true' && github.event.label.name == 'despachar:gemini'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.AGENTES_PAT }}
+      REPO: ${{ github.repository }}
+      NUM: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.AGENTES_PAT }}
+
+      - name: Montar contexto
+        id: prep
+        run: |
+          gh issue edit "$NUM" --repo "$REPO" --remove-label "despachar:gemini"
+          {
+            echo "prompt<<FIM_DO_PROMPT_GA"
+            echo "Você é o Gemini 4 Neon (testes, validação e balanceamento) do jogo Guarda Alta."
+            echo; echo "## AGENTS.md"; cat AGENTS.md
+            echo; echo "## GEMINI.md"; cat GEMINI.md
+            echo; echo "## Tarefa (issue #$NUM)"; gh issue view "$NUM" --repo "$REPO" --json title,body -q '.title + "\n\n" + .body'
+            echo; echo "## data/balance.json"; cat data/balance.json
+            echo; echo "## scripts/core/progressao.gd"; cat scripts/core/progressao.gd
+            echo
+            echo "## Formato de resposta obrigatório"
+            echo "Para cada arquivo que você alterar (somente dentro de data/ ou docs/), escreva:"
+            echo "=== ARQUIVO: caminho/relativo ==="
+            echo "(conteúdo completo do arquivo)"
+            echo "=== FIM ==="
+            echo "Depois, um relatório curto entre as linhas === RELATORIO === e === FIM ===."
+            echo "FIM_DO_PROMPT_GA"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Executar com o Gemini
+        id: gemini
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_MODEL }}
+          prompt: ${{ steps.prep.outputs.prompt }}
+
+      - name: Aplicar arquivos, validar e abrir PR
+        env:
+          RESPOSTA: ${{ steps.gemini.outputs.summary }}
+        run: |
+          printf '%s' "$RESPOSTA" > /tmp/resposta.txt
+          python3 tools/aplicar_resposta.py /tmp/resposta.txt /tmp/relatorio.md
+          git checkout -b "gemini/issue-$NUM"
+          git add data docs
+          if git diff --cached --quiet; then
+            gh issue comment "$NUM" --repo "$REPO" --body-file /tmp/relatorio.md
+            gh issue edit "$NUM" --repo "$REPO" --add-label "precisa-murito"
+            exit 0
+          fi
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip
+          unzip -q godot.zip && chmod +x Godot_v4.4.1-stable_linux.x86_64 && rm godot.zip
+          GODOT=./Godot_v4.4.1-stable_linux.x86_64 ./tools/validate.sh | tail -5 >> /tmp/relatorio.md || true
+          git -c user.name="Gemini 4 Neon" -c user.email="gemini@guarda-alta.local" commit -m "Gemini: issue #$NUM"
+          git push -u origin "gemini/issue-$NUM"
+          gh pr create --repo "$REPO" --base master --head "gemini/issue-$NUM" \
+            --title "Gemini: $(gh issue view "$NUM" --repo "$REPO" --json title -q .title)" \
+            --body "$(printf 'Closes #%s\n\n' "$NUM"; cat /tmp/relatorio.md)" --label "precisa-murito"
+          gh issue edit "$NUM" --repo "$REPO" --remove-label "status:fazendo" --add-label "status:revisar"

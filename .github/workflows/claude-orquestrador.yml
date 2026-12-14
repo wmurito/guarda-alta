@@ -1,0 +1,68 @@
+# Claude como orquestrador: decide a próxima tarefa e despacha para o agente certo.
+# Roda quando uma issue fecha (tarefa concluída), uma vez por dia e sob demanda.
+name: "Claude: orquestrador"
+
+on:
+  issues:
+    types: [closed]
+  schedule:
+    - cron: "47 11 * * *" # 08:47 em Brasília
+  workflow_dispatch:
+
+concurrency:
+  group: orquestrador
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+  id-token: write
+
+jobs:
+  orquestrar:
+    if: vars.ORQUESTRACAO_ATIVA == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ secrets.AGENTES_PAT }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.AGENTES_PAT }}
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(gh issue:*),Bash(gh pr list:*),Bash(gh label:*),Bash(git status),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git pull:*),Bash(ls:*),Bash(cat:*)"
+          prompt: |
+            Você é o Claude, orquestrador do projeto Guarda Alta. Siga o CLAUDE.md e o AGENTS.md.
+            O quadro oficial são as issues do GitHub com labels (veja docs/agentes/ORQUESTRACAO.md).
+
+            Faça, nesta ordem:
+
+            1. Leia docs/HANDOFF.md, docs/GDD.md e o estado das issues:
+               `gh issue list --state all --limit 100 --json number,title,state,labels`.
+            2. Se alguma issue tem label `precisa-murito`, não mexa nela.
+            3. Despacho, respeitando dependências ("Depende de" no corpo da issue: só despache se
+               as issues citadas estiverem fechadas):
+               - Se NÃO existe issue aberta com `agente:gpt` e `status:fazendo`, escolha a próxima
+                 `agente:gpt` + `status:a-fazer` (menor número) e troque o label para `status:fazendo`
+                 e adicione `despachar:gpt`.
+               - Se NÃO existe issue aberta com `agente:claude` e `status:fazendo`, faça o mesmo para a
+                 próxima `agente:claude` + `status:a-fazer`, usando `despachar:claude`.
+               - Issues `agente:gemini` + `status:a-fazer`: adicione `despachar:gemini` (no máximo uma).
+            4. Se não restar nenhuma issue `status:a-fazer` aberta, planeje o próximo sprint seguindo
+               .claude/commands/planejar-sprint.md: crie de 5 a 8 issues novas com os labels
+               `agente:<papel>` e `status:a-fazer`, no formato de docs/tarefas/MODELO.md, sem depender
+               de mudanças de design não aprovadas. Mencione @${{ github.repository_owner }} numa issue
+               "Sprint N planejado" pedindo aprovação, com label `precisa-murito`, e NÃO despache as
+               tarefas novas até essa issue ser fechada.
+            5. Atualize docs/tarefas/BOARD.md para refletir as issues (número, título, papel, status)
+               e acrescente no topo de docs/HANDOFF.md uma entrada curta com data, o que foi concluído
+               e o que foi despachado. Faça commit "orquestrador: atualiza quadro e handoff" e push na master.
+
+            Seja conciso nos comentários. Nunca altere código de jogo.

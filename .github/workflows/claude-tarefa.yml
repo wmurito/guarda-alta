@@ -1,0 +1,49 @@
+# Claude executa tarefas do seu papel (história, lore, diálogos) e abre um PR.
+name: "Claude: executar tarefa"
+
+on:
+  issues:
+    types: [labeled]
+
+concurrency:
+  group: claude-tarefa-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  executar:
+    if: vars.ORQUESTRACAO_ATIVA == 'true' && github.event.label.name == 'despachar:claude'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ secrets.AGENTES_PAT }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.AGENTES_PAT }}
+          claude_args: >-
+            --max-turns 60
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(gh issue:*),Bash(gh pr create:*),Bash(git:*),Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*)"
+          prompt: |
+            Você é o Claude, dono da história, lore e diálogos do Guarda Alta. Siga o CLAUDE.md e o AGENTS.md.
+
+            Tarefa: issue #${{ github.event.issue.number }} — "${{ github.event.issue.title }}".
+            Leia a issue completa com `gh issue view ${{ github.event.issue.number }}`.
+
+            1. Remova o label `despachar:claude` da issue.
+            2. Crie a branch `claude/issue-${{ github.event.issue.number }}`.
+            3. Execute a tarefa em docs/lore/ e/ou data/dialogos/, 100% original e coerente com docs/GDD.md.
+               Diálogos: JSON válido, falas de até 90 caracteres. Valide os JSON com
+               `python3 -m json.tool <arquivo>`.
+            4. Commit "T: <resumo> (#${{ github.event.issue.number }})", push e abra um PR para a master com
+               `Closes #${{ github.event.issue.number }}` na descrição e um resumo do que foi escrito.
+            5. Troque o label da issue de `status:fazendo` para `status:revisar`.
+            Não altere código de jogo.

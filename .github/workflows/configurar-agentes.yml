@@ -1,0 +1,36 @@
+# Rode UMA vez (Actions > "Configurar agentes" > Run workflow) depois de cadastrar os secrets.
+# Cria os labels, transforma as fichas de docs/tarefas em issues e dá a partida no orquestrador.
+name: "Configurar agentes (rodar uma vez)"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.AGENTES_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir secrets e variáveis
+        env:
+          CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI: ${{ secrets.GEMINI_API_KEY }}
+          PAT: ${{ secrets.AGENTES_PAT }}
+          ATIVA: ${{ vars.ORQUESTRACAO_ATIVA }}
+        run: |
+          falta=0
+          [ -n "$CLAUDE" ] || { echo "Falta o secret CLAUDE_CODE_OAUTH_TOKEN"; falta=1; }
+          [ -n "$GEMINI" ] || { echo "Falta o secret GEMINI_API_KEY"; falta=1; }
+          [ -n "$PAT" ] || { echo "Falta o secret AGENTES_PAT"; falta=1; }
+          [ "$ATIVA" = "true" ] || { echo "Defina a variável ORQUESTRACAO_ATIVA = true"; falta=1; }
+          exit $falta
+      - name: Criar labels e issues
+        run: python3 tools/criar_issues.py "${{ github.repository }}"
+      - name: Dar a partida no orquestrador
+        run: gh workflow run claude-orquestrador.yml --repo "${{ github.repository }}"

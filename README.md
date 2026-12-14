@@ -21,6 +21,9 @@ tools\validate.ps1         # Windows (defina $env:GODOT com o caminho do Godot *
 
 ## Trabalhando com agentes de IA
 
+Os agentes trabalham sozinhos via GitHub Actions: veja [`docs/agentes/ORQUESTRACAO.md`](docs/agentes/ORQUESTRACAO.md).
+
+
 - Regras para todos os agentes: [`AGENTS.md`](AGENTS.md) (lido por Codex e Antigravity).
 - Claude (história, lore e orquestração): [`CLAUDE.md`](CLAUDE.md) + comandos em `.claude/commands/`.
 - Gemini 4 Neon no Antigravity (testes e validação): [`GEMINI.md`](GEMINI.md) + workflows em `.agents/workflows/`.

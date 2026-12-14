@@ -58,17 +58,22 @@ janela. Tarefa só está pronta com **0 testes falhando e 0 erros de script**.
 
 ## Fluxo entre agentes (orquestração)
 
-1. O quadro fica em `docs/tarefas/BOARD.md`. Cada tarefa tem uma ficha `docs/tarefas/T-XXX.md`.
-2. Pegue apenas tarefas com status `A FAZER` atribuídas ao seu papel (ou `qualquer`).
-3. Ao começar: mude o status para `FAZENDO`, crie a branch `<agente>/T-XXX-resumo`
-   (ex.: `gpt/T-002-entrega-bike`).
-4. Ao terminar: rode a validação, faça commit com mensagem `T-XXX: descrição`, mude o status
-   para `REVISAR` e escreva no fim da ficha o que fez, o que testou e o que ficou pendente.
-5. **Quem revisa é sempre um agente diferente de quem fez.** Aprovado → `FEITO` e merge na `master`.
-   Reprovado → volta para `A FAZER` com os apontamentos na ficha.
-6. Ao fim de cada sessão, atualize `docs/HANDOFF.md` (estado atual, decisões, próximos passos).
+O fluxo é **automático**, pelo GitHub (detalhes em `docs/agentes/ORQUESTRACAO.md`):
+
+1. O quadro oficial são as **issues** com labels `agente:*` e `status:*`. O `docs/tarefas/BOARD.md`
+   é um espelho mantido pelo orquestrador.
+2. O Claude (orquestrador) despacha uma tarefa por agente com o label `despachar:<agente>`.
+3. Cada agente trabalha numa branch `<agente>/issue-N` e abre um PR para a `master` com
+   `Closes #N` na descrição, explicando o que fez, como testou e o que ficou pendente.
+4. Todo PR passa por `tools/validate.sh` e pela revisão do Gemini 4 Neon. Aprovado → merge automático.
+   Reprovado → o autor corrige na mesma branch (até 3 rodadas; depois, label `precisa-murito`).
+5. **Quem revisa é sempre um agente diferente de quem fez.** PRs do próprio Gemini esperam o Murito.
+6. O orquestrador atualiza `docs/HANDOFF.md` a cada ciclo.
 7. Nunca dois agentes na mesma tarefa ou nos mesmos arquivos ao mesmo tempo.
-8. Decisões de design que mudam o GDD: proponha na ficha e espere o OK do Murito (dono do projeto).
+8. Decisões de design que mudam o GDD: proponha no PR ou na issue, com label `precisa-murito`.
+9. Nunca mexa em issues ou PRs com `precisa-murito` sem instrução do Murito.
+
+Trabalho manual (fora da automação) segue as mesmas regras: issue, branch, validação, PR.
 
 ## Papéis
 

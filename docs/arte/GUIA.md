@@ -122,7 +122,8 @@ Hoje cada fundo contém a cena completa. Quando houver arte separada, exporte ca
 | `hub_academia` | Menu de treino | 640 × 360 | fundo |
 | `hub_noite` | Menu da noite | 640 × 360 | fundo |
 | `quadra` | Noite de lutas | 640 × 360 | fundo |
-| `quarto` | A véspera | 640 × 360 | fundo provisório |
+| `quarto` | Casa do Davi e a véspera | 640 × 360 | fundo |
+| `oficina` | Oficina do Marcão | 640 × 360 | fundo |
 
 - Mantenha `fundo.png` opaco. Use transparência em `meio.png` e `frente.png`. O jogo aplica filtro
   `nearest` e escurece os menus para facilitar a leitura.
@@ -140,5 +141,5 @@ Hoje cada fundo contém a cena completa. Quando houver arte separada, exporte ca
 Escala dos personagens nos cenários: 2× (o Davi fica com cerca de 150 px de altura na tela).
 Fichas de referência dos personagens e variações dos cenários: `docs/arte/referencias/`.
 
-Pendências de arte: quarto do Davi e oficina do Marcão; Dona Cida e Jaguar; finalizar `meio` e `frente`;
+Pendências de arte: Davi andando e mapa do bairro (T-023); finalizar `meio` e `frente`;
 retocar a emenda da rua (o carro fica semitransparente no ponto de junção).

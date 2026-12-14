@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5iphb50ydgjh"
-path="res://.godot/imported/davi.jpg-28269e1299848f32cad25da9ca4885ee.ctex"
+uid="uid://twg0m52dw78k"
+path="res://.godot/imported/fundo.png-4e53a1b99ce1b011ad69759b32f10920.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/arte/referencias/davi.jpg"
-dest_files=["res://.godot/imported/davi.jpg-28269e1299848f32cad25da9ca4885ee.ctex"]
+source_file="res://assets/cenarios/oficina/fundo.png"
+dest_files=["res://.godot/imported/fundo.png-4e53a1b99ce1b011ad69759b32f10920.ctex"]
 
 [params]
 

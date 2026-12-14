@@ -17,9 +17,9 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-006](T-006.md) | Sparring simplificado | gpt | T-011 | A FAZER |
 | [T-007](T-007.md) | Diálogos do Arco 1, cenas 1 a 4 (dados) | claude | — | A FAZER |
 | [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | FEITO |
-| [T-009](T-009.md) | Estado da padaria e consequências | gpt | — | REVISAR |
-| [T-010](T-010.md) | Trabalho na padaria vira cenas com limite por dia | gpt | T-009 | REVISAR |
-| [T-011](T-011.md) | Treino com golpes no tempo certo (saco e corda) | gpt | — | REVISAR |
+| [T-009](T-009.md) | Estado da padaria e consequências | gpt | — | FEITO |
+| [T-010](T-010.md) | Trabalho na padaria vira cenas com limite por dia | gpt | T-009 | FEITO |
+| [T-011](T-011.md) | Treino com golpes no tempo certo (saco e corda) | gpt | — | FEITO |
 | [T-012](T-012.md) | Textos das cenas de trabalho e dos eventos da padaria | claude | — | FEITO |
 | [T-013](T-013.md) | Manopla no formato de golpes no tempo certo | gpt | T-011 | A FAZER |
 

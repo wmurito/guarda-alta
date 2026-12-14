@@ -95,9 +95,3 @@ cada personagem com o jeito de falar descrito aqui.
 - **Estilo:** avança sem parar, bate forte e cansa rápido.
 - **Papel:** primeiro adversário e primeira vitória (ou primeira lição) do Davi.
 - **Depois do Arco 1 [PROPOSTA]:** passa a respeitar o Davi e aparece como torcedor nos torneios.
-
----
-
-## Questão em aberto
-
-- Quem é a personagem que "não sai de casa para trabalhar"? Aguardando o Murito para ajustar a ficha.

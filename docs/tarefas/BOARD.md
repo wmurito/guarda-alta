@@ -21,6 +21,6 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-010](T-010.md) | Trabalho na padaria vira cenas com limite por dia | gpt | T-009 | FEITO |
 | [T-011](T-011.md) | Treino com golpes no tempo certo (saco e corda) | gpt | — | FEITO |
 | [T-012](T-012.md) | Textos das cenas de trabalho e dos eventos da padaria | claude | — | FEITO |
-| [T-013](T-013.md) | Manopla no formato de golpes no tempo certo | gpt | T-011 | A FAZER |
+| [T-013](T-013.md) | Manopla no formato de golpes no tempo certo | gpt | T-011 | REVISAR |
 
 Ordem sugerida para o GPT: T-009 → T-010 → T-011 → T-013 → T-005 → T-006.

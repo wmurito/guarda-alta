@@ -57,7 +57,7 @@ func _teste_balance_valido() -> void:
 	_checar(not _balance.is_empty(), "balance.json carrega como dicionário")
 	for id in _balance.get("atividades", {}).keys():
 		var ativ: Dictionary = _balance["atividades"][id]
-		for campo in ["nome", "lugar", "minigame", "minutos", "atributos"]:
+		for campo in ["nome", "lugar", "minutos", "atributos"]:
 			_checar(ativ.has(campo), "atividade '%s' tem o campo '%s'" % [id, campo])
 
 
@@ -156,48 +156,12 @@ func _teste_salvar_e_carregar() -> void:
 
 
 func _teste_manopla() -> void:
-	const Treino := preload("res://scripts/core/treino_manopla.gd")
+	preload("res://tests/teste_manopla.gd").new().executar(_balance, _checar)
 	var p := _nova()
 	p.pular_para_proximo_periodo()
 	_checar("manopla" in p.atividades_disponiveis(), "manopla na academia")
 	var ganhos: Dictionary = p.aplicar_atividade("manopla", 1.0).ganhos
 	_checar(ganhos.tecnica > 0 and ganhos.velocidade > 0, "manopla treina técnica e velocidade")
-
-	var config: Dictionary = _balance.atividades.manopla.minigame_config.duplicate(true)
-	config.golpes = 4
-	config.janela_inicial = 1.0
-	config.reducao_por_acerto = 0.3
-	config.janela_minima = 0.5
-	var treino := Treino.new(config)
-	treino.responder("jab")
-	_checar(treino.tentativas == 0, "ignora golpe antes da chamada")
-	treino.avancar(treino.restante)
-	treino.avancar(0.99)
-	treino.responder(treino.golpe)
-	treino.responder(treino.golpe)
-	_checar(treino.acertos == 1 and is_equal_approx(treino.janela, 0.7), "acerto reduz janela uma vez")
-	treino.avancar(treino.restante)
-	treino.responder("direto" if treino.golpe == "jab" else "jab")
-	_checar(treino.resultado == "erro" and treino.janela == 1.0, "erro restaura janela")
-	treino.avancar(treino.restante)
-	treino.responder(treino.golpe)
-	treino.avancar(treino.restante)
-	treino.avancar(treino.janela)
-	treino.responder(treino.golpe)
-	_checar(treino.resultado == "lento" and treino.janela == 1.0, "prazo esgotado restaura janela")
-	treino.avancar(treino.restante)
-	treino.responder(treino.golpe)
-	treino.avancar(treino.restante)
-	treino.responder(treino.golpe)
-	_checar(treino.tentativas == 4 and treino.pontuacao() == 0.5, "placar final imutável")
-
-	var perfeito := Treino.new(config)
-	for i in perfeito.total:
-		perfeito.avancar(perfeito.restante)
-		perfeito.responder(perfeito.golpe)
-	_checar(perfeito.janela == 0.5 and perfeito.pontuacao() == 1.0, "janela mínima e nota máxima")
-	_checar(perfeito.resultado == "acerto_perfeito", "acerto na janela mínima usa fala especial")
-
 
 func _teste_padaria() -> void:
 	preload("res://tests/teste_padaria.gd").new().executar(_balance.padaria, _checar)

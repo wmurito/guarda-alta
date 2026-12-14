@@ -22,6 +22,16 @@ func _init(progresso: Progressao, treino: String) -> void:
 	intervalo = float(dados.intervalo)
 	total = int(dados.repeticoes)
 	_sequencia = dados.sequencia
+	if dados.get("embaralhar", false):
+		var bloco := _sequencia.duplicate()
+		_sequencia = []
+		while _sequencia.size() < total:
+			bloco.shuffle()
+			_sequencia.append_array(bloco)
+
+
+func nota() -> String:
+	return _p.nota(pontuacao())
 
 
 func janela() -> float:

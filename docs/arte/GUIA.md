@@ -121,7 +121,8 @@ Hoje cada fundo contém a cena completa. Quando houver arte separada, exporte ca
 | `hub_padaria` | Menu da manhã | 640 × 360 | fundo |
 | `hub_academia` | Menu de treino | 640 × 360 | fundo |
 | `hub_noite` | Menu da noite | 640 × 360 | fundo |
-| `quadra` | Reserva para a noite de lutas | 640 × 360 | fundo |
+| `quadra` | Noite de lutas | 640 × 360 | fundo |
+| `quarto` | A véspera | 640 × 360 | fundo provisório |
 
 - Mantenha `fundo.png` opaco. Use transparência em `meio.png` e `frente.png`. O jogo aplica filtro
   `nearest` e escurece os menus para facilitar a leitura.

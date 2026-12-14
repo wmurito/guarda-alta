@@ -1,0 +1,6 @@
+.godot/
+export/
+*.tmp
+.DS_Store
+Thumbs.db
+Godot_v*

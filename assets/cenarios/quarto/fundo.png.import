@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1oduwqdgcci4"
-path="res://.godot/imported/revisao_t015_camadas.png-0b9f0bf7ddf69a06e8de6fad0f3d434f.ctex"
+uid="uid://d0qf4ep8gvom8"
+path="res://.godot/imported/fundo.png-2ab65b890770f609fa1569e857d09e27.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://docs/arte/referencias/revisao_t015_camadas.png"
-dest_files=["res://.godot/imported/revisao_t015_camadas.png-0b9f0bf7ddf69a06e8de6fad0f3d434f.ctex"]
+source_file="res://assets/cenarios/quarto/fundo.png"
+dest_files=["res://.godot/imported/fundo.png-2ab65b890770f609fa1569e857d09e27.ctex"]
 
 [params]
 

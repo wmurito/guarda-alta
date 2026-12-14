@@ -61,5 +61,23 @@
     "camadas": [
       {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
     ]
+  },
+  "oficina": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#3a2f45",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
+  },
+  "quarto": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#3d2c45",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
   }
 }

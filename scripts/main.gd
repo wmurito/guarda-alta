@@ -2,10 +2,9 @@ extends Control
 ## Hub do dia: HUD, local atual, atividades disponíveis e transição para os minigames.
 
 const CenaTrabalho := preload("res://scripts/cenas/cena_trabalho.gd")
+const CenaTreino := preload("res://scripts/cenas/cena_treino.gd")
 const MINIGAMES := {
 	"manopla": preload("res://scripts/minigames/manopla.gd"),
-	"ritmo": preload("res://scripts/minigames/ritmo.gd"),
-	"combo": preload("res://scripts/minigames/combo.gd"),
 }
 const TITULOS_LOCAL := {
 	"padaria": "Padaria da Vó Zilda",
@@ -23,6 +22,8 @@ const AVISO_PERIODO := {
 }
 
 var _hub: VBoxContainer
+var _menu: VBoxContainer
+var _treino: CenaTreino
 var _hud: Label
 var _hud_padaria: Label
 var _resumo: VBoxContainer
@@ -46,7 +47,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _minigame != null or _resumo != null:
+	if _treino != null or _minigame != null or _resumo != null:
 		return  # O relógio para durante os minigames; a atividade soma seu tempo ao terminar.
 	if GameState.p.avancar_tempo(delta):
 		_verificar_periodo()
@@ -84,13 +85,15 @@ func _montar_ui() -> void:
 	_mensagem = _novo_label(12)
 	_mensagem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hub.add_child(_hud)
-	_hub.add_child(_atributos)
-	_hub.add_child(_hud_padaria)
-	_hub.add_child(HSeparator.new())
-	_hub.add_child(_local)
-	_hub.add_child(_botoes)
-	_hub.add_child(HSeparator.new())
-	_hub.add_child(_mensagem)
+	_menu = VBoxContainer.new()
+	_hub.add_child(_menu)
+	_menu.add_child(_atributos)
+	_menu.add_child(_hud_padaria)
+	_menu.add_child(HSeparator.new())
+	_menu.add_child(_local)
+	_menu.add_child(_botoes)
+	_menu.add_child(HSeparator.new())
+	_menu.add_child(_mensagem)
 
 
 func _novo_label(tamanho: int) -> Label:
@@ -123,7 +126,7 @@ func _atualizar() -> void:
 
 
 func _focar_atividade() -> void:
-	if not _hub.visible:
+	if not _menu.is_visible_in_tree():
 		return
 	for botao in _botoes.get_children():
 		if not botao.is_queued_for_deletion() and not botao.disabled:
@@ -154,9 +157,16 @@ func _verificar_periodo() -> void:
 
 
 func _iniciar_atividade(id: String) -> void:
-	if not _hub.visible or GameState.p.limite_atingido(id):
+	if not _menu.is_visible_in_tree() or GameState.p.limite_atingido(id):
 		return
 	var ativ: Dictionary = GameState.balance["atividades"][id]
+	if ativ.has("treino"):
+		_menu.hide()
+		_treino = CenaTreino.new()
+		_treino.configurar(GameState.p, id)
+		_treino.finished.connect(_encerrar_treino.bind(id))
+		_hub.add_child(_treino)
+		return
 	if ativ.has("atributo_trabalho"):
 		var cena := CenaTrabalho.new()
 		cena.configurar(id, GameState.p.qualidade_trabalho(id), GameState.balance.trabalho)
@@ -171,6 +181,13 @@ func _iniciar_atividade(id: String) -> void:
 	jogo.configurar(ativ.get("minigame_config", {}), String(ativ["nome"]))
 	jogo.finished.connect(_ao_terminar_minigame)
 	_abrir_cena(jogo, id)
+
+
+func _encerrar_treino(score: float, id: String) -> void:
+	_treino.queue_free()
+	_treino = null
+	_menu.show()
+	_concluir_atividade(id, score)
 
 
 func _abrir_cena(jogo: Control, id: String) -> void:
@@ -190,19 +207,24 @@ func _ao_terminar_minigame(score: float = 0.5) -> void:
 
 func _concluir_atividade(id: String, score: float) -> void:
 	var r := GameState.aplicar_atividade(id, score)
+	if r.is_empty():
+		return
 	var texto := String(r["nome"])
-	if r["nota"] != "-":
+	if r.qualidade != "":
+		texto += "  —  qualidade " + ("média" if r.qualidade == "media" else String(r.qualidade))
+	elif r["nota"] != "-":
 		texto += "  —  nota %s (x%.2f)" % [r["nota"], float(r["multiplicador"])]
 	var ganhos: Dictionary = r["ganhos"]
 	for attr in ganhos.keys():
 		texto += "  +%.1f %s" % [float(ganhos[attr]), attr]
 	if int(r["dinheiro"]) != 0:
 		texto += "  %+d R$" % int(r["dinheiro"])
-	_mensagem.text = texto
 	if GameState.p.dia_acabou():
 		_fim_do_dia(texto + "\nDavi vai dormir.")
 		return
+	var antes := _periodo
 	_verificar_periodo()
+	_mensagem.text = texto if antes == _periodo else texto + "\n" + _mensagem.text
 	_atualizar()
 
 

@@ -26,9 +26,7 @@ func configurar(id: String, qualidade: String, config: Dictionary) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if _encerrada or not evento is InputEventKey or not evento.pressed or evento.echo:
-		return
-	if evento.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+	if not _encerrada and evento.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		_terminar()
 

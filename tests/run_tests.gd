@@ -4,8 +4,6 @@ extends SceneTree
 ## Sai com código 0 se tudo passar e 1 se algum teste falhar.
 
 const ProgressaoScript := preload("res://scripts/core/progressao.gd")
-const RitmoScript := preload("res://scripts/minigames/ritmo.gd")
-const ComboScript := preload("res://scripts/minigames/combo.gd")
 
 var _falhas: int = 0
 var _total: int = 0
@@ -28,8 +26,7 @@ func _init() -> void:
 		_teste_virar_dia_decai_nao_treinados,
 		_teste_pular_periodo,
 		_teste_salvar_e_carregar,
-		_teste_minigame_ritmo_perfeito,
-		_teste_minigame_combo_score,
+		_teste_timing,
 	]
 	for teste in testes:
 		teste.call()
@@ -158,29 +155,6 @@ func _teste_salvar_e_carregar() -> void:
 	_checar(is_equal_approx(float(copia.atributos["forca"]), float(p.atributos["forca"])), "save preserva atributos")
 
 
-func _teste_minigame_ritmo_perfeito() -> void:
-	var jogo = RitmoScript.new()
-	jogo.configurar({"batidas": 3, "velocidade": 1.0, "zona": 0.2}, "Teste")
-	var resultado := [-1.0]
-	jogo.finished.connect(func(s: float) -> void: resultado[0] = s)
-	for i in 3:
-		jogo._pos = 0.5
-		jogo.bater()
-	_checar(is_equal_approx(resultado[0], 1.0), "ritmo: três batidas no centro dão score 1.0")
-	jogo.free()
-
-
-func _teste_minigame_combo_score() -> void:
-	var jogo = ComboScript.new()
-	jogo.configurar({"golpes": 2, "janela": 1.0}, "Teste")
-	var resultado := [-1.0]
-	jogo.finished.connect(func(s: float) -> void: resultado[0] = s)
-	jogo.registrar(1.0, "Boa!")
-	jogo.registrar(0.0, "Errou!")
-	_checar(is_equal_approx(resultado[0], 0.5), "combo: um acerto e um erro dão score 0.5")
-	jogo.free()
-
-
 func _teste_manopla() -> void:
 	const Treino := preload("res://scripts/core/treino_manopla.gd")
 	var p := _nova()
@@ -231,3 +205,7 @@ func _teste_padaria() -> void:
 
 func _teste_trabalho() -> void:
 	preload("res://tests/teste_trabalho.gd").new().executar(_balance, _checar)
+
+
+func _teste_timing() -> void:
+	preload("res://tests/teste_timing.gd").new().executar(_balance, _checar)

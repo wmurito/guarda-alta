@@ -7,9 +7,9 @@ Itens **[PROPOSTA]** esperam a aprovação do Murito.
 
 | Ano | Acontecimento |
 | --- | --- |
-| 1984 | Cida, aos 18 anos, faz a primeira luta de exibição; mulheres não podiam lutar oficialmente [PROPOSTA] |
 | 1986 | Vó Zilda abre a padaria na esquina da Vila Estrela |
-| 1991 | Cida encerra a carreira escondendo uma lesão no olho [PROPOSTA] |
+| 1996 | Cida, aos 18 anos, faz a primeira luta de exibição; o boxe feminino não tem espaço nem patrocínio |
+| 2006 | Cida encerra a carreira escondendo uma lesão no olho, sem nunca ter disputado um título [PROPOSTA] |
 | 2009 | Davi nasce e passa a ser criado pela avó [PROPOSTA] |
 | 2015 | Cida transforma a garagem na Academia Estrela, com o primeiro saco pago com ajuda da Vó Zilda [PROPOSTA] |
 | 2019 | Marcão faz a última luta profissional antes de uma pausa longa [PROPOSTA] |

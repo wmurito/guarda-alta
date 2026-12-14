@@ -114,7 +114,7 @@ As lutas são ativas, em pixel art e visão lateral: o jogador controla o Davi n
 | --- | --- | --- |
 | Davi | Protagonista | 17 anos, tímido, entregador da padaria da avó. Resistente sem saber, por causa do trabalho pesado. |
 | Vó Zilda | Família | Dona da padaria há 40 anos. Firme, bem-humorada, luta contra o SuperMax. |
-| Dona Cida | Treinadora | 60 anos, uma das primeiras boxeadoras do Brasil nos anos 80, proibida de lutar oficialmente. Treina na garagem que virou a Academia Estrela. Dura e econômica nos elogios. |
+| Dona Cida | Treinadora | 48 anos, ex-boxeadora dos anos 2000, quando o boxe feminino não tinha espaço nem título; nunca foi reconhecida. Treina na garagem que virou a Academia Estrela. Dura e econômica nos elogios. |
 | Marcão | Colega | Peso-pesado de 38 anos, mecânico, na última chance da carreira. O irmão mais velho do grupo. |
 | Bia | Colega | Promessa feminina da academia. Competitiva, provoca o Davi ("garoto do pão"), busca a seleção. |
 | Tuta | Colega | Perde quase sempre e nunca desiste. Alívio cômico e coração do grupo. |

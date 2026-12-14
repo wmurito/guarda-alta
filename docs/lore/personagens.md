@@ -33,9 +33,9 @@ cada personagem com o jeito de falar descrito aqui.
 ## Dona Cida
 
 - **Nome completo [PROPOSTA]:** Aparecida Nunes.
-- **Idade:** 60 anos.
-- **Quem é:** uma das primeiras boxeadoras do país, nos anos 80, quando mulher não podia lutar
-  oficialmente. Lutou em eventos clandestinos e exibições, nunca disputou um cinturão.
+- **Idade:** 48 anos (decisão do Murito, 2026-12-14).
+- **Quem é:** lutou nos anos 2000, quando o boxe feminino não tinha espaço, patrocínio nem título
+  de verdade. Lutou em exibições e eventos pequenos, nunca disputou um cinturão e nunca foi reconhecida.
   Hoje treina jovens do bairro na garagem que virou a Academia Estrela.
 - **Motivação:** formar o lutador que ela não pôde ser, sem repetir os erros de quem a treinou.
 - **Jeito de falar:** poucas palavras, ordens diretas, elogio raro. "Guarda alta." "De novo."

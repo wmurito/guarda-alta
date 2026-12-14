@@ -1,4 +1,5 @@
 {
+  "dialogo": {"caracteres_por_segundo": 36},
   "dia": {
     "inicio_minuto": 240,
     "academia_minuto": 1080,

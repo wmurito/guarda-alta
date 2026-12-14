@@ -5,8 +5,7 @@
     "chao": 300,
     "cor": "#84556a",
     "camadas": [
-      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0},
-      {"arquivo": "frente.png", "ordem": 1, "velocidade": 0}
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
     ]
   },
   "rua": {
@@ -15,9 +14,7 @@
     "chao": 300,
     "cor": "#ffae80",
     "camadas": [
-      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 105},
-      {"arquivo": "meio.png", "ordem": -1, "velocidade": 144},
-      {"arquivo": "frente.png", "ordem": 1, "velocidade": 180}
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 180}
     ]
   },
   "academia": {
@@ -26,8 +23,7 @@
     "chao": 300,
     "cor": "#44354b",
     "camadas": [
-      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0},
-      {"arquivo": "frente.png", "ordem": 1, "velocidade": 0}
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
     ]
   },
   "quadra": {

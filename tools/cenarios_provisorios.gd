@@ -1,5 +1,5 @@
 extends RefCounted
-## Cria apenas os arquivos que faltam. Nunca modifica a arte entregue.
+## Gera o conjunto de camadas somente se a cena ainda não tiver arte.
 
 var _imagem: Image
 
@@ -11,6 +11,8 @@ func gerar() -> bool:
 		if DirAccess.make_dir_recursive_absolute(pasta) != OK:
 			push_error("Não foi possível criar " + pasta)
 			return false
+		if tem_arte(DirAccess.get_files_at(pasta)):
+			continue
 		var dados: Dictionary = catalogo[id]
 		for camada in dados.camadas:
 			var caminho := pasta + String(camada.arquivo)
@@ -31,6 +33,13 @@ func gerar() -> bool:
 				return false
 			print(caminho)
 	return true
+
+
+static func tem_arte(arquivos: PackedStringArray) -> bool:
+	for arquivo in arquivos:
+		if arquivo.get_extension().to_lower() == "png":
+			return true
+	return false
 
 
 func _r(x: int, y: int, w: int, h: int, cor: String) -> void:

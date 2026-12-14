@@ -64,7 +64,7 @@ godot --headless --path . --script res://tools/gerar_placeholders.gd
 godot --headless --path . --import
 ```
 
-O gerador cria apenas os sprites e as camadas de cenário ausentes. A opção antiga `--substituir` foi desativada para proteger a arte entregue. Para refazer uma camada provisória, mova apenas o PNG correspondente para uma cópia de segurança e execute os comandos acima.
+O gerador cria sprites ausentes e cenários apenas em pastas sem nenhum PNG. Um único PNG já protege a cena inteira. A opção antiga `--substituir` foi desativada.
 
 ## Paleta provisória
 
@@ -82,14 +82,14 @@ O gerador cria apenas os sprites e as camadas de cenário ausentes. A opção an
 ## Cenários entregues (arte do Murito, convertida pelo Claude)
 
 Os fundos vieram dos prompts do guia visual e foram reduzidos para a resolução do jogo com paleta limitada.
-As quatro camadas adicionais são provisórias. Exporte cada camada separadamente em
+Hoje cada fundo contém a cena completa. Quando houver arte separada, exporte cada camada separadamente em
 `assets/cenarios/<cena>/<camada>.png`, sem aparar bordas transparentes.
 
 | Cena | Uso | Tamanho de cada PNG | Camadas de trás para frente |
 | --- | --- | --- | --- |
-| `padaria` | Sovar e atender | 640 × 360 | fundo, frente (balcão) |
-| `rua` | Entregas | 1280 × 360 | fundo, meio (vasos), frente (faixas e cones) |
-| `academia` | Saco, corda, manopla e sparring | 640 × 360 | fundo, frente (ringue) |
+| `padaria` | Sovar e atender | 640 × 360 | fundo |
+| `rua` | Entregas | 1280 × 360 | fundo |
+| `academia` | Saco, corda, manopla e sparring | 640 × 360 | fundo |
 | `hub_padaria` | Menu da manhã | 640 × 360 | fundo |
 | `hub_academia` | Menu de treino | 640 × 360 | fundo |
 | `hub_noite` | Menu da noite | 640 × 360 | fundo |
@@ -102,9 +102,9 @@ As quatro camadas adicionais são provisórias. Exporte cada camada separadament
   Para acrescentar uma camada opcional, inclua também a entrada correspondente no JSON.
 - Alinhe os pés em `chao` = 300 na imagem original. A academia recorta o cenário para encaixar o HUD.
   Deixe espaço para as legendas nos 50 pixels inferiores das cenas de trabalho.
-- Na rua, confira a emenda juntando duas cópias de cada camada lado a lado. Fundo, meio e frente
-  passam para a esquerda a 105, 144 e 180 px/s. Evite dividir o mesmo objeto entre planos com
-  velocidades diferentes. As outras cenas usam velocidade zero.
+- Na rua, confira a emenda juntando duas cópias de cada camada lado a lado. O fundo inclui
+  asfalto e calçada e rola a 180 px/s para a esquerda. Mantenha objetos fixos no chão nessa
+  velocidade. Reserve o parallax para planos separados, como prédios distantes. As outras cenas usam velocidade zero.
 - Se faltar um PNG ou as dimensões estiverem erradas, confira o aviso no console. O jogo usa a
   `cor` do cenário no lugar da camada, com transparência nas sobreposições. Corrija o PNG e reimporte.
 

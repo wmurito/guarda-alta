@@ -1,9 +1,9 @@
 extends Control
 ## Hub do dia: HUD, local atual, atividades disponíveis e transição para os minigames.
 
+const CenaTrabalho := preload("res://scripts/cenas/cena_trabalho.gd")
 const MINIGAMES := {
 	"manopla": preload("res://scripts/minigames/manopla.gd"),
-	"entrega_bike": preload("res://scripts/minigames/entrega_bike.gd"),
 	"ritmo": preload("res://scripts/minigames/ritmo.gd"),
 	"combo": preload("res://scripts/minigames/combo.gd"),
 }
@@ -109,6 +109,9 @@ func _atualizar() -> void:
 		var ativ: Dictionary = GameState.balance["atividades"][id]
 		var botao := Button.new()
 		botao.text = "%s  (%d min)" % [ativ["nome"], int(ativ["minutos"])]
+		if ativ.has("limite_dia"):
+			botao.text += "  (%d/%d hoje)" % [p.trabalhos_hoje.get(id, 0), ativ.limite_dia]
+			botao.disabled = p.limite_atingido(id)
 		botao.pressed.connect(_iniciar_atividade.bind(id))
 		_botoes.add_child(botao)
 	var pular := Button.new()
@@ -151,22 +154,34 @@ func _verificar_periodo() -> void:
 
 
 func _iniciar_atividade(id: String) -> void:
+	if not _hub.visible or GameState.p.limite_atingido(id):
+		return
 	var ativ: Dictionary = GameState.balance["atividades"][id]
+	if ativ.has("atributo_trabalho"):
+		var cena := CenaTrabalho.new()
+		cena.configurar(id, GameState.p.qualidade_trabalho(id), GameState.balance.trabalho)
+		cena.finished.connect(_ao_terminar_minigame)
+		_abrir_cena(cena, id)
+		return
 	var tipo := String(ativ.get("minigame", ""))
 	if tipo == "" or not MINIGAMES.has(tipo):
 		_concluir_atividade(id, 0.5)
 		return
 	var jogo = MINIGAMES[tipo].new()  # Sem tipo estático: cada minigame tem configurar() e finished.
 	jogo.configurar(ativ.get("minigame_config", {}), String(ativ["nome"]))
+	jogo.finished.connect(_ao_terminar_minigame)
+	_abrir_cena(jogo, id)
+
+
+func _abrir_cena(jogo: Control, id: String) -> void:
 	jogo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_atividade_atual = id
 	_minigame = jogo
 	_hub.visible = false
 	add_child(jogo)
-	jogo.finished.connect(_ao_terminar_minigame)
 
 
-func _ao_terminar_minigame(score: float) -> void:
+func _ao_terminar_minigame(score: float = 0.5) -> void:
 	_minigame.queue_free()
 	_minigame = null
 	_hub.visible = true

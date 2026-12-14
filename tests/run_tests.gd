@@ -15,6 +15,7 @@ func _init() -> void:
 	var testes: Array[Callable] = [
 		_teste_balance_valido,
 		_teste_arte,
+		_teste_cenarios,
 		_teste_padaria,
 		_teste_trabalho,
 		_teste_plano,
@@ -188,3 +189,7 @@ func _teste_sparring() -> void:
 
 func _teste_arte() -> void:
 	preload("res://tests/teste_arte.gd").new().executar(_balance, _checar)
+
+
+func _teste_cenarios() -> void:
+	preload("res://tests/teste_cenarios.gd").new().executar(_checar)

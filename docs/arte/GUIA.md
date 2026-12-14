@@ -64,7 +64,7 @@ godot --headless --path . --script res://tools/gerar_placeholders.gd
 godot --headless --path . --import
 ```
 
-O gerador usa a grade original e cria somente arquivos ausentes. **A opção `-- --substituir` no primeiro comando sobrescreve todas as tiras, inclusive arte final.** Use-a apenas em uma cópia de trabalho com as medidas originais.
+O gerador cria sprites ausentes e cenários apenas em pastas sem nenhum PNG. Um único PNG já protege a cena inteira. A opção antiga `--substituir` foi desativada.
 
 ## Paleta provisória
 
@@ -81,22 +81,35 @@ O gerador usa a grade original e cria somente arquivos ausentes. **A opção `--
 
 ## Cenários entregues (arte do Murito, convertida pelo Claude)
 
-Imagens geradas por IA a partir dos prompts do guia visual, reduzidas para a resolução do jogo com paleta
-limitada. Por enquanto cada cena tem só a camada `fundo` (imagem inteira); `meio` e `frente` serão separadas
-no Aseprite quando for preciso colocar objetos na frente dos personagens.
+Os fundos vieram dos prompts do guia visual e foram reduzidos para a resolução do jogo com paleta limitada.
+Hoje cada fundo contém a cena completa. Quando houver arte separada, exporte cada camada separadamente em
+`assets/cenarios/<cena>/<camada>.png`, sem aparar bordas transparentes.
 
-| Cena | Arquivo | Tamanho | Chão (y onde os pés pisam) |
+| Cena | Uso | Tamanho de cada PNG | Camadas de trás para frente |
 | --- | --- | --- | --- |
-| Padaria (sovar, balcão) | `cenarios/padaria/fundo.png` | 640 × 360 | 300 |
-| Rua das entregas (rola em loop) | `cenarios/rua/fundo.png` | 1280 × 360 | 300 |
-| Academia (treinos, sparring) | `cenarios/academia/fundo.png` | 640 × 360 | 300 |
-| Hub da padaria | `cenarios/hub_padaria/fundo.png` | 640 × 360 | 300 |
-| Hub da academia | `cenarios/hub_academia/fundo.png` | 640 × 360 | 300 |
-| Hub da noite (praça) | `cenarios/hub_noite/fundo.png` | 640 × 360 | 300 |
-| Quadra da Vila (noite de lutas) | `cenarios/quadra/fundo.png` | 640 × 360 | 300 |
+| `padaria` | Sovar e atender | 640 × 360 | fundo |
+| `rua` | Entregas | 1280 × 360 | fundo |
+| `academia` | Saco, corda, manopla e sparring | 640 × 360 | fundo |
+| `hub_padaria` | Menu da manhã | 640 × 360 | fundo |
+| `hub_academia` | Menu de treino | 640 × 360 | fundo |
+| `hub_noite` | Menu da noite | 640 × 360 | fundo |
+| `quadra` | Reserva para a noite de lutas | 640 × 360 | fundo |
+
+- Mantenha `fundo.png` opaco. Use transparência em `meio.png` e `frente.png`. O jogo aplica filtro
+  `nearest` e escurece os menus para facilitar a leitura.
+- Em `data/cenarios.json`, cada entrada de `camadas` define `arquivo`, `ordem` e `velocidade`.
+  Fundo (−2) e meio (−1) ficam atrás dos personagens (0). A frente (+1) pode cobrir os pés.
+  Para acrescentar uma camada opcional, inclua também a entrada correspondente no JSON.
+- Alinhe os pés em `chao` = 300 na imagem original. A academia recorta o cenário para encaixar o HUD.
+  Deixe espaço para as legendas nos 50 pixels inferiores das cenas de trabalho.
+- Na rua, confira a emenda juntando duas cópias de cada camada lado a lado. O fundo inclui
+  asfalto e calçada e rola a 180 px/s para a esquerda. Mantenha objetos fixos no chão nessa
+  velocidade. Reserve o parallax para planos separados, como prédios distantes. As outras cenas usam velocidade zero.
+- Se faltar um PNG ou as dimensões estiverem erradas, confira o aviso no console. O jogo usa a
+  `cor` do cenário no lugar da camada, com transparência nas sobreposições. Corrija o PNG e reimporte.
 
 Escala dos personagens nos cenários: 2× (o Davi fica com cerca de 150 px de altura na tela).
 Fichas de referência dos personagens e variações dos cenários: `docs/arte/referencias/`.
 
-Pendências de arte: quarto do Davi e oficina do Marcão; Dona Cida e Jaguar; separar `meio` e `frente`;
+Pendências de arte: quarto do Davi e oficina do Marcão; Dona Cida e Jaguar; finalizar `meio` e `frente`;
 retocar a emenda da rua (o carro fica semitransparente no ponto de junção).

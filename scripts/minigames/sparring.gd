@@ -11,6 +11,7 @@ const VERDE := Color("#61e8bc")
 const VERMELHO := Color("#ff7667")
 
 var luta: Round
+var _cenario := preload("res://scripts/arte/cenario.gd").new()
 var _davi := Personagem.new()
 var _bia := Personagem.new()
 var _cfg: Dictionary
@@ -23,6 +24,8 @@ func configurar(p: Progressao, id: String) -> void:
 	_cfg = p.balance.atividades[id].treino
 	luta = Round.new(_cfg, p.atributos)
 	_fim = _cfg.tempo_resultado
+	_cenario.configurar("academia")
+	add_child(_cenario)
 	_davi.configurar("davi")
 	_bia.configurar("bia")
 	add_child(_davi)
@@ -33,8 +36,9 @@ func configurar(p: Progressao, id: String) -> void:
 
 
 func _posicionar() -> void:
-	_davi.position = Vector2(roundf(size.x / 2) - 60, 218)
-	_bia.position = Vector2(roundf(size.x / 2) + 60, 218)
+	_cenario.ajustar(size, 82)
+	_davi.position = Vector2(roundf(size.x / 2) - 60, _cenario.piso())
+	_bia.position = Vector2(roundf(size.x / 2) + 60, _cenario.piso())
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -65,6 +69,7 @@ func _process(delta: float) -> void:
 
 func _animar() -> void:
 	if luta.terminou():
+		_cenario.hide()
 		_davi.hide()
 		_bia.hide()
 		return
@@ -92,18 +97,16 @@ func _texto(x: int, y: int, largura: int, texto: String, tamanho: int, cor: Colo
 
 func _draw() -> void:
 	draw_set_transform(Vector2(roundf(size.x / 2) - 300, 0))
-	draw_rect(Rect2(0, 0, 600, 260), FUNDO)
 	if luta.terminou():
+		draw_rect(Rect2(0, 0, 600, 260), FUNDO)
 		_resultado()
 		return
-	draw_rect(Rect2(0, 48, 600, 172), Color("#403149"))
-	for y in [108, 142, 176]:
-		draw_rect(Rect2(0, y, 600, 4), Color("#895369"))
-	for x in [7, 580]:
-		draw_rect(Rect2(x, 81, 13, 132), Color("#251f37"))
-	draw_rect(Rect2(0, 201, 600, 23), Color("#725265"))
+	draw_rect(Rect2(0, 0, 600, 48), FUNDO)
+	draw_rect(Rect2(0, 224, 600, 36), FUNDO)
+	draw_rect(Rect2(0, 48, 177, 57), Color("#211c31cc"))
+	draw_rect(Rect2(423, 48, 177, 46), Color("#211c31cc"))
 	for x in [240, 360]:
-		draw_rect(Rect2(x - 39, 213, 78, 7), FUNDO)
+		draw_rect(Rect2(x - 39, _cenario.piso() - 5, 78, 7), FUNDO)
 	_texto(0, 23, 200, "DAVI   %d pts" % roundi(luta.dano_davi), 16, VERDE)
 	_texto(400, 23, 200, "BIA   %d pts" % roundi(luta.dano_bia), 16, OURO)
 	_texto(200, 21, 200, "ROUND  1 / 1", 12)

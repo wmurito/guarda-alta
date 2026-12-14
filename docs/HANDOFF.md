@@ -2,6 +2,16 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-015, correção 1)
+
+PR #13 em REVISAR. Padaria, rua e academia usam apenas os fundos reais. A rua rola a 180 px/s. O gerador ignora cenários que já tenham qualquer PNG. O parallax segue disponível para arte dividida em planos. Validação com 414/414 verificações e conferência visual do balcão, das entregas e do sparring.
+
+## 2026-12-14 — GPT (T-015)
+
+Cenários em REVISAR na branch `gpt/T-015-cenarios`. O hub, os trabalhos e os treinos com sparring usam `scripts/arte/cenario.gd` e `data/cenarios.json`. Os fundos da master foram mantidos. Balcão, ringue e duas camadas da rua são provisórios. O gerador agora preserva todos os PNGs existentes. Consulte `docs/arte/GUIA.md` para trocas e pendências de arte.
+
+Godot 4.4.1 passou em 413/413 verificações. Conferi visualmente os três menus e sete atividades. Aguardando revisão do Claude.
+
 ## 2026-12-14 — GPT (T-006)
 
 Sparring com Bia em REVISAR na branch `gpt/T-006-sparring`. Um round por pontos de 60 segundos com fôlego do Davi, padrão da Bia e nota integrada à academia. O sparring é um treino extra e não muda o sorteio do plano. Os ajustes ficam em `atividades.sparring.treino` no balance.json. O guia de arte inclui sete tiras novas.

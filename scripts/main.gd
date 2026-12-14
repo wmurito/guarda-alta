@@ -22,6 +22,7 @@ var _hub: VBoxContainer
 var _menu: VBoxContainer
 var _treino: CenaTreino
 var _hud: Label
+var _quadro: Label
 var _hud_padaria: Label
 var _resumo: VBoxContainer
 var _pendentes: Array[String] = []
@@ -81,6 +82,10 @@ func _montar_ui() -> void:
 	_mensagem = _novo_label(12)
 	_mensagem.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hub.add_child(_hud)
+	# Irmão do menu e da cena de treino, visível nos dois.
+	_quadro = _novo_label(12)
+	_quadro.modulate = Color("#ffcf80")
+	_hub.add_child(_quadro)
 	_menu = VBoxContainer.new()
 	_hub.add_child(_menu)
 	_menu.add_child(_atributos)
@@ -101,8 +106,18 @@ func _novo_label(tamanho: int) -> Label:
 func _atualizar() -> void:
 	_atualizar_hud()
 	var p := GameState.p
+	_quadro.visible = p.periodo_atual() == Progressao.PERIODO_ACADEMIA
+	_hud_padaria.visible = not _quadro.visible
+	if _quadro.visible:
+		var itens: Array[String] = []
+		for id in p.plano.treinos:
+			var marca := "[x]" if p.plano.feitos.has(id) else "[ ]"
+			itens.append(marca + " " + id.capitalize())
+		_quadro.text = "Dona Cida   %s   |   Constância %d (+%d%%)   |   Afinidade %d" % [
+			"   ".join(itens), p.plano.constancia, roundi(p.plano.bonus() * 100), p.plano.afinidade]
 	_local.text = TITULOS_LOCAL.get(p.periodo_atual(), "")
 	for filho in _botoes.get_children():
+		filho.hide()
 		filho.queue_free()
 	for id in p.atividades_disponiveis():
 		var ativ: Dictionary = GameState.balance["atividades"][id]
@@ -127,6 +142,8 @@ func _focar_atividade() -> void:
 	for botao in _botoes.get_children():
 		if not botao.is_queued_for_deletion() and not botao.disabled:
 			botao.grab_focus()
+			if _quadro.visible:
+				(_hub.get_parent() as ScrollContainer).scroll_vertical = 0
 			return
 
 
@@ -161,6 +178,9 @@ func _iniciar_atividade(id: String) -> void:
 		_treino = CenaTreino.new()
 		_treino.configurar(GameState.p, id)
 		_treino.finished.connect(_encerrar_treino.bind(id))
+		# Com fontes altas, priorize o quadro e a área de jogo após o layout.
+		var painel := _hub.get_parent() as ScrollContainer
+		_treino.resized.connect(painel.ensure_control_visible.bind(_treino), CONNECT_DEFERRED)
 		_hub.add_child(_treino)
 		return
 	if ativ.has("atributo_trabalho"):
@@ -197,6 +217,8 @@ func _concluir_atividade(id: String, score: float) -> void:
 		texto += "  —  qualidade " + ("média" if r.qualidade == "media" else String(r.qualidade))
 	elif r["nota"] != "-":
 		texto += "  —  nota %s (x%.2f)" % [r["nota"], float(r["multiplicador"])]
+	if r.afinidade_cida > 0:
+		texto += "  Plano cumprido! +%d afinidade com Dona Cida" % r.afinidade_cida
 	var ganhos: Dictionary = r["ganhos"]
 	for attr in ganhos.keys():
 		texto += "  +%.1f %s" % [float(ganhos[attr]), attr]

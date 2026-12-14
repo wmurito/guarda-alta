@@ -16,6 +16,7 @@ func _init() -> void:
 		_teste_balance_valido,
 		_teste_padaria,
 		_teste_trabalho,
+		_teste_plano,
 		_teste_manopla,
 		_teste_notas,
 		_teste_periodos_e_relogio,
@@ -153,6 +154,10 @@ func _teste_salvar_e_carregar() -> void:
 	copia.carregar_dicionario(JSON.parse_string(JSON.stringify(p.para_dicionario())))
 	_checar(copia.dinheiro == p.dinheiro and copia.minuto == p.minuto, "save preserva dinheiro e relógio")
 	_checar(is_equal_approx(float(copia.atributos["forca"]), float(p.atributos["forca"])), "save preserva atributos")
+
+
+func _teste_plano() -> void:
+	preload("res://tests/teste_plano.gd").new().executar(_balance, _checar)
 
 
 func _teste_manopla() -> void:

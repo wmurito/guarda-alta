@@ -4,6 +4,8 @@ Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no
 
 ## 2026-12-13 — Claude (orquestração automática)
 
+- T-008 (lore) escrita na branch `claude/T-008-lore`: abrir o PR depois de ligar a automação,
+  para o Gemini revisar. Itens [PROPOSTA] na lore esperam o OK do Murito.
 - Orquestração pelo GitHub criada: issues + labels + workflows (ver `docs/agentes/ORQUESTRACAO.md`).
 - Pendente do Murito: cadastrar secrets (`CLAUDE_CODE_OAUTH_TOKEN`, `GEMINI_API_KEY`, `AGENTES_PAT`),
   variáveis (`GEMINI_MODEL`, `ORQUESTRACAO_ATIVA=true`), configurar o ambiente do Codex e rodar

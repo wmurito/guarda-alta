@@ -5,6 +5,8 @@ name: "Claude: orquestrador"
 on:
   issues:
     types: [closed]
+  pull_request:
+    types: [closed]
   schedule:
     - cron: "47 11 * * *" # 08:47 em Brasília
   workflow_dispatch:
@@ -47,6 +49,9 @@ jobs:
             1. Leia docs/HANDOFF.md, docs/GDD.md e o estado das issues:
                `gh issue list --state all --limit 100 --json number,title,state,labels`.
             2. Se alguma issue tem label `precisa-murito`, não mexa nela.
+               Reconciliação: para cada issue aberta cuja ficha (T-XXX) aparece no título de um PR já
+               mergeado (`gh pr list --state merged --limit 50 --json number,title`), feche a issue com
+               `status:feito` e um comentário apontando o PR. Atualize o status na ficha docs/tarefas/T-XXX.md.
             3. Despacho, respeitando dependências ("Depende de" no corpo da issue: só despache se
                as issues citadas estiverem fechadas):
                - Se NÃO existe issue aberta com `agente:gpt` e `status:fazendo`, escolha a próxima

@@ -16,4 +16,4 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-005](T-005.md) | Plano do dia da Dona Cida e bônus de constância | gpt | T-001 | A FAZER |
 | [T-006](T-006.md) | Sparring simplificado | gpt | T-004 | A FAZER |
 | [T-007](T-007.md) | Diálogos do Arco 1, cenas 1 a 4 (dados) | claude | — | A FAZER |
-| [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | A FAZER |
+| [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | FAZENDO (PR na branch `claude/T-008-lore`) |

@@ -1,0 +1,845 @@
+{
+  "arco": 1,
+  "personagens": {
+    "davi": {
+      "nome": "Davi",
+      "sprite": "davi"
+    },
+    "vo_zilda": {
+      "nome": "Vó Zilda",
+      "sprite": "vo_zilda"
+    },
+    "dona_cida": {
+      "nome": "Dona Cida",
+      "sprite": "dona_cida"
+    },
+    "bia": {
+      "nome": "Bia",
+      "sprite": "bia"
+    },
+    "tuta": {
+      "nome": "Tuta",
+      "sprite": "tuta"
+    },
+    "marcao": {
+      "nome": "Marcão",
+      "sprite": "marcao"
+    },
+    "livia": {
+      "nome": "Lívia",
+      "sprite": "livia"
+    },
+    "jaguar": {
+      "nome": "Jaguar",
+      "sprite": "jaguar"
+    },
+    "apresentador": {
+      "nome": "Apresentador",
+      "sprite": null
+    }
+  },
+  "cenas": {
+    "c1_quatro_da_manha": {
+      "titulo": "Quatro da manhã",
+      "cenario": "padaria",
+      "gatilho": {
+        "dia": 1,
+        "periodo": "padaria",
+        "hora": "04:00"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Quatro da manhã. O bairro ainda dorme, mas a padaria da Vó Zilda já está acesa."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Bom dia, meu filho. O forno não espera ninguém.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "Bom dia, vó... já tô indo pra massa."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Devagar, que pressa estraga o pão. Sova com o corpo, não só com o braço."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Escolha as tarefas da padaria. Cada uma tem limite de vezes por dia."
+        },
+        {
+          "quem": "narrador",
+          "texto": "O que você não fizer hoje vai fazer falta amanhã."
+        }
+      ],
+      "fim": {
+        "marca": "viu_c1",
+        "valor": true
+      }
+    },
+    "c1b_a_faixa": {
+      "titulo": "A faixa",
+      "cenario": "rua",
+      "gatilho": {
+        "apos_atividade": "entregas",
+        "dia": 1
+      },
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na volta da primeira entrega, uma faixa nova balança no poste da esquina."
+        },
+        {
+          "quem": "narrador",
+          "texto": "EM BREVE: SUPERMAX, O MAIOR MERCADO DO BAIRRO."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Esse pão aqui tem quarenta anos de bairro, Davi. Mercado nenhum faz igual.",
+          "expressao": "brava"
+        },
+        {
+          "quem": "davi",
+          "texto": "...Eu sei, vó."
+        }
+      ],
+      "fim": {
+        "marca": "viu_faixa",
+        "valor": true
+      }
+    },
+    "c2_a_garagem": {
+      "titulo": "A garagem da Dona Cida",
+      "cenario": "academia",
+      "gatilho": {
+        "apos_atividade": "entregas",
+        "dia": 2
+      },
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "A última entrega fiada do dia é numa garagem com um saco de pancada pendurado."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Lá dentro, uma garota treina sozinha. O som do saco ecoa na rua."
+        },
+        {
+          "quem": "bia",
+          "texto": "Vai ficar parado aí olhando ou vai entregar o pão?",
+          "expressao": "provocando"
+        },
+        {
+          "quem": "davi",
+          "texto": "D-desculpa! É da Padaria Zilda. Pra Dona Cida.",
+          "expressao": "sem_graca"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Põe ali na mesa. E os dois sacos de farinha da sua avó também.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "narrador",
+          "texto": "Davi carrega os dois sacos de uma vez, sem perceber o olhar da treinadora."
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Ombro bom. Pena que anda olhando pro chão.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "davi",
+          "texto": "Hã? O que a senhora disse?"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Nada. Fala pra Zilda que eu acerto no fim do mês."
+        }
+      ],
+      "fim": {
+        "marca": "viu_c2",
+        "valor": true
+      }
+    },
+    "c3_noite_de_lutas": {
+      "titulo": "Noite de Lutas da Vila",
+      "cenario": "quadra",
+      "gatilho": {
+        "dia": 2,
+        "hora": "20:00"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Noite de Lutas da Vila. Davi veio só entregar sanduíches para o bar da quadra."
+        },
+        {
+          "quem": "apresentador",
+          "texto": "E o Tuta vai ao chão! Nem deu tempo de esquentar, minha gente!"
+        },
+        {
+          "quem": "tuta",
+          "texto": "Tô bem! Tô bem! Foi estratégia... de descanso.",
+          "expressao": "sem_graca"
+        },
+        {
+          "quem": "apresentador",
+          "texto": "Agora, o desafio da noite! Três minutos com o Jaguar valem cem reais!"
+        },
+        {
+          "quem": "jaguar",
+          "texto": "Ninguém? Que bairro frouxo.",
+          "expressao": "debochado"
+        },
+        {
+          "quem": "jaguar",
+          "texto": "Até o menino do pão tem mais coragem que vocês.",
+          "expressao": "debochado"
+        },
+        {
+          "quem": "narrador",
+          "texto": "Cem reais. A faixa do SuperMax passa pela cabeça do Davi."
+        },
+        {
+          "quem": "davi",
+          "escolhas": [
+            {
+              "texto": "Subir no ringue",
+              "marca": "subiu_sozinho",
+              "valor": true
+            },
+            {
+              "texto": "Ficar quieto",
+              "marca": "subiu_sozinho",
+              "valor": false
+            }
+          ]
+        },
+        {
+          "quem": "tuta",
+          "texto": "Ô, padeiro! Ele te chamou! Sobe aí que eu seguro os sanduíches!",
+          "expressao": "animado",
+          "se": {
+            "marca": "subiu_sozinho",
+            "valor": false
+          }
+        },
+        {
+          "quem": "narrador",
+          "texto": "Empurrado pela plateia, Davi acaba subindo do mesmo jeito.",
+          "se": {
+            "marca": "subiu_sozinho",
+            "valor": false
+          }
+        },
+        {
+          "quem": "apresentador",
+          "texto": "Temos um corajoso! Três minutos, menino. Só precisa ficar de pé."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Você ainda não sabe bater. Segure a guarda e esquive para sobreviver."
+        }
+      ],
+      "fim": {
+        "marca": "inicia_tutorial_jaguar",
+        "valor": true
+      }
+    },
+    "c3b_o_direto": {
+      "titulo": "O entregador que não caiu",
+      "cenario": "quadra",
+      "gatilho": {
+        "marca": "tutorial_jaguar_terminou"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No último segundo, o braço do Davi sai sozinho. Um direto. Em cheio."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Um flash dispara na arquibancada."
+        },
+        {
+          "quem": "apresentador",
+          "texto": "Três minutos! O menino do pão aguentou! Cem reais pra ele!"
+        },
+        {
+          "quem": "jaguar",
+          "texto": "Sorte de principiante, padeiro. Isso não acaba aqui.",
+          "expressao": "bravo"
+        },
+        {
+          "quem": "narrador",
+          "texto": "Na arquibancada, uma garota abaixa a câmera e sorri."
+        },
+        {
+          "quem": "narrador",
+          "texto": "No fundo da quadra, alguém de agasalho roxo cruza os braços e vai embora."
+        }
+      ],
+      "fim": {
+        "marca": "viu_c3",
+        "valor": true
+      }
+    },
+    "c4_a_proposta": {
+      "titulo": "A proposta",
+      "cenario": "padaria",
+      "gatilho": {
+        "dia": 3,
+        "periodo": "padaria",
+        "hora": "07:00"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Manhã seguinte. Dona Cida entra na padaria com o celular na mão."
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "\"O entregador que não caiu.\" Blog do bairro. Já tá em todo grupo.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Menino! Você subiu num ringue?!",
+          "expressao": "brava"
+        },
+        {
+          "quem": "davi",
+          "texto": "Foi só... eu só queria os cem reais, vó.",
+          "expressao": "sem_graca"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Você não sabe dar um soco. Nem um.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Mas não caiu.",
+          "expressao": "aprovando"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Academia, seis da tarde. Atrasou um minuto, nem precisa vir.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Cida, ele é um menino. Tem a padaria, tem a escola...",
+          "expressao": "preocupada"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Por isso mesmo, Zilda. Quem aguenta isso tudo aguenta um ringue."
+        },
+        {
+          "quem": "davi",
+          "escolhas": [
+            {
+              "texto": "Eu vou.",
+              "marca": "aceitou_cida",
+              "valor": true
+            },
+            {
+              "texto": "Não sei... acho que não.",
+              "marca": "aceitou_cida",
+              "valor": false
+            }
+          ]
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Seis horas. Traz água.",
+          "expressao": "aprovando",
+          "se": {
+            "marca": "aceitou_cida",
+            "valor": true
+          }
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "A porta fica aberta. Mas não fica aberta pra sempre.",
+          "expressao": "seria",
+          "se": {
+            "marca": "aceitou_cida",
+            "valor": false
+          }
+        }
+      ],
+      "fim": {
+        "marca": "viu_c4",
+        "valor": true
+      }
+    },
+    "c4b_a_vo_convence": {
+      "titulo": "Coragem esperando a vez",
+      "cenario": "padaria",
+      "gatilho": {
+        "dia": 4,
+        "periodo": "padaria",
+        "marca": "aceitou_cida",
+        "valor": false
+      },
+      "falas": [
+        {
+          "quem": "vo_zilda",
+          "texto": "Dormiu mal, né? Eu vi a luz acesa a noite toda.",
+          "expressao": "preocupada"
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Seu avô dizia que medo é só a coragem esperando a vez."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Vai lá ver a Cida. Se não gostar, a padaria continua aqui.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "...Tá bom, vó. Eu vou."
+        }
+      ],
+      "fim": {
+        "marca": "aceitou_cida",
+        "valor": true,
+        "extras": {
+          "castigo_corrida": true
+        }
+      }
+    },
+    "c5_guarda_alta": {
+      "titulo": "Guarda alta",
+      "cenario": "academia",
+      "gatilho": {
+        "periodo": "academia",
+        "marca": "aceitou_cida",
+        "valor": true
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "A garagem cheira a suor e borracha velha. No quadro, em giz: GUARDA ALTA."
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Guarda alta. É a primeira coisa e a última. O resto vem depois.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Chegou um dia atrasado. Hoje corre a escadaria antes de tudo.",
+          "expressao": "seria",
+          "se": {
+            "marca": "castigo_corrida",
+            "valor": true
+          }
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Mil jabs certos no saco. Depois eu te ensino o segundo golpe."
+        },
+        {
+          "quem": "davi",
+          "texto": "Mil?!",
+          "expressao": "sem_graca"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Agora são mil e um."
+        },
+        {
+          "quem": "bia",
+          "texto": "Olha só, o garoto do pão. Veio entregar ou veio apanhar?",
+          "expressao": "provocando"
+        },
+        {
+          "quem": "tuta",
+          "texto": "E aí, parceiro! Lembra de mim? O cara que caiu primeiro!",
+          "expressao": "animado"
+        },
+        {
+          "quem": "tuta",
+          "texto": "Relaxa que a Bia morde, mas é de carinho."
+        },
+        {
+          "quem": "bia",
+          "texto": "Não é."
+        },
+        {
+          "quem": "marcao",
+          "texto": "Chega aí, moleque! Marcão. Mecânico de dia, peso-pesado de madrugada.",
+          "expressao": "rindo"
+        },
+        {
+          "quem": "marcao",
+          "texto": "Amanhã, cinco da manhã, na escadaria. Quem chegar por último paga o pão."
+        },
+        {
+          "quem": "davi",
+          "texto": "Mas o pão é da minha vó..."
+        },
+        {
+          "quem": "marcao",
+          "texto": "Então tu já começou pagando! Ha!",
+          "expressao": "rindo"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Chega de conversa. Saco. Agora."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Torneio Amador do Bairro em 21 dias. Primeiro adversário: Jaguar."
+        }
+      ],
+      "fim": {
+        "marca": "viu_c5",
+        "valor": true
+      }
+    },
+    "c6_livia": {
+      "titulo": "Lívia",
+      "cenario": "hub_noite",
+      "gatilho": {
+        "dia": 6,
+        "periodo": "noite"
+      },
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Praça da Matriz. Uma garota de jaqueta jeans espera perto do pipoqueiro."
+        },
+        {
+          "quem": "livia",
+          "texto": "Você é o Davi, né? O entregador."
+        },
+        {
+          "quem": "davi",
+          "texto": "Sou... você é a do blog?",
+          "expressao": "sem_graca"
+        },
+        {
+          "quem": "livia",
+          "texto": "Lívia. Eu queria pedir desculpa. Postei a foto sem te perguntar."
+        },
+        {
+          "quem": "davi",
+          "texto": "Tudo bem. Minha vó já imprimiu e colou na geladeira."
+        },
+        {
+          "quem": "livia",
+          "texto": "Sério? Então eu tô perdoada.",
+          "expressao": "rindo"
+        },
+        {
+          "quem": "livia",
+          "texto": "Olha sua cara aqui. Você parecia... outra pessoa."
+        },
+        {
+          "quem": "davi",
+          "texto": "Eu tava com medo."
+        },
+        {
+          "quem": "livia",
+          "texto": "Não parece medo.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "davi",
+          "escolhas": [
+            {
+              "texto": "Você fotografa sempre as lutas?",
+              "marca": "livia_conversou",
+              "valor": true
+            },
+            {
+              "texto": "Valeu... preciso ir, acordo às quatro.",
+              "marca": "livia_conversou",
+              "valor": false
+            }
+          ]
+        },
+        {
+          "quem": "livia",
+          "texto": "Fotografo o que o bairro esquece de olhar. Um dia, quero fotografar o mundo.",
+          "se": {
+            "marca": "livia_conversou",
+            "valor": true
+          }
+        },
+        {
+          "quem": "livia",
+          "texto": "Se você lutar de novo, eu vou estar lá. Mas aí com a sua permissão.",
+          "expressao": "sorrindo",
+          "se": {
+            "marca": "livia_conversou",
+            "valor": true
+          }
+        },
+        {
+          "quem": "livia",
+          "texto": "Quatro da manhã? Nossa. Então boa noite, entregador.",
+          "expressao": "rindo",
+          "se": {
+            "marca": "livia_conversou",
+            "valor": false
+          }
+        }
+      ],
+      "fim": {
+        "marca": "encontros_livia",
+        "valor": true
+      }
+    },
+    "c7_a_vespera": {
+      "titulo": "A véspera",
+      "cenario": "quarto",
+      "gatilho": {
+        "dia": 24,
+        "periodo": "noite"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Véspera da luta. Davi não consegue dormir."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Ainda acordado? Toma, fiz uma coisa pra você.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "narrador",
+          "texto": "É um calção preto. Atrás, bordado à mão: PADARIA ZILDA."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Se vai apanhar, que pelo menos faça propaganda.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "Vó... e se eu perder?"
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Aí você levanta. Que nem a massa: a gente bate e ela cresce."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Agora dorme. Amanhã é dia de forno quente."
+        }
+      ],
+      "fim": {
+        "marca": "viu_c7",
+        "valor": true
+      }
+    },
+    "luta_jaguar": {
+      "titulo": "Torneio Amador do Bairro",
+      "cenario": "quadra",
+      "gatilho": {
+        "dia": 25,
+        "hora": "20:00"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "apresentador",
+          "texto": "Torneio Amador do Bairro! No canto azul, o entregador que não caiu: Davi!"
+        },
+        {
+          "quem": "apresentador",
+          "texto": "No canto vermelho, o rei da Noite de Lutas: Jaguar!"
+        },
+        {
+          "quem": "jaguar",
+          "texto": "Hoje não tem cem reais, padeiro. Hoje tem chão.",
+          "expressao": "debochado"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Guarda alta. Jab. Deixa ele se cansar. No terceiro, vai no corpo.",
+          "expressao": "seria"
+        }
+      ],
+      "fim": {
+        "marca": "inicia_luta_jaguar",
+        "valor": true
+      }
+    },
+    "luta_jaguar_vitoria": {
+      "titulo": "Primeira vitória",
+      "cenario": "quadra",
+      "gatilho": {
+        "marca": "venceu_jaguar"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "apresentador",
+          "texto": "Acabou! O menino do pão vence a primeira luta oficial!"
+        },
+        {
+          "quem": "jaguar",
+          "texto": "...Bateu forte, padeiro. Na próxima eu te pego.",
+          "expressao": "bravo"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Nada mal. Amanhã, seis horas, como sempre.",
+          "expressao": "aprovando"
+        },
+        {
+          "quem": "davi",
+          "texto": "Seis horas. Com água.",
+          "expressao": "sorrindo"
+        }
+      ],
+      "fim": {
+        "marca": "fim_luta_jaguar",
+        "valor": true
+      }
+    },
+    "luta_jaguar_derrota": {
+      "titulo": "Levantar",
+      "cenario": "quadra",
+      "gatilho": {
+        "marca": "perdeu_jaguar"
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "apresentador",
+          "texto": "Jaguar vence! Mas que luta, minha gente! Palmas pro padeiro!"
+        },
+        {
+          "quem": "davi",
+          "texto": "Eu perdi...",
+          "expressao": "cansado"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Você levantou. É isso que eu treino.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "dona_cida",
+          "texto": "Perdeu uma luta. Não perdeu o caminho. Amanhã, seis horas."
+        }
+      ],
+      "fim": {
+        "marca": "fim_luta_jaguar",
+        "valor": true
+      }
+    },
+    "epilogo_arco1": {
+      "titulo": "Copa da Quebrada",
+      "cenario": "academia",
+      "gatilho": {
+        "periodo": "academia",
+        "marca": "fim_luta_jaguar",
+        "valor": true
+      },
+      "obrigatorio": true,
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Dona Cida apaga o quadro e escreve: COPA DA QUEBRADA, 40 DIAS."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ao lado, Bia cola um cartaz: Caio \"Relâmpago\" Duarte. Invicto."
+        },
+        {
+          "quem": "bia",
+          "texto": "Esse aí vai te desmontar, garoto do pão.",
+          "expressao": "provocando"
+        },
+        {
+          "quem": "davi",
+          "texto": "...Então eu vou treinar o dobro.",
+          "expressao": "determinado"
+        }
+      ],
+      "fim": {
+        "marca": "fim_arco1",
+        "valor": true
+      }
+    }
+  },
+  "luta_jaguar_textos": {
+    "corner_round_1": [
+      {
+        "quem": "dona_cida",
+        "texto": "Ele gasta tudo no começo. Respira e mantém o jab.",
+        "expressao": "seria"
+      }
+    ],
+    "corner_round_2": [
+      {
+        "quem": "dona_cida",
+        "texto": "Ele tá respirando pela boca. Agora.",
+        "expressao": "seria"
+      }
+    ],
+    "instrucoes": {
+      "fecha_guarda": "Fecha a guarda e deixa ele bater no braço.",
+      "vai_no_corpo": "Vai no corpo. Ele baixa a guarda quando cansa.",
+      "segura": "Segura até o fim do round. Não inventa.",
+      "arrisca": "Arrisca tudo. É agora ou nunca."
+    },
+    "knockdown_vozes": [
+      {
+        "quem": "vo_zilda",
+        "texto": "Levanta, meu filho! A massa cresce, lembra?"
+      },
+      {
+        "quem": "livia",
+        "texto": "Levanta, Davi! Eu ainda não tirei a foto boa!"
+      },
+      {
+        "quem": "tuta",
+        "texto": "Levanta! Se eu levanto, você levanta!"
+      },
+      {
+        "quem": "marcao",
+        "texto": "Levanta, moleque! Isso foi só um tapa!"
+      },
+      {
+        "quem": "bia",
+        "texto": "Levanta, garoto do pão! Não me faz passar vergonha!"
+      },
+      {
+        "quem": "dona_cida",
+        "texto": "Guarda alta, Davi. De pé."
+      }
+    ],
+    "contagem": [
+      "Um!",
+      "Dois!",
+      "Três!",
+      "Quatro!",
+      "Cinco!",
+      "Seis!",
+      "Sete!",
+      "Oito!",
+      "Nove!",
+      "Dez!"
+    ]
+  }
+}

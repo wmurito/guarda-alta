@@ -253,7 +253,6 @@ O primeiro marco é um protótipo do Arco 1, para testar se o loop de rotina e l
 
 ### Questões em aberto
 
-- [ ] Quem é a personagem que "não sai de casa para trabalhar"? Ajustar o perfil dela.
 - [ ] Época do jogo: atual ou anos 2000?
 - [ ] Nome da cidade ou bairro fictício.
 - [ ] Lutas em 2D lateral puro ou com leve profundidade?

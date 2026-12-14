@@ -31,7 +31,7 @@ data/dialogos/           Diálogos do jogo em JSON (escritos pelo Claude)
 docs/lore/               Bíblia da lore: mundo, personagens, linha do tempo (Claude)
 scenes/                  Cenas .tscn
 tests/run_tests.gd       Testes automatizados (rodam sem janela)
-docs/tarefas/            Quadro e fichas de tarefas (orquestração entre agentes)
+docs/tarefas/            Quadro e fichas de tarefas (fluxo entre agentes)
 docs/HANDOFF.md          Estado atual do projeto para o próximo agente
 ```
 
@@ -56,37 +56,27 @@ tools\validate.ps1             # Windows
 O script importa o projeto, roda os testes e abre a cena principal por alguns segundos sem
 janela. Tarefa só está pronta com **0 testes falhando e 0 erros de script**.
 
-## Fluxo entre agentes (orquestração)
+## Fluxo entre agentes (manual)
 
-O fluxo é **automático**, pelo GitHub (detalhes em `docs/agentes/ORQUESTRACAO.md`):
+O Murito distribui as tarefas manualmente. Cada agente segue este fluxo:
 
-1. O quadro oficial são as **issues** com labels `agente:*` e `status:*`. O `docs/tarefas/BOARD.md`
-   é um espelho mantido pelo orquestrador.
-2. O Claude (orquestrador) despacha uma tarefa por agente com o label `despachar:<agente>`.
-3. Cada agente trabalha numa branch `<agente>/issue-N` e abre um PR para a `master` com
-   `Closes #N` na descrição, explicando o que fez, como testou e o que ficou pendente.
-4. Todo PR passa por `tools/validate.sh` e pela revisão do Gemini 4 Neon. Aprovado → merge automático.
-   Reprovado → o autor corrige na mesma branch (até 3 rodadas; depois, label `precisa-murito`).
-5. **Quem revisa é sempre um agente diferente de quem fez.** PRs do próprio Gemini esperam o Murito.
-6. O orquestrador atualiza `docs/HANDOFF.md` a cada ciclo.
-7. Nunca dois agentes na mesma tarefa ou nos mesmos arquivos ao mesmo tempo.
-8. Decisões de design que mudam o GDD: proponha no PR ou na issue, com label `precisa-murito`.
-9. Nunca mexa em issues ou PRs com `precisa-murito` sem instrução do Murito.
-
-Trabalho manual (fora da automação) segue as mesmas regras: issue, branch, validação, PR.
+1. O quadro fica em `docs/tarefas/BOARD.md`. Cada tarefa tem uma ficha `docs/tarefas/T-XXX.md`.
+2. Trabalhe só na tarefa que o Murito passou. Mude o status para `FAZENDO` no BOARD e na ficha.
+3. Crie a branch `<agente>/T-XXX-resumo` (ex.: `gpt/T-002-entrega-bike`).
+4. Ao terminar: rode a validação, faça commit `T-XXX: descrição`, mude o status para `REVISAR`,
+   preencha o "Registro de execução" da ficha e abra um PR para a `master` com "T-XXX" no título.
+5. **O Claude valida** todo PR de código: roda a validação, revisa contra este arquivo e o GDD e
+   escreve a "Revisão" na ficha. Aprovado → o Murito faz o merge e o status vira `FEITO`.
+   Reprovado → volta para `A FAZER` com os apontamentos.
+6. PRs escritos pelo próprio Claude (lore e diálogos) são revisados pelo Murito.
+7. Ao fim de cada sessão, atualize `docs/HANDOFF.md`.
+8. Decisões de design que mudam o GDD: proponha na ficha e espere o OK do Murito.
 
 ## Papéis
 
 | Agente | Papel | Faz |
 | --- | --- | --- |
-| Claude (Claude Code / claude.ai) | História, lore e orquestração | Escreve a história, os diálogos e a lore (`docs/lore/`, `data/dialogos/`); quebra o GDD em tarefas e mantém o quadro |
+| Claude (Claude Code / claude.ai) | História, lore e validação | Escreve a história, os diálogos e a lore (`docs/lore/`, `data/dialogos/`); valida e revisa os PRs de código; mantém o quadro |
 | GPT-6 Astra (Codex / ChatGPT) | Desenvolvimento | Implementa todo o código: minigames, cenas, UI, sistemas e ferramentas |
-| Gemini 4 Neon (Antigravity) | Testes e validação | Joga e testa no editor, roda a validação, revisa e aprova as entregas, aponta bugs e problemas de balanceamento |
-| Murito | Dono do produto | Prioriza o quadro, aprova design, joga e dá feedback |
-
-### Fluxo padrão de uma tarefa
-
-1. **Claude** cria a ficha (e, se houver texto, entrega os diálogos/lore em `data/dialogos/` ou `docs/lore/`).
-2. **GPT-6 Astra** implementa na branch `gpt/T-XXX-resumo` e marca `REVISAR`.
-3. **Gemini 4 Neon** testa, valida e aprova (merge na `master`) ou devolve com apontamentos.
-4. Tarefas de texto do Claude também são validadas pelo Gemini (JSON válido, falas cabem na caixa, coerência com o GDD).
+| Gemini 4 Neon (Antigravity) | Testes de jogo | Joga as entregas no editor, reporta bugs e sugere ajustes de balanceamento |
+| Murito | Dono do produto | Distribui as tarefas, aprova design, faz o merge, joga e dá feedback |

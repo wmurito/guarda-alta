@@ -6,6 +6,17 @@
     "fim_minuto": 1440,
     "minutos_por_segundo_real": 2.0
   },
+  "padaria": {
+    "inicio": {"fornadas": 2, "clientela": 55, "caixa": 150},
+    "paes_por_fornada": 100, "fornadas_por_sova": 1, "fator_demanda": 2,
+    "preco_pao": 1, "perda_sem_balcao": 0.30, "custo_diario": 85,
+    "clientela_minima": 0, "clientela_maxima": 100,
+    "perda_sem_entregas": 6, "ganho_por_tarefa_boa": 1, "notas_boas": ["S", "A"],
+    "caixa_baixo": 50, "clientela_baixa": 35, "clientela_alta": 75,
+    "vendas_boas": 130, "max_eventos": 2,
+    "prioridade": ["vo_preocupada_caixa", "pouco_pao", "cliente_supermax",
+                   "fila_balcao", "entregas_perdidas", "dia_bom_vendas", "padaria_em_alta"]
+  },
   "notas": {
     "S": {"minimo": 0.9, "multiplicador": 1.5},
     "A": {"minimo": 0.75, "multiplicador": 1.2},

@@ -16,6 +16,7 @@ func _init() -> void:
 	_balance = _ler_balance()
 	var testes: Array[Callable] = [
 		_teste_balance_valido,
+		_teste_padaria,
 		_teste_entregas,
 		_teste_manopla,
 		_teste_notas,
@@ -264,3 +265,7 @@ func _teste_manopla() -> void:
 		perfeito.responder(perfeito.golpe)
 	_checar(perfeito.janela == 0.5 and perfeito.pontuacao() == 1.0, "janela mínima e nota máxima")
 	_checar(perfeito.resultado == "acerto_perfeito", "acerto na janela mínima usa fala especial")
+
+
+func _teste_padaria() -> void:
+	preload("res://tests/teste_padaria.gd").new().executar(_balance.padaria, _checar)

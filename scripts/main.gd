@@ -19,6 +19,7 @@ const AVISO_PERIODO := {
 	"noite": "Treino encerrado. A noite é sua.",
 }
 
+var _cenario := preload("res://scripts/arte/cenario.gd").new()
 var _hub: VBoxContainer
 var _menu: VBoxContainer
 var _treino: Control
@@ -56,10 +57,9 @@ func _process(delta: float) -> void:
 
 
 func _montar_ui() -> void:
-	var fundo := ColorRect.new()
-	fundo.color = Color(0.13, 0.11, 0.14)
-	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(fundo)
+	_cenario.z_index = -10
+	_cenario.modulate = Color(0.38, 0.38, 0.42)
+	add_child(_cenario)
 
 	var painel := ScrollContainer.new()
 	painel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -107,6 +107,7 @@ func _novo_label(tamanho: int) -> Label:
 func _atualizar() -> void:
 	_atualizar_hud()
 	var p := GameState.p
+	_cenario.configurar("hub_" + p.periodo_atual())
 	_quadro.visible = p.periodo_atual() == Progressao.PERIODO_ACADEMIA
 	_hud_padaria.visible = not _quadro.visible
 	if _quadro.visible:

@@ -15,6 +15,7 @@ const LUVA := Color("#ff6357")
 const OURO := Color("#ffcd6b")
 const VERDE := Color("#61e8bc")
 
+var _cenario := preload("res://scripts/arte/cenario.gd").new()
 var _atores := Node2D.new()
 var _davi := Personagem.new()
 var _cida: Personagem
@@ -47,6 +48,8 @@ func configurar(p: Progressao, id: String) -> void:
 		_fim = dados.tempo_fim
 		_falas = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogos/manopla.json"))
 		_fala = _falas.inicio.pick_random()
+	_cenario.configurar("academia")
+	add_child(_cenario)
 	add_child(_atores)
 	if id == "manopla":
 		_cida = Personagem.new()
@@ -57,6 +60,7 @@ func configurar(p: Progressao, id: String) -> void:
 	_davi.position = Vector2(414 if id == "corda" else 326, 232)
 	_atores.add_child(_davi)
 	_atores.add_child(_frente)
+	_frente.z_index = 2
 	_frente.draw.connect(_efeitos)
 	resized.connect(_ajustar_largura)
 	_ajustar_largura()
@@ -64,6 +68,8 @@ func configurar(p: Progressao, id: String) -> void:
 
 
 func _ajustar_largura() -> void:
+	_cenario.ajustar(size, 68)
+	_atores.position.y = _cenario.piso() - 232
 	_atores.scale.x = size.x / 600.0 if size.x > 0 else 1.0
 
 
@@ -164,13 +170,9 @@ func _texto(x: int, y: int, largura: int, texto: String, tamanho: int, cor: Colo
 
 func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0, Vector2(size.x / 600.0, 1))
-	draw_rect(Rect2(0, 0, 600, 290), Color("#44354b"))
-	for x in range(0, 600, 100):
-		draw_rect(Rect2(x, 0, 4, 222), Color("#382d43"))
-	draw_rect(Rect2(0, 222, 600, 68), Color("#30283e"))
-	for y in [115, 145, 175]:
-		draw_rect(Rect2(0, y, 600, 4), Color("#92525b"))
+	draw_rect(Rect2(0, 241, 600, 49), TINTA)
 	draw_rect(Rect2(24, 18, 218, 82), TINTA)
+	draw_rect(Rect2(24, 100, 218, 113), Color("#211c31cf"))
 	_texto(24, 43, 218, "ACADEMIA ESTRELA", 13, OURO)
 	var pedido: String = PEDIDOS[treino.pedido()]
 	if treino.id == "manopla":
@@ -206,7 +208,7 @@ func _draw() -> void:
 
 func _saco(fase: float, sinal: Color) -> void:
 	var angulo := (1.0 + cos(TAU * fase)) * 0.23
-	var centro := Vector2(448, 0) + Vector2(sin(angulo), cos(angulo)) * 134
+	var centro := Vector2(448, _atores.position.y) + Vector2(sin(angulo), cos(angulo)) * 134
 	draw_line(Vector2(448, 0), Vector2(448, 230), sinal, 3)
 	draw_line(Vector2(448, 0), centro, TINTA, 6)
 	draw_set_transform(centro * Vector2(size.x / 600.0, 1), -angulo, Vector2(size.x / 600.0, 1))
@@ -228,7 +230,9 @@ func _corda(fase: float, movimento: float, sinal: Color) -> void:
 		var a := PI * i / 32.0
 		_pontos.append(Vector2(414 + cos(a) * 68, y + 36 + sin(a) * arco * alcance))
 	if fase < 0.5:
+		draw_set_transform(_atores.position, 0, _atores.scale)
 		draw_polyline(_pontos, sinal, 4)
+		draw_set_transform(Vector2.ZERO, 0, _atores.scale)
 	draw_line(Vector2(370, 239), Vector2(463, 239), sinal, 3)
 
 

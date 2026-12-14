@@ -1,0 +1,69 @@
+{
+  "padaria": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#84556a",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0},
+      {"arquivo": "frente.png", "ordem": 1, "velocidade": 0}
+    ]
+  },
+  "rua": {
+    "largura": 1280,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#ffae80",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 105},
+      {"arquivo": "meio.png", "ordem": -1, "velocidade": 144},
+      {"arquivo": "frente.png", "ordem": 1, "velocidade": 180}
+    ]
+  },
+  "academia": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#44354b",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0},
+      {"arquivo": "frente.png", "ordem": 1, "velocidade": 0}
+    ]
+  },
+  "quadra": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#29243d",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
+  },
+  "hub_padaria": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#382334",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
+  },
+  "hub_academia": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#262138",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
+  },
+  "hub_noite": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#201e34",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
+  }
+}

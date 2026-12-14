@@ -1,5 +1,5 @@
 extends SceneTree
-## Gera só as tiras ausentes. Passe -- --substituir para refazer todas.
+## Gera sprites e cenários ausentes.
 
 const TINTA := Color("#211c31")
 const PELE := Color("#c17c54")
@@ -27,7 +27,7 @@ func _init() -> void:
 		for nome in dados.animacoes:
 			var anim: Dictionary = dados.animacoes[nome]
 			var caminho := pasta + String(anim.arquivo)
-			if FileAccess.file_exists(caminho) and not OS.get_cmdline_user_args().has("--substituir"):
+			if FileAccess.file_exists(caminho):
 				continue
 			var n := int(anim.quadros)
 			var largura := int(dados.largura)
@@ -47,7 +47,8 @@ func _init() -> void:
 				quit(1)
 				return
 			print(caminho)
-	quit()
+	var cenarios := preload("res://tools/cenarios_provisorios.gd").new()
+	quit(0 if cenarios.gerar() else 1)
 
 
 func _caixa(x: float, y: float, w: int, h: int, cor: Color) -> void:

@@ -15,7 +15,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-004](T-004.md) | Minigame de manopla com a Dona Cida | gpt | T-001 | FEITO |
 | [T-005](T-005.md) | Plano do dia da Dona Cida e bônus de constância | gpt | T-001 | FEITO |
 | [T-006](T-006.md) | Sparring simplificado | gpt | T-011 | FEITO |
-| [T-007](T-007.md) | Diálogos do Arco 1 (movida para o Sprint 2) | claude | — | REVISAR |
+| [T-007](T-007.md) | Diálogos do Arco 1 (movida para o Sprint 2) | claude | — | FEITO |
 | [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | FEITO |
 | [T-009](T-009.md) | Estado da padaria e consequências | gpt | — | FEITO |
 | [T-010](T-010.md) | Trabalho na padaria vira cenas com limite por dia | gpt | T-009 | FEITO |
@@ -31,10 +31,25 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
-| [T-007](T-007.md) | Diálogos do Arco 1 | claude | — | REVISAR |
+| [T-007](T-007.md) | Diálogos do Arco 1 | claude | — | FEITO |
 | [T-017](T-017.md) | Sistema de diálogo | gpt | T-007 | A FAZER |
 | [T-018](T-018.md) | Calendário da história | gpt | T-017 | A FAZER |
 | [T-019](T-019.md) | Primeira luta oficial: Davi vs. Jaguar | gpt | T-006, T-017, T-018 | A FAZER |
 | [T-003](T-003.md) | Balanceamento (jogar 21 dias e ajustar) | gemini | — | A FAZER |
 
-Ordem sugerida para o GPT: T-017 → T-018 → T-019.
+Ordem sugerida para o GPT: T-017 → (Sprint 3) → T-018 → T-019.
+
+## Sprint 3 — "Formato Punch Club"
+
+Meta: o jogo deixa de ser um menu sobre uma imagem e vira locais do bairro vistos de lado. O Davi anda até
+onde o jogador clica, usa os objetos (que abrem os minigames) e viaja pelo mapa da Vila Estrela.
+Vem antes da T-018, porque o calendário passa a levar o jogador a locais.
+
+| Tarefa | Título | Papel | Depende de | Status |
+| --- | --- | --- | --- | --- |
+| [T-020](T-020.md) | Locais exploráveis: o Davi anda até onde o jogador clica | gpt | T-015, T-017 | A FAZER |
+| [T-021](T-021.md) | Mapa da Vila Estrela | gpt | T-020 | A FAZER |
+| [T-022](T-022.md) | HUD no estilo Punch Club | gpt | T-020 | A FAZER |
+| [T-023](T-023.md) | Arte: Davi andando e mapa do bairro | claude + Murito | — | A FAZER |
+
+Ordem sugerida para o GPT: T-020 → T-021 → T-022 → T-018 → T-019.

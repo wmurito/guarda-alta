@@ -1,0 +1,24 @@
+{
+  "descricao": "Legendas das cenas de trabalho na padaria. 'qualidade' vem do cálculo de energia, moral e atributos: boa, media ou ruim.",
+  "sovar_massa": {
+    "inicio": ["Quatro da manhã. A massa não sova sozinha.", "Farinha, água, sal e braço."],
+    "boa": ["A massa ficou lisinha. A vó vai gostar.", "Davi nem viu o tempo passar."],
+    "media": ["Deu trabalho, mas a massa ficou boa.", "Braço cansado, massa no ponto."],
+    "ruim": ["A massa ficou pesada. Davi estava exausto.", "Saiu, mas não do jeito da vó."],
+    "vo_zilda": ["Massa boa é paciência, Davi.", "Amanhã tem pão nessa vitrine."]
+  },
+  "entregas": {
+    "inicio": ["Cesta cheia, pneu calibrado.", "Os pedidos da manhã não esperam."],
+    "boa": ["Tudo entregue quentinho. Até gorjeta veio.", "Dona Neide pediu pra voltar amanhã."],
+    "media": ["Um atraso aqui, outro ali, mas deu.", "Entregas feitas. Suado, mas feitas."],
+    "ruim": ["Pão chegou frio em duas casas.", "Davi errou um endereço. Cliente bravo."],
+    "vo_zilda": ["Entregar é cuidar do freguês.", "Cliente bem servido volta."]
+  },
+  "balcao": {
+    "inicio": ["Fila na porta. Hora do balcão.", "Pão francês, leite e conversa de vizinho."],
+    "boa": ["Atendeu todo mundo com sorriso.", "A fila andou rápido hoje."],
+    "media": ["Errou um troco, mas resolveu.", "Fila grande, Davi deu conta."],
+    "ruim": ["Davi atendeu cochilando. Teve reclamação.", "Troco errado duas vezes. A vó viu."],
+    "vo_zilda": ["Balcão é a cara da padaria, menino.", "Freguês lembra de quem trata bem."]
+  }
+}

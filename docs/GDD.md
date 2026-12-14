@@ -15,8 +15,8 @@ Dec 12, 2026 · @Wellington Murito
 
 ### Pilares de design
 
-1. **Liberdade dentro da rotina:** o relógio corre e o jogador decide a ordem das tarefas, sem menus de ação automática.
-2. **Execução é evolução:** todo trabalho e treino é um minigame; fazer bem rende mais.
+1. **Liberdade dentro da rotina:** o relógio corre e o jogador decide o que fazer, em que ordem e o que deixar de fazer.
+2. **Trabalho é decisão, treino é execução:** o trabalho na padaria é uma cena curta que o jogador escolhe fazer ou não, com consequências; no treino, o jogador acerta o tempo de cada golpe.
 3. **Tudo aparece no ringue:** o que você treinou, com quem conviveu e como trabalhou decide a luta.
 4. **Coração antes de força:** relações e história pesam tanto quanto atributos.
 
@@ -24,7 +24,7 @@ Dec 12, 2026 · @Wellington Murito
 
 Cada dia tem três blocos fixos e um relógio que corre enquanto o jogador age; dentro de cada bloco a ordem e o capricho das tarefas são escolha dele.
 
-1. **Manhã e tarde — Padaria:** o jogador chega, vê as tarefas do dia (massa, fornada, entregas, balcão) e decide a ordem. Atrasos têm consequência: demorar nas entregas pode queimar a fornada.
+1. **Manhã e tarde — Padaria:** o jogador vê as tarefas do dia (sovar massa, entregas, balcão) e decide quais fazer, cada uma com limite de vezes por dia. Cada tarefa feita toca uma cena curta do Davi trabalhando. Tarefas não feitas têm consequência: sem massa sovada, a padaria vende menos pão no dia seguinte.
 2. **18h — Academia Estrela:** Dona Cida escreve o plano do dia no quadro (ex.: "sparring e corrida"). Seguir o plano dá bônus; trocar é permitido, mas ela nota.
 3. **Noite — tempo livre:** o jogador abre o mapa do bairro e escolhe uma ou duas atividades: encontro com a Lívia, rolê com os colegas, ver lutas antigas em casa ou dormir cedo.
 
@@ -44,26 +44,32 @@ O dia dura cerca de 15 a 20 minutos reais. Dias de luta seguem o calendário do 
 
 ## Mecânicas: trabalho, treino, atributos e bônus
 
-Toda ação é um minigame curto, e a nota da execução (S, A, B ou C) multiplica o que o jogador ganha em dinheiro e atributos.
+O trabalho é decisão e o treino é execução: na padaria o jogador escolhe o que fazer e assiste a uma cena curta; na academia ele acerta o tempo de cada golpe, e a nota do treino (S, A, B ou C) multiplica os ganhos.
 
-### Trabalho na padaria
+### Trabalho na padaria: cenas e decisões
 
-| Tarefa | Minigame | Ganho principal |
+Cada tarefa é uma cena curta (5 a 10 segundos, pulável) do Davi trabalhando, sem botões durante a cena. O resultado depende de energia, moral e atributos, e alimenta o estado da padaria.
+
+| Tarefa | Limite por dia | Ganho do Davi | Efeito na padaria | Se não fizer |
+| --- | --- | --- | --- | --- |
+| Sovar massa | 2 | Força | Massa pronta para os pães do dia seguinte | Pouco pão amanhã: vendas caem |
+| Entregas de bike | 2 | Resistência, gorjeta | Clientes de entrega satisfeitos | Clientes perdidos, menos pedidos |
+| Balcão | 1 | Dinheiro, moral | Vendas do dia atendidas | Fila e reclamação; Vó cansa |
+
+### Estado da padaria
+
+A padaria tem estoque de massa, vendas do dia, caixa e clientela. Os números mudam com as decisões do jogador e disparam eventos: a Vó preocupada com o caixa, clientes migrando para o SuperMax, ou um dia bom de vendas que melhora a moral da casa. O destino da padaria no fim do jogo sai desse estado.
+
+### Treino na academia: golpes no tempo certo
+
+O treino acontece na própria cena: o Davi aparece no saco, na corda ou na manopla, e o jogador aperta a tecla do golpe no momento certo para ele sair perfeito. A janela de acerto começa larga e fica mais fácil de acertar conforme o Davi ganha experiência no treino e sobe Técnica e Velocidade.
+
+| Treino | Ação do jogador | Ganho principal |
 | --- | --- | --- |
-| Sovar massa | Ritmo | Força |
-| Carregar sacos | Força e equilíbrio | Força, resistência |
-| Entregas de bike | Rolagem lateral, desviar de obstáculos, prazo | Resistência, gorjeta |
-| Balcão | Atender rápido e sem erro | Dinheiro, moral |
-| Fornada | Tirar no ponto certo | Evita prejuízo e bronca |
-
-### Treino na academia
-
-| Treino | Minigame | Ganho principal |
-| --- | --- | --- |
-| Corda | Ritmo | Velocidade, resistência |
-| Saco | Combos com timing | Força, técnica |
-| Manopla com Dona Cida | Reação aos golpes chamados | Técnica, velocidade |
-| Corrida | Ritmo e fôlego num percurso | Resistência |
+| Saco | Jab, direto e gancho no tempo do saco | Força, técnica |
+| Corda | Pular no tempo da corda | Velocidade, resistência |
+| Manopla com Dona Cida | Responder ao golpe que ela chama, no tempo | Técnica, velocidade |
+| Corrida | Escolher o ritmo (cena) | Resistência |
 | Sparring | Luta curta e ativa com um colega | Todos, um pouco; afinidade |
 
 ### Atributos
@@ -74,7 +80,7 @@ Toda ação é um minigame curto, e a nota da execução (S, A, B ou C) multipli
 
 ### Bônus
 
-- **Sequência perfeita:** encadear tarefas com nota alta multiplica o bônus do dia.
+- **Sequência perfeita:** encadear treinos com nota alta multiplica o bônus do dia.
 - **Constância:** seguir o plano da Dona Cida vários dias seguidos dá bônus crescente; quebrar zera.
 - **Missões:** diárias e semanais ("3 entregas sem atraso", "escadaria 3 vezes").
 - **Desafios dos colegas:** Bia no saco, Marcão na corrida de madrugada.
@@ -240,7 +246,7 @@ O primeiro marco é um protótipo do Arco 1, para testar se o loop de rotina e l
 ### Protótipo (MVP)
 
 - Um dia completo jogável: padaria, academia às 18h e noite livre.
-- Minigames: sovar massa, entrega de bike, saco, corrida e sparring.
+- Cenas de trabalho (sovar massa, entregas, balcão) com estado da padaria; treino com golpes no tempo certo (saco, corda, manopla) e sparring.
 - Atributos, barras do dia e notas de execução.
 - Uma luta completa (Davi vs. Jaguar) com corner e knockdown.
 - Um colega com afinidade (Tuta) e o primeiro encontro com a Lívia.

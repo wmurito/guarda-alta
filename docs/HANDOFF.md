@@ -2,6 +2,15 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — Claude (mudança de design: trabalho e treino)
+
+- Decisão do Murito: o trabalho na padaria vira cenas curtas com limite por dia, e a ação está na decisão
+  de fazer ou não (com consequências no estado da padaria). O treino vira ação na cena: apertar a tecla
+  no tempo certo, com janela que fica mais fácil com a experiência. Lutas continuam ativas (premissa,
+  aguardando confirmação do Murito).
+- GDD atualizado (Pilares, Estrutura do dia, Mecânicas). Novas tarefas T-009 a T-013; T-012 (textos) feita.
+- Ordem sugerida para o GPT: T-009 → T-010 → T-011 → T-013 → T-005 → T-006.
+
 ## 2026-12-13 — GPT-6 Astra (T-004)
 
 Manopla com Dona Cida em REVISAR na branch `gpt/T-004-manopla`. A academia oferece 10 chamadas com janela adaptativa. A regra está em `scripts/core/treino_manopla.gd`. As falas vêm de `data/dialogos/manopla.json` e a nota usa Progressao.

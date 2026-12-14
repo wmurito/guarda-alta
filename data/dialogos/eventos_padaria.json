@@ -1,0 +1,56 @@
+{
+  "descricao": "Eventos disparados pelo estado da padaria ao fechar o dia. Cada evento tem título e falas curtas (quem, texto). Os gatilhos numéricos ficam no balance.json.",
+  "eventos": {
+    "pouco_pao": {
+      "titulo": "Vitrine vazia",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "Acabou o pão antes das sete. Não tinha massa, Davi."},
+        {"quem": "davi", "texto": "Foi mal, vó... amanhã eu sovo cedo."}
+      ]
+    },
+    "fila_balcao": {
+      "titulo": "Fila na porta",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "Fiquei sozinha no balcão. Três fregueses foram embora."},
+        {"quem": "vo_zilda", "texto": "Minhas pernas não são mais as mesmas, menino."}
+      ]
+    },
+    "entregas_perdidas": {
+      "titulo": "Pedido cancelado",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "A dona Neide ligou. Disse que vai pedir no SuperMax."},
+        {"quem": "davi", "texto": "Eu não consegui passar lá hoje..."}
+      ]
+    },
+    "cliente_supermax": {
+      "titulo": "Freguês sumido",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "Vi o seu Jorge saindo do SuperMax com sacola de pão."},
+        {"quem": "vo_zilda", "texto": "Quarenta anos de bairro e o povo troca por promoção."}
+      ]
+    },
+    "vo_preocupada_caixa": {
+      "titulo": "Contas na mesa",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "A conta da farinha venceu e o caixa não fecha."},
+        {"quem": "davi", "texto": "A gente dá um jeito, vó."},
+        {"quem": "vo_zilda", "texto": "A gente sempre deu. Mas tá ficando mais difícil."}
+      ]
+    },
+    "dia_bom_vendas": {
+      "titulo": "Dia de fila boa",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "Vendemos tudo hoje! Até o pão doce acabou."},
+        {"quem": "vo_zilda", "texto": "Senta aí que hoje tem bolo de fubá."}
+      ]
+    },
+    "padaria_em_alta": {
+      "titulo": "A esquina voltou a encher",
+      "falas": [
+        {"quem": "vo_zilda", "texto": "O povo tá voltando, Davi. Diz que nosso pão é outro nível."},
+        {"quem": "davi", "texto": "É o braço da senhora, vó."},
+        {"quem": "vo_zilda", "texto": "E o seu, que eu sei que acorda às quatro."}
+      ]
+    }
+  }
+}

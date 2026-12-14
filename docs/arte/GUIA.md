@@ -78,3 +78,25 @@ O gerador usa a grade original e cria somente arquivos ausentes. **A opção `--
 | Roupa da Dona Cida e luvas da Bia | `#985FA4` |
 | Massa, pão e reflexos | `#FFDF9D` |
 | Avental, aros e cabelo da Vó | `#E2D9CD` |
+
+## Cenários entregues (arte do Murito, convertida pelo Claude)
+
+Imagens geradas por IA a partir dos prompts do guia visual, reduzidas para a resolução do jogo com paleta
+limitada. Por enquanto cada cena tem só a camada `fundo` (imagem inteira); `meio` e `frente` serão separadas
+no Aseprite quando for preciso colocar objetos na frente dos personagens.
+
+| Cena | Arquivo | Tamanho | Chão (y onde os pés pisam) |
+| --- | --- | --- | --- |
+| Padaria (sovar, balcão) | `cenarios/padaria/fundo.png` | 640 × 360 | 300 |
+| Rua das entregas (rola em loop) | `cenarios/rua/fundo.png` | 1280 × 360 | 300 |
+| Academia (treinos, sparring) | `cenarios/academia/fundo.png` | 640 × 360 | 300 |
+| Hub da padaria | `cenarios/hub_padaria/fundo.png` | 640 × 360 | 300 |
+| Hub da academia | `cenarios/hub_academia/fundo.png` | 640 × 360 | 300 |
+| Hub da noite (praça) | `cenarios/hub_noite/fundo.png` | 640 × 360 | 300 |
+| Quadra da Vila (noite de lutas) | `cenarios/quadra/fundo.png` | 640 × 360 | 300 |
+
+Escala dos personagens nos cenários: 2× (o Davi fica com cerca de 150 px de altura na tela).
+Fichas de referência dos personagens e variações dos cenários: `docs/arte/referencias/`.
+
+Pendências de arte: quarto do Davi e oficina do Marcão; Dona Cida e Jaguar; separar `meio` e `frente`;
+retocar a emenda da rua (o carro fica semitransparente no ponto de junção).

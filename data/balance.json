@@ -34,32 +34,28 @@
     "moral": 70,
     "atributos": {"forca": 5, "velocidade": 5, "resistencia": 5, "defesa": 5, "tecnica": 5, "coracao": 5}
   },
+  "trabalho": {
+    "cena_duracao": 7.5, "chance_vo_zilda": 0.4,
+    "semente": 271, "variacao": 4.0,
+    "peso_energia": 0.5, "peso_moral": 0.3, "peso_atributo": 0.2,
+    "escala_atributo": 10.0, "teto_atributo": 100.0,
+    "minimo_boa": 75.0, "minimo_media": 45.0,
+    "notas": {"boa": "A", "media": "B", "ruim": "C"}
+  },
   "atividades": {
     "sovar_massa": {
-      "nome": "Sovar massa", "lugar": "padaria", "minigame": "ritmo",
-      "minigame_config": {"batidas": 8, "velocidade": 1.4, "zona": 0.18},
-      "minutos": 120, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 25,
+      "nome": "Sovar massa", "lugar": "padaria", "minigame": "",
+      "limite_dia": 2, "atributo_trabalho": "forca", "minutos": 120, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 25,
       "atributos": {"forca": 1.0, "resistencia": 0.3}
     },
     "balcao": {
-      "nome": "Atender no balcão", "lugar": "padaria", "minigame": "combo",
-      "minigame_config": {"golpes": 8, "janela": 1.4},
-      "minutos": 120, "energia": -8, "fome": 8, "moral": 3, "dinheiro": 30,
+      "nome": "Atender no balcão", "lugar": "padaria", "minigame": "",
+      "limite_dia": 1, "atributo_trabalho": "velocidade", "minutos": 120, "energia": -8, "fome": 8, "moral": 3, "dinheiro": 30,
       "atributos": {"velocidade": 0.5}
     },
     "entregas": {
-      "nome": "Entregas de bike", "lugar": "padaria", "minigame": "entrega_bike",
-      "minigame_config": {
-        "prazo": 6.0, "distancia": 1200, "velocidade": 150, "velocidade_maxima": 240,
-        "faixas": 3, "faixa_inicial": 1,
-        "obstaculos": [
-          {"tipo": "buraco", "posicao": 380},
-          {"tipo": "cachorro", "posicao": 690},
-          {"tipo": "carro", "posicao": 990}
-        ],
-        "rotas": [[1, 0, 2], [0, 2, 1], [2, 1, 0], [1, 2, 0]]
-      },
-      "minutos": 90, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 18,
+      "nome": "Entregas de bike", "lugar": "padaria", "minigame": "",
+      "limite_dia": 2, "atributo_trabalho": "resistencia", "minutos": 90, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 18,
       "atributos": {"resistencia": 1.0}
     },
     "lanche": {

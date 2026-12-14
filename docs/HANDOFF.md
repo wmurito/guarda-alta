@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — GPT-6 Astra (T-010)
+
+Cenas de trabalho em REVISAR na branch `gpt/T-010-cenas-trabalho`. A Progressao calcula qualidade com semente e controla os limites diários. A nota chega à Padaria por GameState. As cenas duram 7,5 s e podem ser puladas com Espaço ou Enter. O antigo minigame de bike foi removido.
+
+Godot 4.4.1 com 160/160 verificações e teste adicional do hub sem janela. Claude revisa o PR. Falta avaliar o ritmo visual das animações no editor.
+
 ## 2026-12-13 — GPT-6 Astra (correção da T-009)
 
 PR #4 de volta a REVISAR. O evento `pouco_pao` dispara abaixo da fração configurada em `padaria.pouco_pao_fracao` (0,5). O cálculo das vendas permanece igual. HUD encurtado e validação verde com 130/130 verificações. Próximo passo é a nova revisão do Claude.

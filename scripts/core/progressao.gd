@@ -18,6 +18,7 @@ var moral: float = 70.0
 var atributos: Dictionary = {}
 var sequencia: int = 0
 var treinados_hoje: Dictionary = {}
+var trabalhos_hoje: Dictionary = {}
 var energia_amanha: float = 80.0
 
 
@@ -38,6 +39,7 @@ func reiniciar() -> void:
 	for chave in atributos.keys():
 		atributos[chave] = float(atributos[chave])
 	sequencia = 0
+	trabalhos_hoje = {}
 	treinados_hoje = {}
 	energia_amanha = float(balance["energia_dia_seguinte_padrao"])
 
@@ -102,11 +104,31 @@ func atividades_disponiveis() -> Array[String]:
 	return lista
 
 
+func limite_atingido(id: String) -> bool:
+	var ativ: Dictionary = balance.atividades[id]
+	return ativ.has("limite_dia") and int(trabalhos_hoje.get(id, 0)) >= int(ativ.limite_dia)
+
+
+## A mesma tentativa dá a mesma legenda e nota, mesmo após recarregar ou pular.
+func qualidade_trabalho(id: String) -> String:
+	var cfg: Dictionary = balance.trabalho
+	var atributo := float(atributos[balance.atividades[id].atributo_trabalho])
+	var valor := minf(atributo * cfg.escala_atributo, cfg.teto_atributo)
+	var sorteio := RandomNumberGenerator.new()
+	sorteio.seed = hash([int(cfg.semente), dia, id, int(trabalhos_hoje.get(id, 0))])
+	var pontos: float = energia * cfg.peso_energia + moral * cfg.peso_moral + valor * cfg.peso_atributo
+	pontos += sorteio.randf_range(-cfg.variacao, cfg.variacao)
+	if pontos >= cfg.minimo_boa:
+		return "boa"
+	return "media" if pontos >= cfg.minimo_media else "ruim"
+
+
 ## Multiplicador total de ganho para uma nota, considerando sequência, cansaço e moral.
 func multiplicador(nota_obtida: String, tem_minigame: bool) -> float:
 	var mult := 1.0
-	if tem_minigame:
+	if nota_obtida != "-":
 		mult = float(balance["notas"][nota_obtida]["multiplicador"])
+	if tem_minigame:
 		var cfg_seq: Dictionary = balance["sequencia"]
 		var bonus_seq := minf(sequencia * float(cfg_seq["bonus_por_passo"]), float(cfg_seq["bonus_maximo"]))
 		mult *= 1.0 + bonus_seq
@@ -120,9 +142,14 @@ func multiplicador(nota_obtida: String, tem_minigame: bool) -> float:
 
 ## Aplica o resultado de uma atividade. Retorna um resumo para a UI.
 func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
+	if limite_atingido(id):
+		return {}
 	var ativ: Dictionary = balance["atividades"][id]
 	var tem_minigame := String(ativ.get("minigame", "")) != ""
 	var nota_obtida := nota(score) if tem_minigame else "-"
+	if ativ.has("atributo_trabalho"):
+		nota_obtida = balance.trabalho.notas[qualidade_trabalho(id)]
+		trabalhos_hoje[id] = int(trabalhos_hoje.get(id, 0)) + 1
 	var mult := multiplicador(nota_obtida, tem_minigame)
 
 	if tem_minigame:
@@ -174,6 +201,7 @@ func virar_dia() -> void:
 	energia = energia_amanha
 	energia_amanha = float(balance["energia_dia_seguinte_padrao"])
 	fome = clampf(fome + 20.0, 0.0, 100.0)
+	trabalhos_hoje = {}
 	treinados_hoje = {}
 
 
@@ -183,10 +211,12 @@ func para_dicionario() -> Dictionary:
 		"fome": fome, "moral": moral, "atributos": atributos.duplicate(),
 		"sequencia": sequencia, "treinados_hoje": treinados_hoje.duplicate(),
 		"energia_amanha": energia_amanha,
+		"trabalhos_hoje": trabalhos_hoje.duplicate(),
 	}
 
 
 func carregar_dicionario(d: Dictionary) -> void:
+	trabalhos_hoje = (d.get("trabalhos_hoje", {}) as Dictionary).duplicate()
 	dia = int(d.get("dia", dia))
 	minuto = float(d.get("minuto", minuto))
 	dinheiro = int(d.get("dinheiro", dinheiro))

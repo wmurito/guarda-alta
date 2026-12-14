@@ -33,6 +33,8 @@ static func carregar_json(caminho: String) -> Dictionary:
 
 func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 	var resumo := p.aplicar_atividade(id, score)
+	if resumo.is_empty():
+		return {}
 	padaria.registrar(id, resumo.nota)
 	estado_mudou.emit()
 	return resumo

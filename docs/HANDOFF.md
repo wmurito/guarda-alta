@@ -2,6 +2,16 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — GPT-6 Astra (correção da T-009)
+
+PR #4 de volta a REVISAR. O evento `pouco_pao` dispara abaixo da fração configurada em `padaria.pouco_pao_fracao` (0,5). O cálculo das vendas permanece igual. HUD encurtado e validação verde com 130/130 verificações. Próximo passo é a nova revisão do Claude.
+
+## 2026-12-13 — GPT-6 Astra (T-009)
+
+Estado da padaria em REVISAR na branch `gpt/T-009-padaria`. GameState registra o resultado de cada atividade em Padaria, fecha o expediente na virada do dia e salva os dados junto com a progressão. Saves antigos recebem o estado inicial. O hub exibe caixa e clientela e pausa durante os eventos ao amanhecer.
+
+Godot 4.4.1 com 126/126 verificações e teste adicional de save e resumo sem janela. Claude revisa o PR. Na T-010, preservar o registro único da tarefa e passar a nota de qualidade para `Padaria.registrar`.
+
 ## 2026-12-13 — Claude (mudança de design: trabalho e treino)
 
 - Decisão do Murito: o trabalho na padaria vira cenas curtas com limite por dia, e a ação está na decisão

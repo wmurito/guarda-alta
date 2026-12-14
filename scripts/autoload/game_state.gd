@@ -5,14 +5,17 @@ signal estado_mudou
 
 const CAMINHO_BALANCE := "res://data/balance.json"
 const CAMINHO_SAVE := "user://save.json"
+const Padaria := preload("res://scripts/core/padaria.gd")
 
 var balance: Dictionary = {}
 var p: Progressao
+var padaria: Padaria
 
 
 func _ready() -> void:
 	balance = carregar_json(CAMINHO_BALANCE)
 	p = Progressao.new(balance)
+	padaria = Padaria.new(balance.padaria)
 	carregar_jogo()
 
 
@@ -30,20 +33,25 @@ static func carregar_json(caminho: String) -> Dictionary:
 
 func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 	var resumo := p.aplicar_atividade(id, score)
+	padaria.registrar(id, resumo.nota)
 	estado_mudou.emit()
 	return resumo
 
 
-func virar_dia() -> void:
+func virar_dia() -> Array[String]:
+	var eventos := padaria.fechar_dia()
 	p.virar_dia()
 	salvar_jogo()
 	estado_mudou.emit()
+	return eventos
 
 
 func salvar_jogo() -> void:
 	var arquivo := FileAccess.open(CAMINHO_SAVE, FileAccess.WRITE)
 	if arquivo:
-		arquivo.store_string(JSON.stringify(p.para_dicionario(), "  "))
+		var dados := p.para_dicionario()
+		dados.padaria = padaria.para_dicionario()
+		arquivo.store_string(JSON.stringify(dados, "  "))
 
 
 func carregar_jogo() -> void:
@@ -52,9 +60,11 @@ func carregar_jogo() -> void:
 	var dados := carregar_json(CAMINHO_SAVE)
 	if not dados.is_empty():
 		p.carregar_dicionario(dados)
+		padaria = Padaria.new(balance.padaria, dados.get("padaria", {}))
 
 
 func novo_jogo() -> void:
 	p.reiniciar()
+	padaria = Padaria.new(balance.padaria)
 	salvar_jogo()
 	estado_mudou.emit()

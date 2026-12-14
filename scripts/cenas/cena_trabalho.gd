@@ -5,9 +5,10 @@ signal finished
 
 const TINTA := Color("#201e34")
 const OURO := Color("#ffca61")
-const PELE := Color("#bd724f")
-const CAMISA := Color("#54d5bf")
+const Personagem := preload("res://scripts/arte/personagem.gd")
 
+var _davi: Personagem
+var _fila: Array[Personagem] = []
 var _id: String
 var _tempo: float = 0.0
 var _duracao: float
@@ -23,6 +24,59 @@ func configurar(id: String, qualidade: String, config: Dictionary) -> void:
 	_legendas.append(falas[qualidade].pick_random())
 	if randf() < config.chance_vo_zilda:
 		_legendas.append("Vó Zilda — " + String(falas.vo_zilda.pick_random()))
+	_montar_personagens()
+
+
+func _criar(id: String, animacao: String, posicao: Vector2) -> Personagem:
+	var ator := Personagem.new()
+	ator.configurar(id)
+	ator.position = posicao
+	ator.repetir(animacao)
+	add_child(ator)
+	return ator
+
+
+func _montar_personagens() -> void:
+	if _id == "entregas":
+		_davi = _criar("davi", "pedalar", Vector2(246, 235))
+		return
+	if _id == "sovar_massa":
+		_criar("vo_zilda", "parada", Vector2(142, 230))
+		_davi = _criar("davi", "sovar", Vector2(278, 230))
+	else:
+		_criar("vo_zilda", "atender", Vector2(61, 227))
+		_davi = _criar("davi", "atender", Vector2(140, 227))
+	var balcao := Node2D.new()
+	add_child(balcao)
+	var massa := _id == "sovar_massa"
+	var area := Rect2(0, 202, 640, 64) if massa else Rect2(0, 178, 236, 88)
+	_rect_balcao(balcao, area, Color("#523142"))
+	_rect_balcao(balcao, Rect2(area.position, Vector2(area.size.x, 12)), OURO)
+	if not massa:
+		for i in 5:
+			_fila.append(_criar("cliente", "andar", Vector2.ZERO))
+		_atualizar_personagens()
+
+
+func _rect_balcao(pai: Node, area: Rect2, cor: Color) -> void:
+	var bloco := ColorRect.new()
+	bloco.position = area.position
+	bloco.size = area.size
+	bloco.color = cor
+	bloco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pai.add_child(bloco)
+
+
+func _atualizar_personagens() -> void:
+	if _id == "entregas":
+		_davi.position = Vector2(246 + sin(_tempo * 2) * 24, 235 + sin(_tempo * 9) * 2).round()
+	elif _id == "balcao":
+		var passo := _tempo / 1.5
+		var avanco := smoothstep(0.4, 1.0, fposmod(passo, 1.0))
+		for i in _fila.size():
+			var lugar := posmod(i - floori(passo), _fila.size())
+			_fila[i].position = Vector2(roundf(262 + (lugar - avanco) * 104), 263)
+			_fila[i].repetir("parado" if avanco == 0.0 else "andar")
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -33,6 +87,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
+	_atualizar_personagens()
 	if _tempo >= _duracao:
 		_terminar()
 	else:
@@ -66,13 +121,6 @@ func _draw() -> void:
 	_texto("ESPAÇO ou ENTER para pular", 341, 12, OURO)
 
 
-func _pessoa(x: float, y: float, cor: Color) -> void:
-	draw_rect(Rect2(x - 24, y, 48, 68), cor)
-	draw_rect(Rect2(x - 17, y - 38, 34, 38), PELE)
-	draw_rect(Rect2(x - 19, y - 42, 38, 13), TINTA)
-	draw_rect(Rect2(x + 8, y - 22, 4, 5), TINTA)
-
-
 func _padaria() -> void:
 	draw_rect(Rect2(0, 42, 640, 224), Color("#84556a"))
 	for y in [90, 142]:
@@ -80,35 +128,6 @@ func _padaria() -> void:
 		for x in range(26, 640, 54):
 			draw_rect(Rect2(x - 18, y - 15, 36, 15), OURO)
 			draw_rect(Rect2(x - 12, y - 19, 24, 5), Color("#ffdf9d"))
-	var ciclo := (1.0 - cos(_tempo * TAU)) / 2.0
-	if _id == "sovar_massa":
-		_personagem_sovando(ciclo)
-	else:
-		_pessoa(140, 126, CAMISA)
-		draw_rect(Rect2(0, 178, 236, 88), Color("#523142"))
-		draw_rect(Rect2(0, 178, 236, 12), OURO)
-		draw_rect(Rect2(185, 143, 32, 35), Color.WHEAT)
-		var cores := [Color.CORAL, Color.SKY_BLUE, Color.PLUM, Color.OLIVE_DRAB]
-		var passo := _tempo / 1.5
-		for i in range(floori(passo), floori(passo) + 5):
-			var x := 320 + (i - passo) * 104
-			var marcha := sin(_tempo * 12 + i)
-			for lado in [-1, 1]:
-				draw_line(Vector2(x, 200), Vector2(x + lado * 16 * marcha, 257), TINTA, 12)
-			_pessoa(x, 140 + absf(marcha) * 4, cores[i % cores.size()])
-
-
-func _personagem_sovando(ciclo: float) -> void:
-	_pessoa(278 + ciclo * 10, 117 + ciclo * 12, CAMISA)
-	draw_rect(Rect2(0, 202, 640, 64), Color("#523142"))
-	draw_rect(Rect2(0, 202, 640, 12), OURO)
-	var altura := 33 - ciclo * 16
-	draw_rect(Rect2(320 - ciclo * 12, 202 - altura, 80 + ciclo * 24, altura), Color.WHEAT)
-	for lado in [-1, 1]:
-		var ombro := Vector2(278 + lado * 20, 128 + ciclo * 12)
-		var mao := Vector2(356 + lado * 18, 130 + ciclo * 56)
-		draw_line(ombro, mao, PELE, 12)
-		draw_circle(mao, 9, PELE)
 
 
 func _rua() -> void:
@@ -123,21 +142,3 @@ func _rua() -> void:
 	draw_rect(Rect2(0, 166, 640, 100), Color("#42435c"))
 	for x in range(-deslocamento % 64, 640, 64):
 		draw_rect(Rect2(x, 248, 32, 3), Color("#9794ac"))
-	_bike(Vector2(246 + sin(_tempo * 2) * 24, 192 + sin(_tempo * 9) * 2))
-
-
-func _bike(centro: Vector2) -> void:
-	draw_set_transform(centro, 0, Vector2(2, 2))
-	for x in [-15, 15]:
-		var roda := Vector2(x, 8)
-		draw_circle(roda, 10, TINTA)
-		draw_arc(roda, 9, 0, TAU, 16, Color.WHITE, 2)
-		draw_line(roda, roda + Vector2.from_angle(_tempo * 8) * 8, Color.WHITE)
-		draw_line(roda, Vector2(0, -5), Color.TURQUOISE, 3)
-	draw_rect(Rect2(-22, -16, 13, 13), OURO)
-	draw_rect(Rect2(-8, -17, 14, 15), Color.TURQUOISE)
-	draw_rect(Rect2(-4, -28, 11, 11), Color("#bd724f"))
-	draw_rect(Rect2(-5, -30, 13, 5), TINTA)
-	draw_line(Vector2(3, -13), Vector2(14, -8), Color("#bd724f"), 4)
-	draw_line(Vector2(14, -9), Vector2(15, 8), Color.TURQUOISE, 2)
-	draw_set_transform(Vector2.ZERO)

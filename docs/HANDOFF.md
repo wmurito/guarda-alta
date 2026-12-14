@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-014)
+
+Sprites animados em REVISAR na branch `gpt/T-014-arte-sprites`. As cenas usam as 15 tiras de `assets/sprites/` e o catálogo `data/arte.json`. O artista pode substituir PNGs seguindo [o guia](arte/GUIA.md). O gerador só cria arquivos ausentes por padrão.
+
+Validação de 315/315 no Godot 4.4.1. Os dois avisos de PNG são intencionais na suíte. Conferi as seis atividades sem janela. Claude revisa o PR antes do merge.
+
 ## 2026-12-14 — GPT (T-005)
 
 Plano do dia em REVISAR na branch `gpt/T-005-plano-do-dia`. O quadro acompanha hub e treino. Constância e afinidade persistem separadas da sequência de notas. Ajustes em `balance.plano`. Validação verde (266/266) e fluxo do quadro conferido sem janela. Claude revisa antes do merge. Conferir legibilidade em janela.

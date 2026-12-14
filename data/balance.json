@@ -23,6 +23,10 @@
     "B": {"minimo": 0.5, "multiplicador": 1.0},
     "C": {"minimo": 0.0, "multiplicador": 0.5}
   },
+  "plano": {
+    "semente": 705, "quantidade": 2, "treinos": ["saco", "corda", "manopla"],
+    "bonus_por_dia": 0.05, "bonus_maximo": 0.25, "afinidade_por_plano": 1
+  },
   "sequencia": {"bonus_por_passo": 0.1, "bonus_maximo": 0.5},
   "cansaco": {"energia_baixa": 30, "multiplicador_energia_baixa": 0.6},
   "moral": {"multiplicador_minimo": 0.7, "multiplicador_maximo": 1.1},

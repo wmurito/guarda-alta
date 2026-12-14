@@ -3,11 +3,13 @@ extends RefCounted
 ## Regras puras da rotina do Davi: relógio, períodos, notas, ganhos, cansaço e virada do dia.
 ## Não depende de nós de cena, então pode ser testada em headless (tests/run_tests.gd).
 
+const Plano := preload("res://scripts/core/plano_do_dia.gd")
 const PERIODO_PADARIA := "padaria"
 const PERIODO_ACADEMIA := "academia"
 const PERIODO_NOITE := "noite"
 const ORDEM_NOTAS: Array[String] = ["S", "A", "B", "C"]
 
+var plano: Plano
 var balance: Dictionary
 var dia: int = 1
 var minuto: float = 0.0
@@ -31,6 +33,7 @@ func _init(dados_balance: Dictionary) -> void:
 func reiniciar() -> void:
 	var inicio: Dictionary = balance["inicio"]
 	dia = 1
+	plano = Plano.new(balance.plano, dia)
 	minuto = float(balance["dia"]["inicio_minuto"])
 	dinheiro = int(inicio["dinheiro"])
 	energia = float(inicio["energia"])
@@ -67,6 +70,8 @@ func avancar_tempo(segundos_reais: float) -> bool:
 	var antes := periodo_atual()
 	var limite := float(balance["dia"]["fim_minuto"])
 	minuto = minf(minuto + segundos_reais * float(balance["dia"]["minutos_por_segundo_real"]), limite)
+	if periodo_atual() == PERIODO_NOITE and antes != PERIODO_NOITE:
+		plano.encerrar()
 	return periodo_atual() != antes
 
 
@@ -77,6 +82,7 @@ func pular_para_proximo_periodo() -> void:
 		PERIODO_PADARIA:
 			minuto = float(cfg["academia_minuto"])
 		PERIODO_ACADEMIA:
+			plano.encerrar()
 			minuto = float(cfg["noite_minuto"])
 		_:
 			minuto = float(cfg["fim_minuto"])
@@ -133,7 +139,7 @@ func multiplicador(nota_obtida: String, eh_treino: bool) -> float:
 	if eh_treino:
 		var cfg_seq: Dictionary = balance["sequencia"]
 		var bonus_seq := minf(sequencia * float(cfg_seq["bonus_por_passo"]), float(cfg_seq["bonus_maximo"]))
-		mult *= 1.0 + bonus_seq
+		mult *= (1.0 + bonus_seq) * (1.0 + plano.bonus())
 	var cfg_cansaco: Dictionary = balance["cansaco"]
 	if energia < float(cfg_cansaco["energia_baixa"]):
 		mult *= float(cfg_cansaco["multiplicador_energia_baixa"])
@@ -154,6 +160,8 @@ func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 		qualidade = qualidade_trabalho(id)
 		nota_obtida = balance.trabalho.notas[qualidade]
 		trabalhos_hoje[id] = int(trabalhos_hoje.get(id, 0)) + 1
+	# O treino que completa o plano já recebe o novo bônus.
+	var afinidade := plano.registrar(id) if eh_treino and periodo_atual() == PERIODO_ACADEMIA else 0
 	var mult := multiplicador(nota_obtida, eh_treino)
 
 	if eh_treino:
@@ -178,11 +186,15 @@ func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 	moral = clampf(moral + float(ativ.get("moral", 0)), 0.0, 100.0)
 	minuto = minf(minuto + float(ativ.get("minutos", 0)), float(balance["dia"]["fim_minuto"]))
 
+	if periodo_atual() == PERIODO_NOITE:
+		plano.encerrar()
+
 	if ativ.get("encerra_dia", false):
 		energia_amanha = float(ativ.get("energia_dia_seguinte", energia_amanha))
 		minuto = float(balance["dia"]["fim_minuto"])
 
 	return {
+		"afinidade_cida": afinidade,
 		"id": id,
 		"nome": ativ["nome"],
 		"nota": nota_obtida,
@@ -201,7 +213,9 @@ func virar_dia() -> void:
 			continue  # Coração não decai: só cresce com relações e história.
 		if not treinados_hoje.has(attr):
 			atributos[attr] = maxf(1.0, float(atributos[attr]) - decai)
+	plano.encerrar()
 	dia += 1
+	plano.iniciar_dia(dia)
 	minuto = float(balance["dia"]["inicio_minuto"])
 	energia = energia_amanha
 	energia_amanha = float(balance["energia_dia_seguinte_padrao"])
@@ -212,6 +226,7 @@ func virar_dia() -> void:
 
 func para_dicionario() -> Dictionary:
 	return {
+		"plano": plano.para_dicionario(),
 		"dia": dia, "minuto": minuto, "dinheiro": dinheiro, "energia": energia,
 		"fome": fome, "moral": moral, "atributos": atributos.duplicate(),
 		"sequencia": sequencia, "treinados_hoje": treinados_hoje.duplicate(),
@@ -227,6 +242,7 @@ func carregar_dicionario(d: Dictionary) -> void:
 		experiencia[id] = int(salva.get(id, 0))
 	trabalhos_hoje = (d.get("trabalhos_hoje", {}) as Dictionary).duplicate()
 	dia = int(d.get("dia", dia))
+	plano = Plano.new(balance.plano, dia, d.get("plano", {}))
 	minuto = float(d.get("minuto", minuto))
 	dinheiro = int(d.get("dinheiro", dinheiro))
 	energia = float(d.get("energia", energia))

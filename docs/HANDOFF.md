@@ -2,6 +2,10 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-005)
+
+Plano do dia em REVISAR na branch `gpt/T-005-plano-do-dia`. O quadro acompanha hub e treino. Constância e afinidade persistem separadas da sequência de notas. Ajustes em `balance.plano`. Validação verde (266/266) e fluxo do quadro conferido sem janela. Claude revisa antes do merge. Conferir legibilidade em janela.
+
 ## 2026-12-13 — GPT-6 Astra (T-013)
 
 Manopla em REVISAR na branch `gpt/T-013-manopla-timing`. Saco, corda e manopla agora compartilham CenaTreino e TimingGolpe. A experiência da manopla persiste no save. Mantive o JSON de falas e removi a tela e as regras antigas da manopla.

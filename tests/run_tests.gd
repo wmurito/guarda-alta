@@ -17,6 +17,7 @@ func _init() -> void:
 	var testes: Array[Callable] = [
 		_teste_balance_valido,
 		_teste_entregas,
+		_teste_manopla,
 		_teste_notas,
 		_teste_periodos_e_relogio,
 		_teste_atividade_aplica_ganhos,
@@ -219,3 +220,47 @@ func _teste_entregas() -> void:
 	jogo._process(1)
 	_checar(notas.size() == 1 and notas[0] == 0.25, "finished emite a fração válida uma vez")
 	jogo.free()
+
+
+func _teste_manopla() -> void:
+	const Treino := preload("res://scripts/core/treino_manopla.gd")
+	var p := _nova()
+	p.pular_para_proximo_periodo()
+	_checar("manopla" in p.atividades_disponiveis(), "manopla na academia")
+	var ganhos: Dictionary = p.aplicar_atividade("manopla", 1.0).ganhos
+	_checar(ganhos.tecnica > 0 and ganhos.velocidade > 0, "manopla treina técnica e velocidade")
+
+	var config: Dictionary = _balance.atividades.manopla.minigame_config.duplicate(true)
+	config.golpes = 4
+	config.janela_inicial = 1.0
+	config.reducao_por_acerto = 0.3
+	config.janela_minima = 0.5
+	var treino := Treino.new(config)
+	treino.responder("jab")
+	_checar(treino.tentativas == 0, "ignora golpe antes da chamada")
+	treino.avancar(treino.restante)
+	treino.avancar(0.99)
+	treino.responder(treino.golpe)
+	treino.responder(treino.golpe)
+	_checar(treino.acertos == 1 and is_equal_approx(treino.janela, 0.7), "acerto reduz janela uma vez")
+	treino.avancar(treino.restante)
+	treino.responder("direto" if treino.golpe == "jab" else "jab")
+	_checar(treino.resultado == "erro" and treino.janela == 1.0, "erro restaura janela")
+	treino.avancar(treino.restante)
+	treino.responder(treino.golpe)
+	treino.avancar(treino.restante)
+	treino.avancar(treino.janela)
+	treino.responder(treino.golpe)
+	_checar(treino.resultado == "lento" and treino.janela == 1.0, "prazo esgotado restaura janela")
+	treino.avancar(treino.restante)
+	treino.responder(treino.golpe)
+	treino.avancar(treino.restante)
+	treino.responder(treino.golpe)
+	_checar(treino.tentativas == 4 and treino.pontuacao() == 0.5, "placar final imutável")
+
+	var perfeito := Treino.new(config)
+	for i in perfeito.total:
+		perfeito.avancar(perfeito.restante)
+		perfeito.responder(perfeito.golpe)
+	_checar(perfeito.janela == 0.5 and perfeito.pontuacao() == 1.0, "janela mínima e nota máxima")
+	_checar(perfeito.resultado == "acerto_perfeito", "acerto na janela mínima usa fala especial")

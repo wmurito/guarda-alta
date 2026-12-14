@@ -2,6 +2,10 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-016)
+
+Em REVISAR na branch `gpt/T-016-vagas-elenco`. As 26 tiras de Marcão, Tuta, Lívia, Caio e Jaguar estão disponíveis para cenas futuras. Todas olham à esquerda e seguem a tabela técnica de `docs/arte/personagens.md`. O gerador preserva todos os PNGs existentes. Godot 4.4.1 passou em 470/470 verificações.
+
 ## 2026-12-14 — GPT (T-006)
 
 Sparring com Bia em REVISAR na branch `gpt/T-006-sparring`. Um round por pontos de 60 segundos com fôlego do Davi, padrão da Bia e nota integrada à academia. O sparring é um treino extra e não muda o sorteio do plano. Os ajustes ficam em `atividades.sparring.treino` no balance.json. O guia de arte inclui sete tiras novas.

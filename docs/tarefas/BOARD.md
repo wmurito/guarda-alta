@@ -24,6 +24,6 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-013](T-013.md) | Manopla no formato de golpes no tempo certo | gpt | T-011 | FEITO |
 | [T-014](T-014.md) | Preparar o jogo para receber a arte (sprites animados) | gpt | — | FEITO |
 | [T-015](T-015.md) | Cenários como imagens (ambientação) | gpt | T-014 | A FAZER |
-| [T-016](T-016.md) | Vagas de sprite para o resto do elenco | gpt | T-014 | A FAZER |
+| [T-016](T-016.md) | Vagas de sprite para o resto do elenco | gpt | T-014 | REVISAR |
 
 Ordem sugerida para o GPT: T-015 → T-016.

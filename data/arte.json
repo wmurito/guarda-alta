@@ -55,5 +55,66 @@
       "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true},
       "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 4, "loop": true}
     }
+  },
+  "marcao": {
+    "largura": 140,
+    "altura": 104,
+    "escala": 2,
+    "animacoes": {
+      "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 4, "loop": true},
+      "rir": {"arquivo": "rir.png", "quadros": 4, "fps": 8, "loop": true},
+      "treinar_pneu": {"arquivo": "treinar_pneu.png", "quadros": 6, "fps": 10, "loop": true},
+      "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
+      "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 20, "loop": false},
+      "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false}
+    }
+  },
+  "tuta": {
+    "largura": 120,
+    "altura": 96,
+    "escala": 2,
+    "animacoes": {
+      "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 4, "loop": true},
+      "falar": {"arquivo": "falar.png", "quadros": 4, "fps": 8, "loop": true},
+      "cair": {"arquivo": "cair.png", "quadros": 6, "fps": 12, "loop": false},
+      "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
+      "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 20, "loop": false},
+      "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false}
+    }
+  },
+  "livia": {
+    "largura": 96,
+    "altura": 88,
+    "escala": 2,
+    "animacoes": {
+      "parada": {"arquivo": "parada.png", "quadros": 4, "fps": 4, "loop": true},
+      "fotografar": {"arquivo": "fotografar.png", "quadros": 4, "fps": 8, "loop": false},
+      "andar": {"arquivo": "andar.png", "quadros": 6, "fps": 10, "loop": true},
+      "sentar_banco": {"arquivo": "sentar_banco.png", "quadros": 3, "fps": 6, "loop": false}
+    }
+  },
+  "caio": {
+    "largura": 120,
+    "altura": 96,
+    "escala": 2,
+    "animacoes": {
+      "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 6, "loop": true},
+      "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
+      "jab_rapido": {"arquivo": "jab_rapido.png", "quadros": 5, "fps": 24, "loop": false},
+      "esquiva": {"arquivo": "esquiva.png", "quadros": 5, "fps": 16, "loop": false},
+      "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false}
+    }
+  },
+  "jaguar": {
+    "largura": 130,
+    "altura": 100,
+    "escala": 2,
+    "animacoes": {
+      "provocar": {"arquivo": "provocar.png", "quadros": 4, "fps": 8, "loop": true},
+      "avancar": {"arquivo": "avancar.png", "quadros": 6, "fps": 10, "loop": true},
+      "golpe_largo": {"arquivo": "golpe_largo.png", "quadros": 6, "fps": 14, "loop": false},
+      "cansado": {"arquivo": "cansado.png", "quadros": 4, "fps": 6, "loop": true},
+      "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false}
+    }
   }
 }

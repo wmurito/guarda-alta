@@ -6,6 +6,16 @@ const Cena := preload("res://scripts/cenas/cena_treino.gd")
 
 func executar(balance: Dictionary, checar: Callable) -> void:
 	var catalogo: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Personagem.CATALOGO))
+	var elenco := {
+		"marcao": ["parado", "rir", "treinar_pneu", "guarda", "jab", "levar_golpe"],
+		"tuta": ["parado", "falar", "cair", "guarda", "jab", "levar_golpe"],
+		"livia": ["parada", "fotografar", "andar", "sentar_banco"],
+		"caio": ["parado", "guarda", "jab_rapido", "esquiva", "levar_golpe"],
+		"jaguar": ["provocar", "avancar", "golpe_largo", "cansado", "levar_golpe"],
+	}
+	for id in elenco:
+		var animacoes: Dictionary = catalogo.get(id, {}).get("animacoes", {})
+		checar.call(animacoes.has_all(elenco[id]), "animações obrigatórias de " + id)
 	for id in catalogo:
 		var dados: Dictionary = catalogo[id]
 		var ator := Personagem.new()
@@ -22,6 +32,9 @@ func executar(balance: Dictionary, checar: Callable) -> void:
 			checar.call(lista.get_frame_count(nome) == n and lista.get_animation_speed(nome) == anim.fps
 				and lista.get_animation_loop(nome) == anim.loop, "configuração de %s/%s" % [id, nome])
 			var ultimo := lista.get_frame_texture(nome, n - 1) as AtlasTexture
+			if id in elenco:
+				var caminho := "%s%s/%s.png" % [Personagem.RAIZ, id, nome]
+				checar.call(ultimo.atlas.resource_path == caminho, "tira carregada de " + caminho)
 			checar.call(ultimo.region == Rect2((n - 1) * dados.largura, 0, dados.largura, dados.altura),
 				"último recorte de %s/%s" % [id, nome])
 		ator.free()

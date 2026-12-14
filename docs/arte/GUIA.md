@@ -40,6 +40,34 @@ Caminhos relativos a `assets/sprites/`. Todas as dimensões estão em pixels, an
 | `vo_zilda/atender.png` | 64 × 80 | 6 | 384 × 80 | 6 | Sim |
 | `cliente/andar.png` | 48 × 72 | 8 | 384 × 72 | 10 | Sim |
 | `cliente/parado.png` | 48 × 72 | 4 | 192 × 72 | 4 | Sim |
+| `marcao/parado.png` | 140 × 104 | 4 | 560 × 104 | 4 | Sim |
+| `marcao/rir.png` | 140 × 104 | 4 | 560 × 104 | 8 | Sim |
+| `marcao/treinar_pneu.png` | 140 × 104 | 6 | 840 × 104 | 10 | Sim |
+| `marcao/guarda.png` | 140 × 104 | 4 | 560 × 104 | 4 | Sim |
+| `marcao/jab.png` | 140 × 104 | 7 | 980 × 104 | 20 | Não |
+| `marcao/levar_golpe.png` | 140 × 104 | 5 | 700 × 104 | 20 | Não |
+| `tuta/parado.png` | 120 × 96 | 4 | 480 × 96 | 4 | Sim |
+| `tuta/falar.png` | 120 × 96 | 4 | 480 × 96 | 8 | Sim |
+| `tuta/cair.png` | 120 × 96 | 6 | 720 × 96 | 12 | Não |
+| `tuta/guarda.png` | 120 × 96 | 4 | 480 × 96 | 4 | Sim |
+| `tuta/jab.png` | 120 × 96 | 7 | 840 × 96 | 20 | Não |
+| `tuta/levar_golpe.png` | 120 × 96 | 5 | 600 × 96 | 20 | Não |
+| `livia/parada.png` | 96 × 88 | 4 | 384 × 88 | 4 | Sim |
+| `livia/fotografar.png` | 96 × 88 | 4 | 384 × 88 | 8 | Não |
+| `livia/andar.png` | 96 × 88 | 6 | 576 × 88 | 10 | Sim |
+| `livia/sentar_banco.png` | 96 × 88 | 3 | 288 × 88 | 6 | Não |
+| `caio/parado.png` | 120 × 96 | 4 | 480 × 96 | 6 | Sim |
+| `caio/guarda.png` | 120 × 96 | 4 | 480 × 96 | 4 | Sim |
+| `caio/jab_rapido.png` | 120 × 96 | 5 | 600 × 96 | 24 | Não |
+| `caio/esquiva.png` | 120 × 96 | 5 | 600 × 96 | 16 | Não |
+| `caio/levar_golpe.png` | 120 × 96 | 5 | 600 × 96 | 20 | Não |
+| `jaguar/provocar.png` | 130 × 100 | 4 | 520 × 100 | 8 | Sim |
+| `jaguar/avancar.png` | 130 × 100 | 6 | 780 × 100 | 10 | Sim |
+| `jaguar/golpe_largo.png` | 130 × 100 | 6 | 780 × 100 | 14 | Não |
+| `jaguar/cansado.png` | 130 × 100 | 4 | 520 × 100 | 6 | Sim |
+| `jaguar/levar_golpe.png` | 130 × 100 | 5 | 650 × 100 | 20 | Não |
+
+Marcão, Tuta, Lívia, Caio e Jaguar olham para a esquerda. A [tabela técnica](personagens.md#tabela-técnica-do-novo-elenco-para-a-t-016) define os tempos. As tiras estão disponíveis para cenas futuras.
 
 ## Poses e sincronia
 
@@ -64,7 +92,7 @@ godot --headless --path . --script res://tools/gerar_placeholders.gd
 godot --headless --path . --import
 ```
 
-O gerador usa a grade original e cria somente arquivos ausentes. **A opção `-- --substituir` no primeiro comando sobrescreve todas as tiras, inclusive arte final.** Use-a apenas em uma cópia de trabalho com as medidas originais.
+O gerador cria apenas sprites ausentes e preserva todos os PNGs existentes, mesmo com a opção antiga `--substituir`.
 
 ## Paleta provisória
 

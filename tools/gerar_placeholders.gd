@@ -1,5 +1,5 @@
 extends SceneTree
-## Gera só as tiras ausentes. Passe -- --substituir para refazer todas.
+## Preserva todos os PNGs existentes, inclusive com a opção antiga --substituir.
 
 const TINTA := Color("#211c31")
 const PELE := Color("#c17c54")
@@ -10,6 +10,10 @@ const UVA := Color("#985fa4")
 const CREME := Color("#ffdf9d")
 const MARROM := Color("#995940")
 const PRATA := Color("#e2d9cd")
+const ELENCO := {
+	"marcao": Color("#efba92"), "tuta": Color("#47995c"), "livia": Color("#53678e"),
+	"caio": Color("#dadbee"), "jaguar": Color("#ed8738"),
+}
 
 var imagem: Image
 var base: Vector2i
@@ -27,7 +31,7 @@ func _init() -> void:
 		for nome in dados.animacoes:
 			var anim: Dictionary = dados.animacoes[nome]
 			var caminho := pasta + String(anim.arquivo)
-			if FileAccess.file_exists(caminho) and not OS.get_cmdline_user_args().has("--substituir"):
+			if FileAccess.file_exists(caminho):
 				continue
 			var n := int(anim.quadros)
 			var largura := int(dados.largura)
@@ -37,7 +41,7 @@ func _init() -> void:
 				base = Vector2i(i * largura + (largura >> 1), dados.altura)
 				var fase := float(i) / maxi(1, n - 1)
 				_desenhar(id, nome, fase, TAU * i / n)
-				if id == "bia":
+				if id == "bia" or id in ELENCO:
 					var posicao := Vector2i(i * largura, 0)
 					var quadro := imagem.get_region(Rect2i(posicao, Vector2i(largura, dados.altura)))
 					quadro.flip_x()
@@ -74,6 +78,9 @@ func _desenhar(id: String, nome: String, fase: float, ciclo: float) -> void:
 	var salto := sin(PI * fase) if nome == "pular_corda" else 0.0
 	var acao := sin(PI * fase)
 	var ritmo := (1 - cos(ciclo)) / 2.0
+	if id in ELENCO:
+		_elenco(id, nome, fase, ciclo, ritmo)
+		return
 	var frente := id in ["davi", "vo_zilda", "bia"]
 	var pele := MARROM if id == "dona_cida" else PELE
 	var camisa: Color = {"davi": VERDE, "vo_zilda": OURO, "dona_cida": UVA, "cliente": LUVA, "bia": OURO}[id]
@@ -132,7 +139,7 @@ func _desenhar(id: String, nome: String, fase: float, ciclo: float) -> void:
 		_bracos(nome, acao, x, y, UVA if id == "bia" else LUVA)
 
 
-func _bracos(nome: String, acao: float, x: float, y: float, luva: Color) -> void:
+func _bracos(nome: String, acao: float, x: float, y: float, luva: Color, pele: Color = PELE) -> void:
 	for lado in [-1, 1]:
 		var ombro := Vector2(x + lado * 8, y + 6)
 		if nome == "pular_corda":
@@ -150,8 +157,8 @@ func _bracos(nome: String, acao: float, x: float, y: float, luva: Color) -> void
 		elif nome in ["esquiva", "levar_golpe"]:
 			mao += Vector2(x, acao * 8)
 			cotovelo.x += x
-		_linha(ombro, cotovelo, 3, PELE)
-		_linha(cotovelo, mao, 3, PELE)
+		_linha(ombro, cotovelo, 3, pele)
+		_linha(cotovelo, mao, 3, pele)
 		_bola(mao.x, mao.y, 6, luva)
 		_caixa(mao.x - 3, mao.y - 4, 5, 2, CREME)
 
@@ -191,3 +198,92 @@ func _bicicleta(ciclo: float) -> void:
 	_caixa(7, -46, 2, 2, TINTA)
 	_linha(Vector2(14, -31), Vector2(18, -12), 1, VERDE)
 	_linha(Vector2(1, -36), Vector2(14, -31), 2, PELE)
+
+
+# As poses são desenhadas para a direita e espelhadas quadro a quadro ao salvar.
+func _elenco(id: String, nome: String, fase: float, ciclo: float, ritmo: float) -> void:
+	var acao := sin(PI * fase)
+	var pele := MARROM if id in ["marcao", "jaguar"] else PELE
+	var largura := 16 if id == "marcao" else (8 if id in ["livia", "tuta"] else 11)
+	var x := 0.0
+	var y := (-63.0 if id == "marcao" else -56.0) + 2 * ritmo
+	match nome:
+		"rir": y -= 5 * absf(sin(ciclo))
+		"cair":
+			x -= 22 * sin(PI * fase)
+			y += 27 * sin(PI * fase)
+		"sentar_banco":
+			x -= 9 * fase
+			y += 13 * fase
+		"treinar_pneu", "cansado":
+			x += 8 * ritmo
+			y += 9 * ritmo
+		"esquiva", "levar_golpe":
+			x -= 11 * acao
+			y += (16 if nome == "esquiva" else -4) * acao
+		"jab", "jab_rapido", "golpe_largo": x += 5 * acao
+	for lado: int in [-1, 1]:
+		var pe := Vector2(12 * lado, -4)
+		var joelho := Vector2(x + lado * 8, y + 38)
+		if nome in ["andar", "avancar"]:
+			pe.x = lado * 15 * sin(ciclo)
+			pe.y -= maxf(0, lado * cos(ciclo)) * 6
+			joelho.x = pe.x * 0.6 + 4
+		elif nome in ["cair", "sentar_banco"]:
+			var dobrar := acao if nome == "cair" else fase
+			pe.x += 18 * dobrar
+			joelho = joelho.lerp(Vector2(pe.x, -17 if nome == "sentar_banco" else -6), dobrar)
+		_linha(Vector2(x + lado * 5, y + 22), joelho, 4, TINTA)
+		_linha(joelho, pe, 3, pele if id == "tuta" else TINTA)
+		_caixa(pe.x - 4, pe.y, 12, 4, PRATA)
+	_caixa(x - largura, y, largura * 2, 24, ELENCO[id])
+	_caixa(x - largura, y + 20, largura * 2, 4, LUVA if id == "tuta" else TINTA)
+	_caixa(x - 8, y - 17, 16, 17, pele)
+	if id == "marcao":
+		_caixa(x - 8, y - 5, 17, 6, TINTA)
+	elif id == "jaguar":
+		_caixa(x - 6, y - 14, 5, 1, TINTA)
+		for i in 4:
+			_caixa(x - 10 + i * 5, y + 21, 3, 2, OURO)
+	else:
+		var cabelo: Color = {"caio": CREME, "tuta": MARROM}.get(id, TINTA)
+		_caixa(x - 9, y - 20, 18, 7, cabelo)
+		if id == "livia":
+			_caixa(x - 11, y - 17, 7, 21, cabelo)
+			_caixa(x - 4, y - 15, 4, 2, OURO)
+	_caixa(x + 4, y - 11, 2, 3, TINTA)
+	if nome in ["rir", "falar", "cansado"]:
+		_caixa(x + 2, y - 5, 6, 1 + roundi(3 * ritmo), PRATA)
+	if id == "livia" or nome in ["rir", "falar", "cair", "treinar_pneu", "provocar", "cansado"]:
+		_gesto(id, nome, Vector2(x, y), fase, ritmo, pele)
+	else:
+		var golpe: String = {"jab_rapido": "jab", "golpe_largo": "gancho"}.get(nome, nome)
+		_bracos(golpe, acao, x, y, PRATA if id == "caio" else LUVA, pele)
+
+
+func _gesto(id: String, nome: String, tronco: Vector2, fase: float, ritmo: float, pele: Color) -> void:
+	var alvo := tronco + Vector2(14, 13)
+	match nome:
+		"fotografar": alvo.y -= 22 * fase
+		"falar", "provocar": alvo += Vector2(12 * ritmo, -20 * ritmo)
+		"cair": alvo += Vector2(-29, 11) if fase < 1.0 else Vector2(5, -17)
+		"cansado": alvo += Vector2(-6, 15)
+		"treinar_pneu":
+			var centro := 44 + 5 * ritmo
+			_linha(Vector2(44, -102), Vector2(centro, -66), 1, PRATA)
+			_bola(centro, -49, 18, TINTA)
+			_bola(centro, -49, 10, PRATA)
+			_bola(centro, -49, 7, TINTA)
+			alvo = Vector2(15 + 13 * ritmo, -49)
+	for lado: int in [-1, 1]:
+		var mao := alvo + Vector2(lado * 5, 0)
+		_linha(tronco + Vector2(lado * 8, 4), mao, 3, pele)
+		if id in ["tuta", "jaguar"]:
+			_bola(mao.x, mao.y, 5, LUVA)
+			if nome == "cair" and fase == 1.0:
+				_caixa(mao.x, mao.y - 10, 3, 7, LUVA)
+	if id == "livia":
+		_caixa(alvo.x - 5, alvo.y - 4, 12, 9, TINTA)
+		_caixa(alvo.x + 7, alvo.y - 3, 4, 7, PRATA)
+		if nome == "fotografar" and fase == 1.0:
+			_bola(alvo.x + 15, alvo.y - 5, 4, OURO)

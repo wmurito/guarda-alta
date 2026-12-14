@@ -15,7 +15,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-004](T-004.md) | Minigame de manopla com a Dona Cida | gpt | T-001 | FEITO |
 | [T-005](T-005.md) | Plano do dia da Dona Cida e bônus de constância | gpt | T-001 | FEITO |
 | [T-006](T-006.md) | Sparring simplificado | gpt | T-011 | FEITO |
-| [T-007](T-007.md) | Diálogos do Arco 1 (movida para o Sprint 2) | claude | — | FAZENDO |
+| [T-007](T-007.md) | Diálogos do Arco 1 (movida para o Sprint 2) | claude | — | REVISAR |
 | [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | FEITO |
 | [T-009](T-009.md) | Estado da padaria e consequências | gpt | — | FEITO |
 | [T-010](T-010.md) | Trabalho na padaria vira cenas com limite por dia | gpt | T-009 | FEITO |
@@ -31,7 +31,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
-| [T-007](T-007.md) | Diálogos do Arco 1 | claude | — | FAZENDO |
+| [T-007](T-007.md) | Diálogos do Arco 1 | claude | — | REVISAR |
 | [T-017](T-017.md) | Sistema de diálogo | gpt | T-007 | A FAZER |
 | [T-018](T-018.md) | Calendário da história | gpt | T-017 | A FAZER |
 | [T-019](T-019.md) | Primeira luta oficial: Davi vs. Jaguar | gpt | T-006, T-017, T-018 | A FAZER |

@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-017)
+
+Sistema de diálogo em REVISAR na branch `gpt/T-017-dialogo`. Para a T-018, use `tocar_dialogo(id)` no hub, escute `dialogo_encerrado(id)` e consulte `GameState.p.marcas`. F3 abre a proposta da Dona Cida no editor e grava as escolhas no save atual. O quarto tem fundo provisório e o Jaguar usa uma pose estática de `provocar`.
+
+Godot 4.4.1 passou em 856/856 verificações. As 14 cenas do Arco 1 também foram percorridas com save isolado.
+
 ## 2026-12-14 — GPT (T-016)
 
 Em REVISAR na branch `gpt/T-016-vagas-elenco`. As 26 tiras de Marcão, Tuta, Lívia, Caio e Jaguar estão disponíveis para cenas futuras. Todas olham à esquerda e seguem a tabela técnica de `docs/arte/personagens.md`. O gerador preserva todos os PNGs existentes. Godot 4.4.1 passou em 470/470 verificações.

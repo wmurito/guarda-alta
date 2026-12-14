@@ -22,6 +22,7 @@ var sequencia: int = 0
 var treinados_hoje: Dictionary = {}
 var trabalhos_hoje: Dictionary = {}
 var experiencia: Dictionary = {}
+var marcas: Dictionary = {}
 var energia_amanha: float = 80.0
 
 
@@ -31,6 +32,7 @@ func _init(dados_balance: Dictionary) -> void:
 
 
 func reiniciar() -> void:
+	marcas = {}
 	var inicio: Dictionary = balance["inicio"]
 	dia = 1
 	plano = Plano.new(balance.plano, dia)
@@ -233,10 +235,12 @@ func para_dicionario() -> Dictionary:
 		"energia_amanha": energia_amanha,
 		"trabalhos_hoje": trabalhos_hoje.duplicate(),
 		"experiencia": experiencia.duplicate(),
+		"marcas": marcas.duplicate(),
 	}
 
 
 func carregar_dicionario(d: Dictionary) -> void:
+	marcas = (d.get("marcas", {}) as Dictionary).duplicate()
 	var salva: Dictionary = d.get("experiencia", {})
 	for id in experiencia:
 		experiencia[id] = int(salva.get(id, 0))

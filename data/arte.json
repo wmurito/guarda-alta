@@ -1,0 +1,45 @@
+{
+  "davi": {
+    "largura": 120,
+    "altura": 96,
+    "escala": 2,
+    "animacoes": {
+      "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 4, "loop": true},
+      "sovar": {"arquivo": "sovar.png", "quadros": 8, "fps": 8, "loop": true},
+      "pedalar": {"arquivo": "pedalar.png", "quadros": 8, "fps": 12, "loop": true},
+      "atender": {"arquivo": "atender.png", "quadros": 6, "fps": 6, "loop": true},
+      "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 20, "loop": false},
+      "direto": {"arquivo": "direto.png", "quadros": 7, "fps": 20, "loop": false},
+      "gancho": {"arquivo": "gancho.png", "quadros": 7, "fps": 20, "loop": false},
+      "pular_corda": {"arquivo": "pular_corda.png", "quadros": 7, "fps": 20, "loop": false}
+    }
+  },
+  "dona_cida": {
+    "largura": 96,
+    "altura": 88,
+    "escala": 2,
+    "animacoes": {
+      "parada": {"arquivo": "parada.png", "quadros": 4, "fps": 4, "loop": true},
+      "manopla_segurar": {"arquivo": "manopla_segurar.png", "quadros": 9, "fps": 4, "loop": true},
+      "manopla_impacto": {"arquivo": "manopla_impacto.png", "quadros": 7, "fps": 20, "loop": false}
+    }
+  },
+  "vo_zilda": {
+    "largura": 64,
+    "altura": 80,
+    "escala": 2,
+    "animacoes": {
+      "parada": {"arquivo": "parada.png", "quadros": 4, "fps": 4, "loop": true},
+      "atender": {"arquivo": "atender.png", "quadros": 6, "fps": 6, "loop": true}
+    }
+  },
+  "cliente": {
+    "largura": 48,
+    "altura": 72,
+    "escala": 2,
+    "animacoes": {
+      "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true},
+      "parado": {"arquivo": "parado.png", "quadros": 4, "fps": 4, "loop": true}
+    }
+  }
+}

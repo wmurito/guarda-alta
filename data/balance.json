@@ -62,6 +62,15 @@
       "minutos": 60, "energia": -15, "fome": 10, "moral": 0, "dinheiro": 0,
       "atributos": {"forca": 1.0, "tecnica": 1.0}
     },
+    "manopla": {
+      "nome": "Manopla com Dona Cida", "lugar": "academia", "minigame": "manopla",
+      "minigame_config": {
+        "golpes": 10, "janela_inicial": 1.5, "janela_minima": 0.6, "reducao_por_acerto": 0.12,
+        "tempo_inicio": 3.0, "tempo_resposta": 0.85, "tempo_fim": 2.6
+      },
+      "minutos": 45, "energia": -12, "fome": 9, "moral": 0, "dinheiro": 0,
+      "atributos": {"tecnica": 1.0, "velocidade": 0.7}
+    },
     "corda": {
       "nome": "Pular corda", "lugar": "academia", "minigame": "ritmo",
       "minigame_config": {"batidas": 10, "velocidade": 2.0, "zona": 0.15},

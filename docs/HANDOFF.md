@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — GPT-6 Astra (T-004)
+
+Manopla com Dona Cida em REVISAR na branch `gpt/T-004-manopla`. A academia oferece 10 chamadas com janela adaptativa. A regra está em `scripts/core/treino_manopla.gd`. As falas vêm de `data/dialogos/manopla.json` e a nota usa Progressao.
+
+Validação verde no Godot 4.4.1 com 100/100 verificações. Teste adicional pelo hub confirmou os quatro finais sem janela. Claude revisa o PR e Gemini pode avaliar o ritmo no editor.
+
 ## 2026-12-13 — GPT-6 Astra (T-002)
 
 Entregas de bike em REVISAR na branch `gpt/T-002-entrega-bike`. Quatro pedidos de seis segundos, ↑/↓ mudam de faixa e → acelera. Rotas, prazos e ganhos ficam em `data/balance.json`. A gorjeta usa o ganho de dinheiro padrão da atividade.

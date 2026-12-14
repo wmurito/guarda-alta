@@ -62,7 +62,7 @@ A padaria tem estoque de massa, vendas do dia, caixa e clientela. Os números mu
 
 ### Treino na academia: golpes no tempo certo
 
-O treino acontece na própria cena: o Davi aparece no saco, na corda ou na manopla, e o jogador aperta a tecla do golpe no momento certo para ele sair perfeito. A janela de acerto começa larga e fica mais fácil de acertar conforme o Davi ganha experiência no treino e sobe Técnica e Velocidade.
+O treino acontece na própria cena: o Davi aparece no saco, na corda ou na manopla, e o jogador aperta a tecla do golpe no momento certo para ele sair perfeito. A janela de acerto começa curta e aumenta conforme o Davi ganha experiência naquele treino e sobe Técnica e Velocidade, até um limite: treinar fica mais fácil com o tempo.
 
 | Treino | Ação do jogador | Ganho principal |
 | --- | --- | --- |

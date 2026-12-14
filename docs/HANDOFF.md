@@ -2,6 +2,13 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — Claude
+
+- Murito confirmou: a janela de acerto do treino começa curta e aumenta com a experiência (GDD corrigido).
+- T-013 feita (PR #7). Criada a T-014: preparar o jogo para receber a arte (sprites animados, imagens
+  provisórias geradas por script, guia para artista).
+- Ordem sugerida para o GPT: T-005 → T-014 → T-006.
+
 ## 2026-12-13 — GPT-6 Astra (T-013)
 
 Manopla em REVISAR na branch `gpt/T-013-manopla-timing`. Saco, corda e manopla agora compartilham CenaTreino e TimingGolpe. A experiência da manopla persiste no save. Mantive o JSON de falas e removi a tela e as regras antigas da manopla.

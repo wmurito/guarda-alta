@@ -131,7 +131,7 @@ func _focar_atividade() -> void:
 func _atualizar_hud() -> void:
 	var p := GameState.p
 	var loja := GameState.padaria
-	_hud_padaria.text = "Padaria   •   Caixa R$ %d   •   Clientela %d   •   Pães hoje %d   •   Fornadas para amanhã %d" % [
+	_hud_padaria.text = "Padaria · Caixa R$ %d · Clientela %d · Pães %d · Fornadas amanhã %d" % [
 		loja.caixa, loja.clientela, loja.paes, loja.estoque_massa]
 	_hud.text = "Dia %d  |  %s  |  R$ %d  |  Energia %d  |  Fome %d  |  Moral %d  |  Sequência %d" % [
 		p.dia, p.hora_texto(), p.dinheiro, int(p.energia), int(p.fome), int(p.moral), p.sequencia]

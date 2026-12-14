@@ -63,7 +63,7 @@ func fechar_dia() -> Array[String]:
 
 func _selecionar_eventos(demanda: int) -> Array[String]:
 	var gatilhos := {
-		"pouco_pao": paes < demanda,
+		"pouco_pao": paes < demanda * _config.pouco_pao_fracao,
 		"fila_balcao": not _balcao,
 		"entregas_perdidas": not _entregas,
 		"cliente_supermax": clientela <= _config.clientela_baixa,

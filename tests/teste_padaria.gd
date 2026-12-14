@@ -24,7 +24,8 @@ func executar(config: Dictionary, checar: Callable) -> void:
 	reaberta.registrar("balcao", "B")
 	reaberta.registrar("entregas", "C")
 	eventos = reaberta.fechar_dia()
-	checar.call(reaberta.vendas == 100 and "pouco_pao" in eventos, "pão limita as vendas")
+	checar.call(reaberta.vendas == 100, "pão limita as vendas")
+	checar.call("pouco_pao" not in eventos, "uma sova cobre mais de metade da demanda")
 	checar.call(reaberta.clientela == 57, "não repete bônus de ontem")
 	reaberta.fechar_dia()
 	checar.call(reaberta.vendas == 0, "sem sovar não há pão amanhã")
@@ -47,6 +48,14 @@ func executar(config: Dictionary, checar: Callable) -> void:
 	checar.call(alta.clientela == 100, "clientela respeita teto")
 	checar.call("dia_bom_vendas" in eventos and "padaria_em_alta" in eventos, "boas vendas e clientela alta")
 	var ajuste := config.duplicate(true)
+	# Com demanda de 110 pães, o limite inicial é 55.
+	var abaixo := Padaria.new(config, {"paes": 54})
+	var limite := Padaria.new(config, {"paes": 55})
+	checar.call("pouco_pao" in abaixo.fechar_dia(), "54 de 110 dispara pouco_pao")
+	checar.call("pouco_pao" not in limite.fechar_dia(), "55 de 110 não dispara pouco_pao")
+	ajuste.pouco_pao_fracao = 0.75
+	var personalizado := Padaria.new(ajuste, {"paes": 55})
+	checar.call("pouco_pao" in personalizado.fechar_dia(), "fração configurada altera o gatilho")
 	ajuste.preco_pao = 1.5
 	ajuste.fator_demanda = 1.0
 	ajuste.prioridade = ["entregas_perdidas", "fila_balcao"]

@@ -13,7 +13,7 @@
     "clientela_minima": 0, "clientela_maxima": 100,
     "perda_sem_entregas": 6, "ganho_por_tarefa_boa": 1, "notas_boas": ["S", "A"],
     "caixa_baixo": 50, "clientela_baixa": 35, "clientela_alta": 75,
-    "vendas_boas": 130, "max_eventos": 2,
+    "vendas_boas": 130, "pouco_pao_fracao": 0.5, "max_eventos": 2,
     "prioridade": ["vo_preocupada_caixa", "pouco_pao", "cliente_supermax",
                    "fila_balcao", "entregas_perdidas", "dia_bom_vendas", "padaria_em_alta"]
   },

@@ -15,7 +15,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-004](T-004.md) | Minigame de manopla com a Dona Cida | gpt | T-001 | FEITO |
 | [T-005](T-005.md) | Plano do dia da Dona Cida e bônus de constância | gpt | T-001 | FEITO |
 | [T-006](T-006.md) | Sparring simplificado | gpt | T-011 | FEITO |
-| [T-007](T-007.md) | Diálogos do Arco 1, cenas 1 a 4 (dados) | claude | — | A FAZER |
+| [T-007](T-007.md) | Diálogos do Arco 1 (movida para o Sprint 2) | claude | — | FAZENDO |
 | [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | FEITO |
 | [T-009](T-009.md) | Estado da padaria e consequências | gpt | — | FEITO |
 | [T-010](T-010.md) | Trabalho na padaria vira cenas com limite por dia | gpt | T-009 | FEITO |
@@ -24,6 +24,17 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-013](T-013.md) | Manopla no formato de golpes no tempo certo | gpt | T-011 | FEITO |
 | [T-014](T-014.md) | Preparar o jogo para receber a arte (sprites animados) | gpt | — | FEITO |
 | [T-015](T-015.md) | Cenários como imagens (ambientação) | gpt | T-014 | FEITO |
-| [T-016](T-016.md) | Vagas de sprite para o resto do elenco | gpt | T-014 | REVISAR |
+| [T-016](T-016.md) | Vagas de sprite para o resto do elenco | gpt | T-014 | FEITO |
 
-Ordem sugerida para o GPT: T-015 → T-016.
+
+## Sprint 2 — "A história acontece"
+
+| Tarefa | Título | Papel | Depende de | Status |
+| --- | --- | --- | --- | --- |
+| [T-007](T-007.md) | Diálogos do Arco 1 | claude | — | FAZENDO |
+| [T-017](T-017.md) | Sistema de diálogo | gpt | T-007 | A FAZER |
+| [T-018](T-018.md) | Calendário da história | gpt | T-017 | A FAZER |
+| [T-019](T-019.md) | Primeira luta oficial: Davi vs. Jaguar | gpt | T-006, T-017, T-018 | A FAZER |
+| [T-003](T-003.md) | Balanceamento (jogar 21 dias e ajustar) | gemini | — | A FAZER |
+
+Ordem sugerida para o GPT: T-017 → T-018 → T-019.

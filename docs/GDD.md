@@ -20,27 +20,31 @@ Dec 12, 2026 · @Wellington Murito
 3. **Tudo aparece no ringue:** o que você treinou, com quem conviveu e como trabalhou decide a luta.
 4. **Coração antes de força:** relações e história pesam tanto quanto atributos.
 
-## Estrutura do dia e cenas
+## Estrutura do dia e locais
 
-Cada dia tem três blocos fixos e um relógio que corre enquanto o jogador age; dentro de cada bloco a ordem e o capricho das tarefas são escolha dele.
+O jogo segue o formato do Punch Club: o bairro é dividido em locais vistos de lado, cada um numa tela. O Davi aparece no cenário e anda até onde o jogador clica. Clicar no forno, no saco de pancada ou numa pessoa faz ele caminhar até lá e começar a ação. Trabalho e treino abrem os minigames curtos de tecla no tempo certo, cuja nota multiplica os ganhos. Para trocar de local, o jogador abre o mapa da Vila Estrela, e a viagem gasta tempo do relógio. Não há mundo aberto: a liberdade está em escolher para onde ir e o que fazer com as horas do dia.
 
-1. **Manhã e tarde — Padaria:** o jogador vê as tarefas do dia (sovar massa, entregas, balcão) e decide quais fazer, cada uma com limite de vezes por dia. Cada tarefa feita toca uma cena curta do Davi trabalhando. Tarefas não feitas têm consequência: sem massa sovada, a padaria vende menos pão no dia seguinte.
-2. **18h — Academia Estrela:** Dona Cida escreve o plano do dia no quadro (ex.: "sparring e corrida"). Seguir o plano dá bônus; trocar é permitido, mas ela nota.
-3. **Noite — tempo livre:** o jogador abre o mapa do bairro e escolhe uma ou duas atividades: encontro com a Lívia, rolê com os colegas, ver lutas antigas em casa ou dormir cedo.
+A rotina continua a mesma, agora como horários dos locais:
 
-O dia dura cerca de 15 a 20 minutos reais. Dias de luta seguem o calendário do capítulo e substituem a rotina.
+1. **Das 4h às 18h — Padaria:** o jogador escolhe as tarefas (sovar massa no forno, entregas pela cesta, balcão), cada uma com limite de vezes por dia. Tarefas não feitas têm consequência: sem massa sovada, a padaria vende menos pão no dia seguinte.
+2. **Das 18h às 21h — Academia Estrela:** Dona Cida escreve o plano do dia no quadro. Seguir o plano dá bônus; trocar é permitido, mas ela nota.
+3. **Noite — tempo livre:** pelo mapa, o jogador vai à praça (Lívia, pipoqueiro), à casa (lutas antigas na TV, dormir) ou a outro lugar aberto.
 
-### Cenas
+**Na tela o tempo todo:** fome, energia e ânimo em barras, dinheiro, relógio com o dia e o nome do local. Os atributos de luta ficam num painel que o jogador abre quando quiser.
 
-| Cena | O que se faz | Desbloqueio |
-| --- | --- | --- |
-| Padaria da Vó Zilda | Sovar massa, fornada, entregas, balcão | Início |
-| Academia Estrela | Saco, corda, manopla, sparring | Arco 1, cena 4 |
-| Escadaria do morro | Corrida, desafios do Marcão | Arco 1, cena 5 |
-| Praça | Encontros, barra fixa, eventos | Arco 1, cena 6 |
-| Casa do Davi | Descanso, estudo de lutas, cenas da família | Início |
-| Oficina do Marcão | Missões e treinos especiais | Afinidade com Marcão |
-| Ginásios de luta | Lutas do calendário | Por capítulo |
+O dia dura cerca de 15 a 20 minutos reais. Dias de luta seguem o calendário do capítulo e levam o jogador ao local da luta.
+
+### Locais
+
+| Local | Pontos clicáveis | Pessoas | Desbloqueio |
+| --- | --- | --- | --- |
+| Padaria da Vó Zilda | Forno (sovar), balcão, vitrine (lanche), cesta de entregas | Vó Zilda | Início |
+| Escadaria do Morro | Entrada da padaria, 212 degraus (corrida) | Marcão, de madrugada | Início; Marcão depois da cena 5 |
+| Academia Estrela | Saco, corda, ringue (sparring), quadro do treino, portão | Dona Cida (manopla), Bia, Tuta | Arco 1, cena 4 |
+| Praça da Matriz | Banco, barra fixa, pipoqueiro | Lívia, à noite | Arco 1, cena 3 |
+| Casa do Davi | Cama (dormir), TV (lutas antigas), pôster | — | Início |
+| Oficina do Marcão | Pneu pendurado, carro | Marcão, de dia | Arco 1, cena 5 |
+| Quadra / ginásios | Ringue | Adversários, plateia | Só em dia de luta |
 
 ## Mecânicas: trabalho, treino, atributos e bônus
 
@@ -245,7 +249,7 @@ O primeiro marco é um protótipo do Arco 1, para testar se o loop de rotina e l
 
 ### Protótipo (MVP)
 
-- Um dia completo jogável: padaria, academia às 18h e noite livre.
+- Um dia completo jogável no formato Punch Club: locais com o Davi andando, mapa do bairro, padaria, academia às 18h e noite livre.
 - Cenas de trabalho (sovar massa, entregas, balcão) com estado da padaria; treino com golpes no tempo certo (saco, corda, manopla) e sparring.
 - Atributos, barras do dia e notas de execução.
 - Uma luta completa (Davi vs. Jaguar) com corner e knockdown.

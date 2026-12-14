@@ -16,6 +16,7 @@ func _init() -> void:
 	_balance = _ler_balance()
 	var testes: Array[Callable] = [
 		_teste_balance_valido,
+		_teste_entregas,
 		_teste_notas,
 		_teste_periodos_e_relogio,
 		_teste_atividade_aplica_ganhos,
@@ -175,4 +176,46 @@ func _teste_minigame_combo_score() -> void:
 	jogo.registrar(1.0, "Boa!")
 	jogo.registrar(0.0, "Errou!")
 	_checar(is_equal_approx(resultado[0], 0.5), "combo: um acerto e um erro dão score 0.5")
+	jogo.free()
+
+
+func _teste_entregas() -> void:
+	var p := _nova()
+	_checar("entregas" in p.atividades_disponiveis(), "entregas na padaria")
+	var ganhos := p.aplicar_atividade("entregas", 1.0)
+	_checar(ganhos.dinheiro > 0 and ganhos.ganhos.resistencia > 0, "gorjeta e resistência")
+	var jogo := preload("res://scripts/minigames/entrega_bike.gd").new()
+	var config: Dictionary = _balance.atividades.entregas.minigame_config.duplicate(true)
+	jogo.configurar(config, "Entregas")
+	for rota in config.rotas:
+		for i in config.obstaculos.size():
+			if jogo.percurso.faixa == int(rota[i]):
+				jogo.percurso.mudar_faixa(-1 if jogo.percurso.faixa > 0 else 1)
+			var trecho := float(config.obstaculos[i].posicao) + 1.0 - jogo.percurso.distancia
+			jogo.percurso.avancar(trecho / config.velocidade_maxima, true)
+		jogo.percurso.avancar((config.distancia - jogo.percurso.distancia) / config.velocidade_maxima, true)
+	_checar(jogo.percurso.pontuacao() == 1.0, "todas as rotas do balance permitem entrega perfeita")
+
+	config.rotas = [[1], [1], [1], [1]]
+	config.obstaculos = [{"posicao": 400, "tipo": "carro"}]
+	config.velocidade = 100
+	config.velocidade_maxima = 200
+	config.distancia = 1000
+	config.prazo = 5
+	jogo.configurar(config, "Entregas")
+	var notas: Array[float] = []
+	jogo.finished.connect(func(nota: float) -> void: notas.append(nota))
+	var percurso := jogo.percurso
+	percurso.avancar(5, true)
+	_checar(percurso.acertos == 0 and percurso.bateu == false, "batida invalida só a rota atual")
+	percurso.mudar_faixa(-1)
+	percurso.mudar_faixa(-1)
+	_checar(percurso.faixa == 0, "bike fica na pista")
+	percurso.avancar(5, true)
+	_checar(percurso.acertos == 1, "chegada no limite conta")
+	percurso.avancar(5, false)
+	_checar(percurso.acertos == 1 and percurso.rota == 3, "atraso sem batida não conta")
+	jogo._process(6)
+	jogo._process(1)
+	_checar(notas.size() == 1 and notas[0] == 0.25, "finished emite a fração válida uma vez")
 	jogo.free()

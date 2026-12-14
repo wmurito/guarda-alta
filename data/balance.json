@@ -36,6 +36,21 @@
       "minutos": 120, "energia": -8, "fome": 8, "moral": 3, "dinheiro": 30,
       "atributos": {"velocidade": 0.5}
     },
+    "entregas": {
+      "nome": "Entregas de bike", "lugar": "padaria", "minigame": "entrega_bike",
+      "minigame_config": {
+        "prazo": 6.0, "distancia": 1200, "velocidade": 150, "velocidade_maxima": 240,
+        "faixas": 3, "faixa_inicial": 1,
+        "obstaculos": [
+          {"tipo": "buraco", "posicao": 380},
+          {"tipo": "cachorro", "posicao": 690},
+          {"tipo": "carro", "posicao": 990}
+        ],
+        "rotas": [[1, 0, 2], [0, 2, 1], [2, 1, 0], [1, 2, 0]]
+      },
+      "minutos": 90, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 18,
+      "atributos": {"resistencia": 1.0}
+    },
     "lanche": {
       "nome": "Lanchar na padaria", "lugar": "padaria", "minigame": "",
       "minutos": 30, "energia": 5, "fome": -40, "moral": 2, "dinheiro": -5,

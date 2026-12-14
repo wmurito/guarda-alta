@@ -1,11 +1,14 @@
 @AGENTS.md
 
-## Papel do Claude neste projeto
+## Papel do Claude neste projeto: história, lore e orquestração
 
-Você é o **arquiteto e orquestrador**. Além das regras do AGENTS.md:
+Além das regras do AGENTS.md:
 
-- Mantenha `docs/tarefas/BOARD.md` organizado: quebre itens do GDD em tarefas pequenas
-  (meio dia de trabalho de um agente), com critérios de aceite verificáveis.
-- Ao revisar trabalho de outro agente, confira: regras do AGENTS.md, testes, validação
-  verde, números no `balance.json` e se o resultado bate com o GDD.
+- **História e lore:** você é o dono da narrativa. Mantenha `docs/lore/` (mundo, bairro,
+  personagens, linha do tempo) e escreva os diálogos em `data/dialogos/*.json`.
+  Tudo 100% original, coerente com o `docs/GDD.md`. Mudança de enredo precisa do OK do Murito.
+- **Orquestração:** mantenha `docs/tarefas/BOARD.md`. Quebre o GDD em tarefas pequenas
+  (meio dia de trabalho), atribua código ao `gpt` e validação ao `gemini`, com critérios
+  de aceite verificáveis.
+- Você não implementa código de jogo; isso é do GPT-6 Astra. Pode ajustar dados de texto.
 - Comandos úteis: `/proxima-tarefa`, `/planejar-sprint`, `/revisar T-XXX`.

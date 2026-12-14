@@ -1,7 +1,7 @@
 # AGENTS.md — Regras do projeto Guarda Alta
 
 Este arquivo é a fonte única de regras para TODOS os agentes de IA deste projeto
-(Claude Code, Codex/ChatGPT com GPT-6 Astra e Antigravity/Gemini). Leia inteiro antes de qualquer tarefa.
+(Claude, Codex/ChatGPT com GPT-6 Astra e Antigravity com Gemini 4 Neon). Leia inteiro antes de qualquer tarefa.
 
 ## O jogo
 
@@ -27,6 +27,8 @@ scripts/core/            Lógica pura, sem nós de cena (testável em headless)
 scripts/autoload/        GameState: ponte entre a lógica pura e as cenas
 scripts/minigames/       Um script por minigame; todos emitem `finished(score: float)`
 scripts/main.gd          Hub do dia (HUD, períodos, lista de atividades)
+data/dialogos/           Diálogos do jogo em JSON (escritos pelo Claude)
+docs/lore/               Bíblia da lore: mundo, personagens, linha do tempo (Claude)
 scenes/                  Cenas .tscn
 tests/run_tests.gd       Testes automatizados (rodam sem janela)
 docs/tarefas/            Quadro e fichas de tarefas (orquestração entre agentes)
@@ -72,7 +74,14 @@ janela. Tarefa só está pronta com **0 testes falhando e 0 erros de script**.
 
 | Agente | Papel | Faz |
 | --- | --- | --- |
-| GPT-6 Astra (Codex / ChatGPT) | Criador principal | Implementa minigames, cenas, UI e sistemas de jogo; escreve diálogos e textos |
-| Claude (Claude Code / claude.ai) | Arquiteto e orquestrador | Quebra o GDD em tarefas, define arquitetura, implementa sistemas centrais, revisa código |
-| Gemini (Antigravity) | Testes e balanceamento | Joga e testa no editor, ajusta `balance.json`, revisa entregas do GPT |
+| Claude (Claude Code / claude.ai) | História, lore e orquestração | Escreve a história, os diálogos e a lore (`docs/lore/`, `data/dialogos/`); quebra o GDD em tarefas e mantém o quadro |
+| GPT-6 Astra (Codex / ChatGPT) | Desenvolvimento | Implementa todo o código: minigames, cenas, UI, sistemas e ferramentas |
+| Gemini 4 Neon (Antigravity) | Testes e validação | Joga e testa no editor, roda a validação, revisa e aprova as entregas, aponta bugs e problemas de balanceamento |
 | Murito | Dono do produto | Prioriza o quadro, aprova design, joga e dá feedback |
+
+### Fluxo padrão de uma tarefa
+
+1. **Claude** cria a ficha (e, se houver texto, entrega os diálogos/lore em `data/dialogos/` ou `docs/lore/`).
+2. **GPT-6 Astra** implementa na branch `gpt/T-XXX-resumo` e marca `REVISAR`.
+3. **Gemini 4 Neon** testa, valida e aprova (merge na `master`) ou devolve com apontamentos.
+4. Tarefas de texto do Claude também são validadas pelo Gemini (JSON válido, falas cabem na caixa, coerência com o GDD).

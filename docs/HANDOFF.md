@@ -13,13 +13,14 @@ Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no
 - `scripts/minigames/` — `ritmo.gd` (ESPAÇO na zona) e `combo.gd` (setas).
 
 **Decisões**
+- Papéis: Claude = história, lore e orquestração; GPT-6 Astra = desenvolvimento; Gemini 4 Neon = testes e validação.
 - UI construída em código (sem cenas complexas) para facilitar edição por agentes. A arte entra depois.
 - Relógio: 2 minutos de jogo por segundo real; para durante minigames.
 - Coração não decai; só cresce com relações e história.
 
 **Próximos passos**
-- Revisar T-001 (gemini).
-- Sprint 1 no `docs/tarefas/BOARD.md`: T-002, T-004, T-006 e T-007 (gpt-6 astra), T-003 (gemini), T-005 (claude).
+- Revisar T-001 (Gemini 4 Neon).
+- Sprint 1 no `docs/tarefas/BOARD.md`: código (T-002, T-004, T-005, T-006) com GPT-6 Astra; balanceamento (T-003) com Gemini 4 Neon; diálogos e lore (T-007, T-008) com Claude.
 - Repositório: https://github.com/wmurito/guarda-alta (branch `master`).
 
 **Pendências para o Murito**

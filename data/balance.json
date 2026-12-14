@@ -50,59 +50,59 @@
   },
   "atividades": {
     "sovar_massa": {
-      "nome": "Sovar massa", "lugar": "padaria", "minigame": "",
+      "nome": "Sovar massa", "lugar": "padaria",
       "limite_dia": 2, "atributo_trabalho": "forca", "minutos": 120, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 25,
       "atributos": {"forca": 1.0, "resistencia": 0.3}
     },
     "balcao": {
-      "nome": "Atender no balcão", "lugar": "padaria", "minigame": "",
+      "nome": "Atender no balcão", "lugar": "padaria",
       "limite_dia": 1, "atributo_trabalho": "velocidade", "minutos": 120, "energia": -8, "fome": 8, "moral": 3, "dinheiro": 30,
       "atributos": {"velocidade": 0.5}
     },
     "entregas": {
-      "nome": "Entregas de bike", "lugar": "padaria", "minigame": "",
+      "nome": "Entregas de bike", "lugar": "padaria",
       "limite_dia": 2, "atributo_trabalho": "resistencia", "minutos": 90, "energia": -12, "fome": 10, "moral": 0, "dinheiro": 18,
       "atributos": {"resistencia": 1.0}
     },
     "lanche": {
-      "nome": "Lanchar na padaria", "lugar": "padaria", "minigame": "",
+      "nome": "Lanchar na padaria", "lugar": "padaria",
       "minutos": 30, "energia": 5, "fome": -40, "moral": 2, "dinheiro": -5,
       "atributos": {}
     },
     "saco": {
-      "nome": "Saco de pancada", "lugar": "academia", "minigame": "",
+      "nome": "Saco de pancada", "lugar": "academia",
       "treino": {"intervalo": 1.8, "repeticoes": 10,
         "sequencia": ["jab", "jab", "jab_combo", "direto", "gancho"]},
       "minutos": 60, "energia": -15, "fome": 10, "moral": 0, "dinheiro": 0,
       "atributos": {"forca": 1.0, "tecnica": 1.0}
     },
     "manopla": {
-      "nome": "Manopla com Dona Cida", "lugar": "academia", "minigame": "manopla",
-      "minigame_config": {
-        "golpes": 10, "janela_inicial": 1.5, "janela_minima": 0.6, "reducao_por_acerto": 0.12,
-        "tempo_inicio": 3.0, "tempo_resposta": 0.85, "tempo_fim": 2.6
+      "nome": "Manopla com Dona Cida", "lugar": "academia",
+      "treino": {
+        "intervalo": 2.2, "repeticoes": 10, "sequencia": ["jab", "direto", "gancho"],
+        "embaralhar": true, "tempo_inicio": 3.0, "tempo_fim": 2.6
       },
       "minutos": 45, "energia": -12, "fome": 9, "moral": 0, "dinheiro": 0,
       "atributos": {"tecnica": 1.0, "velocidade": 0.7}
     },
     "corda": {
-      "nome": "Pular corda", "lugar": "academia", "minigame": "",
+      "nome": "Pular corda", "lugar": "academia",
       "treino": {"intervalo": 1.4, "repeticoes": 10, "sequencia": ["pulo"]},
       "minutos": 45, "energia": -12, "fome": 8, "moral": 0, "dinheiro": 0,
       "atributos": {"velocidade": 1.0, "resistencia": 0.8}
     },
     "livia": {
-      "nome": "Sair com a Lívia", "lugar": "noite", "minigame": "",
+      "nome": "Sair com a Lívia", "lugar": "noite",
       "minutos": 120, "energia": -5, "fome": -10, "moral": 15, "dinheiro": -10,
       "atributos": {"coracao": 1.0}
     },
     "lutas_antigas": {
-      "nome": "Ver lutas antigas em casa", "lugar": "noite", "minigame": "",
+      "nome": "Ver lutas antigas em casa", "lugar": "noite",
       "minutos": 90, "energia": 0, "fome": 5, "moral": 3, "dinheiro": 0,
       "atributos": {"tecnica": 0.6}
     },
     "dormir": {
-      "nome": "Dormir cedo", "lugar": "noite", "minigame": "",
+      "nome": "Dormir cedo", "lugar": "noite",
       "minutos": 0, "energia": 0, "fome": 0, "moral": 0, "dinheiro": 0,
       "atributos": {}, "encerra_dia": true, "energia_dia_seguinte": 100
     }

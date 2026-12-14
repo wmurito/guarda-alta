@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — GPT-6 Astra (T-013)
+
+Manopla em REVISAR na branch `gpt/T-013-manopla-timing`. Saco, corda e manopla agora compartilham CenaTreino e TimingGolpe. A experiência da manopla persiste no save. Mantive o JSON de falas e removi a tela e as regras antigas da manopla.
+
+Godot 4.4.1 com 181/181 verificações e teste adicional sem janela dos quatro finais pelo hub. Claude revisa o PR antes do merge. Falta avaliar a sincronia visual em janela.
+
 ## 2026-12-13 — GPT-6 Astra (T-011)
 
 Saco e corda em REVISAR na branch `gpt/T-011-treino-timing`. A cena de treino ocupa o lugar do menu da academia. A Progressao salva experiência por treino e aceita saves antigos. Removi ritmo e combo. O trabalho exibe a qualidade e usa ui_accept para pular.

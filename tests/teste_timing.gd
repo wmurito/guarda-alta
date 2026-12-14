@@ -54,7 +54,7 @@ func executar(balance: Dictionary, checar: Callable) -> void:
 	checar.call(copia.experiencia == p.experiencia and copia.experiencia.saco > copia.experiencia.corda,
 		"experiência de cada treino persiste na virada e no save")
 	copia.carregar_dicionario({"dia": 3})
-	checar.call(copia.experiencia == {"saco": 0, "corda": 0}, "save antigo começa sem experiência")
+	checar.call(copia.experiencia == {"saco": 0, "corda": 0, "manopla": 0}, "save antigo começa sem experiência")
 	p.experiencia.corda = 100000
 	checar.call(corda.janela() == cfg.janela_maxima, "janela respeita o teto")
 	p.reiniciar()

@@ -41,7 +41,7 @@ func reiniciar() -> void:
 		atributos[chave] = float(atributos[chave])
 	sequencia = 0
 	trabalhos_hoje = {}
-	experiencia = {"saco": 0, "corda": 0}
+	experiencia = {"saco": 0, "corda": 0, "manopla": 0}
 	treinados_hoje = {}
 	energia_amanha = float(balance["energia_dia_seguinte_padrao"])
 
@@ -86,7 +86,7 @@ func dia_acabou() -> bool:
 	return minuto >= float(balance["dia"]["fim_minuto"])
 
 
-## Converte um score de minigame (0 a 1) em nota S/A/B/C.
+## Converte um score de treino (0 a 1) em nota S/A/B/C.
 func nota(score: float) -> String:
 	var s := clampf(score, 0.0, 1.0)
 	for n in ORDEM_NOTAS:
@@ -126,11 +126,11 @@ func qualidade_trabalho(id: String) -> String:
 
 
 ## Multiplicador total de ganho para uma nota, considerando sequência, cansaço e moral.
-func multiplicador(nota_obtida: String, tem_minigame: bool) -> float:
+func multiplicador(nota_obtida: String, eh_treino: bool) -> float:
 	var mult := 1.0
 	if nota_obtida != "-":
 		mult = float(balance["notas"][nota_obtida]["multiplicador"])
-	if tem_minigame:
+	if eh_treino:
 		var cfg_seq: Dictionary = balance["sequencia"]
 		var bonus_seq := minf(sequencia * float(cfg_seq["bonus_por_passo"]), float(cfg_seq["bonus_maximo"]))
 		mult *= 1.0 + bonus_seq
@@ -147,7 +147,7 @@ func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 	if limite_atingido(id):
 		return {}
 	var ativ: Dictionary = balance["atividades"][id]
-	var eh_treino := ativ.has("treino") or String(ativ.get("minigame", "")) != ""
+	var eh_treino := ativ.has("treino")
 	var nota_obtida := nota(score) if eh_treino else "-"
 	var qualidade := ""
 	if ativ.has("atributo_trabalho"):

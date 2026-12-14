@@ -1,11 +1,8 @@
 extends Control
-## Hub do dia: HUD, local atual, atividades disponíveis e transição para os minigames.
+## Hub do dia: HUD, local atual, atividades disponíveis e transição para as cenas.
 
 const CenaTrabalho := preload("res://scripts/cenas/cena_trabalho.gd")
 const CenaTreino := preload("res://scripts/cenas/cena_treino.gd")
-const MINIGAMES := {
-	"manopla": preload("res://scripts/minigames/manopla.gd"),
-}
 const TITULOS_LOCAL := {
 	"padaria": "Padaria da Vó Zilda",
 	"academia": "Academia Estrela",
@@ -33,8 +30,7 @@ var _atributos: Label
 var _local: Label
 var _botoes: VBoxContainer
 var _mensagem: Label
-var _minigame: Control = null
-var _atividade_atual: String = ""
+var _trabalho: CenaTrabalho
 var _periodo: String = ""
 
 
@@ -47,8 +43,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _treino != null or _minigame != null or _resumo != null:
-		return  # O relógio para durante os minigames; a atividade soma seu tempo ao terminar.
+	if _treino != null or _trabalho != null or _resumo != null:
+		return  # O relógio para durante as cenas; a atividade soma seu tempo ao terminar.
 	if GameState.p.avancar_tempo(delta):
 		_verificar_periodo()
 	if GameState.p.dia_acabou():
@@ -168,19 +164,14 @@ func _iniciar_atividade(id: String) -> void:
 		_hub.add_child(_treino)
 		return
 	if ativ.has("atributo_trabalho"):
-		var cena := CenaTrabalho.new()
-		cena.configurar(id, GameState.p.qualidade_trabalho(id), GameState.balance.trabalho)
-		cena.finished.connect(_ao_terminar_minigame)
-		_abrir_cena(cena, id)
+		_trabalho = CenaTrabalho.new()
+		_trabalho.configurar(id, GameState.p.qualidade_trabalho(id), GameState.balance.trabalho)
+		_trabalho.finished.connect(_encerrar_trabalho.bind(id))
+		_trabalho.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_hub.hide()
+		add_child(_trabalho)
 		return
-	var tipo := String(ativ.get("minigame", ""))
-	if tipo == "" or not MINIGAMES.has(tipo):
-		_concluir_atividade(id, 0.5)
-		return
-	var jogo = MINIGAMES[tipo].new()  # Sem tipo estático: cada minigame tem configurar() e finished.
-	jogo.configurar(ativ.get("minigame_config", {}), String(ativ["nome"]))
-	jogo.finished.connect(_ao_terminar_minigame)
-	_abrir_cena(jogo, id)
+	_concluir_atividade(id, 0.5)
 
 
 func _encerrar_treino(score: float, id: String) -> void:
@@ -190,19 +181,11 @@ func _encerrar_treino(score: float, id: String) -> void:
 	_concluir_atividade(id, score)
 
 
-func _abrir_cena(jogo: Control, id: String) -> void:
-	jogo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_atividade_atual = id
-	_minigame = jogo
-	_hub.visible = false
-	add_child(jogo)
-
-
-func _ao_terminar_minigame(score: float = 0.5) -> void:
-	_minigame.queue_free()
-	_minigame = null
-	_hub.visible = true
-	_concluir_atividade(_atividade_atual, score)
+func _encerrar_trabalho(id: String) -> void:
+	_trabalho.queue_free()
+	_trabalho = null
+	_hub.show()
+	_concluir_atividade(id, 0.5)
 
 
 func _concluir_atividade(id: String, score: float) -> void:

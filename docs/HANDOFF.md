@@ -2,6 +2,10 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-016)
+
+Em REVISAR na branch `gpt/T-016-vagas-elenco`. As 26 tiras de Marcão, Tuta, Lívia, Caio e Jaguar estão disponíveis para cenas futuras. Todas olham à esquerda e seguem a tabela técnica de `docs/arte/personagens.md`. O gerador preserva todos os PNGs existentes. Godot 4.4.1 passou em 470/470 verificações.
+
 ## 2026-12-14 — GPT (T-015, correção 1)
 
 PR #13 em REVISAR. Padaria, rua e academia usam apenas os fundos reais. A rua rola a 180 px/s. O gerador ignora cenários que já tenham qualquer PNG. O parallax segue disponível para arte dividida em planos. Validação com 414/414 verificações e conferência visual do balcão, das entregas e do sparring.

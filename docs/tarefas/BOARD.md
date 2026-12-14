@@ -32,7 +32,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
 | [T-007](T-007.md) | Diálogos do Arco 1 | claude | — | FEITO |
-| [T-017](T-017.md) | Sistema de diálogo | gpt | T-007 | A FAZER |
+| [T-017](T-017.md) | Sistema de diálogo | gpt | T-007 | FEITO |
 | [T-018](T-018.md) | Calendário da história | gpt | T-017 | A FAZER |
 | [T-019](T-019.md) | Primeira luta oficial: Davi vs. Jaguar | gpt | T-006, T-017, T-018 | A FAZER |
 | [T-003](T-003.md) | Balanceamento (jogar 21 dias e ajustar) | gemini | — | A FAZER |

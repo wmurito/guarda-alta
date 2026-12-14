@@ -1,6 +1,10 @@
 extends Control
 ## Hub do dia: HUD, local atual, atividades disponíveis e transição para as cenas.
 
+signal dialogo_encerrado(id: String)
+
+const ResumoPadaria := preload("res://scripts/cenas/resumo_padaria.gd")
+const CenaDialogo := preload("res://scripts/cenas/cena_dialogo.gd")
 const CenaTrabalho := preload("res://scripts/cenas/cena_trabalho.gd")
 const CenaTreino := preload("res://scripts/cenas/cena_treino.gd")
 const MINIGAMES := {"sparring": preload("res://scripts/minigames/sparring.gd")}
@@ -26,14 +30,14 @@ var _treino: Control
 var _hud: Label
 var _quadro: Label
 var _hud_padaria: Label
-var _resumo: VBoxContainer
-var _pendentes: Array[String] = []
+var _resumo: ResumoPadaria
 var _eventos: Dictionary
 var _atributos: Label
 var _local: Label
 var _botoes: VBoxContainer
 var _mensagem: Label
 var _trabalho: CenaTrabalho
+var _dialogo: CenaDialogo
 var _periodo: String = ""
 
 
@@ -46,7 +50,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _treino != null or _trabalho != null or _resumo != null:
+	if _ocupado():
 		return  # O relógio para durante as cenas; a atividade soma seu tempo ao terminar.
 	if GameState.p.avancar_tempo(delta):
 		_verificar_periodo()
@@ -54,6 +58,39 @@ func _process(delta: float) -> void:
 		_fim_do_dia("Meia-noite. Davi capota na cama.")
 		return
 	_atualizar_hud()
+
+
+func _ocupado() -> bool:
+	return _dialogo != null or _treino != null or _trabalho != null or _resumo != null
+
+
+func _unhandled_input(evento: InputEvent) -> void:
+	if OS.has_feature("editor") and evento is InputEventKey and evento.pressed and not evento.echo:
+		if evento.keycode == KEY_F3 and tocar_dialogo("c4_a_proposta"):
+			get_viewport().set_input_as_handled()
+
+
+func tocar_dialogo(id: String) -> bool:
+	if _ocupado():
+		return false
+	var cena := CenaDialogo.new()
+	if not cena.configurar(id, GameState.p.marcas, GameState.balance.dialogo.caracteres_por_segundo):
+		cena.free()
+		return false
+	_dialogo = cena
+	_hub.get_parent().hide()
+	cena.salvar.connect(GameState.salvar_jogo)
+	cena.terminou.connect(_encerrar_dialogo.bind(id))
+	add_child(cena)
+	return true
+
+
+func _encerrar_dialogo(id: String) -> void:
+	_dialogo.queue_free()
+	_dialogo = null
+	_hub.get_parent().show()
+	_focar_atividade.call_deferred()
+	dialogo_encerrado.emit(id)
 
 
 func _montar_ui() -> void:
@@ -246,46 +283,13 @@ func _pular_periodo() -> void:
 
 func _fim_do_dia(texto: String) -> void:
 	_hub.hide()
-	_pendentes = GameState.virar_dia()
+	var pendentes := GameState.virar_dia()
 	_periodo = GameState.p.periodo_atual()
 	_mensagem.text = "%s\nComeça o dia %d. Quatro da manhã na padaria." % [texto, GameState.p.dia]
-	_mostrar_resumo()
-
-
-func _mostrar_resumo() -> void:
-	if _resumo != null:
-		_resumo.queue_free()
-	_resumo = VBoxContainer.new()
-	_resumo.position = Vector2(20, 12)
-	_resumo.size = Vector2(600, 336)
-	_resumo.alignment = BoxContainer.ALIGNMENT_CENTER
+	_resumo = ResumoPadaria.new()
+	_resumo.terminou.connect(_fechar_resumo)
 	add_child(_resumo)
-	var loja := GameState.padaria
-	_linha("Dia %d  •  Padaria da Vó Zilda" % GameState.p.dia, 16)
-	_linha("Vendas de ontem R$ %d     •     Caixa R$ %d     •     Clientela %d" % [
-		loja.vendas, loja.caixa, loja.clientela], 13)
-	if not _pendentes.is_empty():
-		var evento: Dictionary = _eventos[_pendentes.pop_front()]
-		_resumo.add_child(HSeparator.new())
-		_linha(evento.titulo, 16)
-		for fala in evento.falas:
-			var nome := "Vó Zilda" if fala.quem == "vo_zilda" else String(fala.quem).capitalize()
-			_linha("%s — %s" % [nome, fala.texto], 12)
-	var continuar := Button.new()
-	continuar.add_theme_font_size_override("font_size", 13)
-	continuar.text = "Começar o dia" if _pendentes.is_empty() else "Próximo evento"
-	continuar.pressed.connect(_fechar_resumo if _pendentes.is_empty() else _mostrar_resumo)
-	_resumo.add_child(continuar)
-	continuar.grab_focus()
-
-
-func _linha(texto: String, tamanho: int) -> void:
-	var linha := _novo_label(tamanho)
-	linha.text = texto
-	linha.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if tamanho >= 16:
-		linha.modulate = Color("#ffcf80")
-	_resumo.add_child(linha)
+	_resumo.configurar(pendentes, _eventos)
 
 
 func _fechar_resumo() -> void:

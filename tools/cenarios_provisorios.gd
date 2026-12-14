@@ -20,7 +20,9 @@ func gerar() -> bool:
 				continue
 			_imagem = Image.create(dados.largura, dados.altura, false, Image.FORMAT_RGBA8)
 			_imagem.fill(Color.TRANSPARENT)
-			if camada.arquivo == "fundo.png":
+			if id == "quarto" and camada.arquivo == "fundo.png":
+				_quarto()
+			elif camada.arquivo == "fundo.png":
 				_fundo(dados)
 			elif id == "rua":
 				_rua(camada.arquivo)
@@ -53,6 +55,28 @@ func _fundo(dados: Dictionary) -> void:
 		_r(x + 14, 114, 46, 54, "ffca61")
 		_r(x + 34, 114, 6, 54, "77516b")
 	_r(0, 248, dados.largura, 112, "42435c")
+
+
+func _quarto() -> void:
+	_imagem.fill(Color("#322943"))
+	_r(0, 236, 640, 124, "201c35")
+	_r(0, 229, 640, 7, "141629")
+	# Janela sobre os telhados da Vila e cama junto à parede.
+	_r(380, 23, 192, 157, "16152a")
+	_r(387, 30, 178, 140, "56549a")
+	_r(503, 45, 24, 24, "ffe4ad")
+	for i in 8:
+		var topo := 86 + (31 * i) % 52
+		_r(388 + 22 * i, topo, 22, 170 - topo, "29274e")
+		_r(393 + 22 * i, topo + 8, 6, 9, "f7b66e")
+	_r(473, 30, 6, 142, "16152a")
+	_r(375, 175, 202, 6, "89606a")
+	_r(25, 136, 14, 117, "674556")
+	_r(39, 195, 209, 57, "513954")
+	_r(39, 182, 209, 31, "d6b7ad")
+	_r(43, 164, 65, 19, "f9e1c0")
+	_r(117, 180, 133, 53, "47688b")
+	_r(117, 187, 133, 5, "6db6bc")
 
 
 func _balcao() -> void:

@@ -1,0 +1,22 @@
+{
+  "personagem": "dona_cida",
+  "chamadas": {
+    "jab": ["Jab!", "Um!", "Jab, rápido!"],
+    "direto": ["Direto!", "Dois!", "Direto, com o quadril!"],
+    "gancho": ["Gancho!", "Três!", "Gancho, gira o pé!"]
+  },
+  "acerto": ["Isso.", "Boa.", "De novo.", "Assim.", "Não para."],
+  "acerto_perfeito": ["Agora sim.", "Esse doeu na minha mão.", "Foi esse. Lembra dele."],
+  "erro": ["Errado.", "Escuta antes de bater.", "Tá batendo no ar, Davi."],
+  "lento": ["Lento.", "Acorda!", "Eu chamei ontem?"],
+  "inicio": [
+    "Guarda alta. Eu chamo, você bate. Só o que eu chamar.",
+    "Manopla não é força. É ouvido e mão rápida."
+  ],
+  "fim": {
+    "S": "Hoje você treinou. Pode ir.",
+    "A": "Melhorou. Amanhã quero mais rápido.",
+    "B": "Mais ou menos. Volta amanhã com o ouvido ligado.",
+    "C": "Hoje não foi. Descansa e volta."
+  }
+}

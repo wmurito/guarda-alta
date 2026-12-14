@@ -1,5 +1,5 @@
 extends SceneTree
-## Preserva todos os PNGs existentes, inclusive com a opção antiga --substituir.
+## Gera sprites e cenários ausentes; nunca sobrescreve PNGs existentes.
 
 const TINTA := Color("#211c31")
 const PELE := Color("#c17c54")
@@ -51,7 +51,8 @@ func _init() -> void:
 				quit(1)
 				return
 			print(caminho)
-	quit()
+	var cenarios := preload("res://tools/cenarios_provisorios.gd").new()
+	quit(0 if cenarios.gerar() else 1)
 
 
 func _caixa(x: float, y: float, w: int, h: int, cor: Color) -> void:

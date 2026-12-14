@@ -19,6 +19,7 @@ var atributos: Dictionary = {}
 var sequencia: int = 0
 var treinados_hoje: Dictionary = {}
 var trabalhos_hoje: Dictionary = {}
+var experiencia: Dictionary = {}
 var energia_amanha: float = 80.0
 
 
@@ -40,6 +41,7 @@ func reiniciar() -> void:
 		atributos[chave] = float(atributos[chave])
 	sequencia = 0
 	trabalhos_hoje = {}
+	experiencia = {"saco": 0, "corda": 0}
 	treinados_hoje = {}
 	energia_amanha = float(balance["energia_dia_seguinte_padrao"])
 
@@ -145,14 +147,16 @@ func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 	if limite_atingido(id):
 		return {}
 	var ativ: Dictionary = balance["atividades"][id]
-	var tem_minigame := String(ativ.get("minigame", "")) != ""
-	var nota_obtida := nota(score) if tem_minigame else "-"
+	var eh_treino := ativ.has("treino") or String(ativ.get("minigame", "")) != ""
+	var nota_obtida := nota(score) if eh_treino else "-"
+	var qualidade := ""
 	if ativ.has("atributo_trabalho"):
-		nota_obtida = balance.trabalho.notas[qualidade_trabalho(id)]
+		qualidade = qualidade_trabalho(id)
+		nota_obtida = balance.trabalho.notas[qualidade]
 		trabalhos_hoje[id] = int(trabalhos_hoje.get(id, 0)) + 1
-	var mult := multiplicador(nota_obtida, tem_minigame)
+	var mult := multiplicador(nota_obtida, eh_treino)
 
-	if tem_minigame:
+	if eh_treino:
 		if nota_obtida == "S" or nota_obtida == "A":
 			sequencia += 1
 		else:
@@ -182,6 +186,7 @@ func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 		"id": id,
 		"nome": ativ["nome"],
 		"nota": nota_obtida,
+		"qualidade": qualidade,
 		"multiplicador": mult,
 		"ganhos": ganhos,
 		"dinheiro": ganho_dinheiro,
@@ -212,10 +217,14 @@ func para_dicionario() -> Dictionary:
 		"sequencia": sequencia, "treinados_hoje": treinados_hoje.duplicate(),
 		"energia_amanha": energia_amanha,
 		"trabalhos_hoje": trabalhos_hoje.duplicate(),
+		"experiencia": experiencia.duplicate(),
 	}
 
 
 func carregar_dicionario(d: Dictionary) -> void:
+	var salva: Dictionary = d.get("experiencia", {})
+	for id in experiencia:
+		experiencia[id] = int(salva.get(id, 0))
 	trabalhos_hoje = (d.get("trabalhos_hoje", {}) as Dictionary).duplicate()
 	dia = int(d.get("dia", dia))
 	minuto = float(d.get("minuto", minuto))

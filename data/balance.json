@@ -42,6 +42,12 @@
     "minimo_boa": 75.0, "minimo_media": 45.0,
     "notas": {"boa": "A", "media": "B", "ruim": "C"}
   },
+  "timing_golpe": {
+    "janela_inicial": 0.24, "janela_maxima": 0.42, "fracao_perfeito": 0.4,
+    "por_experiencia": 0.002, "por_tecnica": 0.002, "por_velocidade": 0.002,
+    "experiencia_por_acerto": 1, "peso_bom": 0.65, "tempo_acao": 0.36,
+    "tempo_resultado": 0.65
+  },
   "atividades": {
     "sovar_massa": {
       "nome": "Sovar massa", "lugar": "padaria", "minigame": "",
@@ -64,8 +70,9 @@
       "atributos": {}
     },
     "saco": {
-      "nome": "Saco de pancada", "lugar": "academia", "minigame": "combo",
-      "minigame_config": {"golpes": 10, "janela": 1.1},
+      "nome": "Saco de pancada", "lugar": "academia", "minigame": "",
+      "treino": {"intervalo": 1.8, "repeticoes": 10,
+        "sequencia": ["jab", "jab", "jab_combo", "direto", "gancho"]},
       "minutos": 60, "energia": -15, "fome": 10, "moral": 0, "dinheiro": 0,
       "atributos": {"forca": 1.0, "tecnica": 1.0}
     },
@@ -79,8 +86,8 @@
       "atributos": {"tecnica": 1.0, "velocidade": 0.7}
     },
     "corda": {
-      "nome": "Pular corda", "lugar": "academia", "minigame": "ritmo",
-      "minigame_config": {"batidas": 10, "velocidade": 2.0, "zona": 0.15},
+      "nome": "Pular corda", "lugar": "academia", "minigame": "",
+      "treino": {"intervalo": 1.4, "repeticoes": 10, "sequencia": ["pulo"]},
       "minutos": 45, "energia": -12, "fome": 8, "moral": 0, "dinheiro": 0,
       "atributos": {"velocidade": 1.0, "resistencia": 0.8}
     },

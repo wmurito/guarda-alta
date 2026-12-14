@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-13 — GPT-6 Astra (T-011)
+
+Saco e corda em REVISAR na branch `gpt/T-011-treino-timing`. A cena de treino ocupa o lugar do menu da academia. A Progressao salva experiência por treino e aceita saves antigos. Removi ritmo e combo. O trabalho exibe a qualidade e usa ui_accept para pular.
+
+Godot 4.4.1 com 179/179 verificações e teste adicional pelo hub sem janela. Claude revisa o PR. Falta avaliar a leitura do movimento do saco e da corda em janela.
+
 ## 2026-12-13 — GPT-6 Astra (T-010)
 
 Cenas de trabalho em REVISAR na branch `gpt/T-010-cenas-trabalho`. A Progressao calcula qualidade com semente e controla os limites diários. A nota chega à Padaria por GameState. As cenas duram 7,5 s e podem ser puladas com Espaço ou Enter. O antigo minigame de bike foi removido.

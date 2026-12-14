@@ -11,7 +11,21 @@
       "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 20, "loop": false},
       "direto": {"arquivo": "direto.png", "quadros": 7, "fps": 20, "loop": false},
       "gancho": {"arquivo": "gancho.png", "quadros": 7, "fps": 20, "loop": false},
+      "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
+      "esquiva": {"arquivo": "esquiva.png", "quadros": 7, "fps": 12, "loop": false},
+      "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false},
       "pular_corda": {"arquivo": "pular_corda.png", "quadros": 7, "fps": 20, "loop": false}
+    }
+  },
+  "bia": {
+    "largura": 120,
+    "altura": 96,
+    "escala": 2,
+    "animacoes": {
+      "parada": {"arquivo": "parada.png", "quadros": 4, "fps": 4, "loop": true},
+      "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
+      "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 14, "loop": false},
+      "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false}
     }
   },
   "dona_cida": {

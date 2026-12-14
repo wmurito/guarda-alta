@@ -26,6 +26,13 @@ Caminhos relativos a `assets/sprites/`. Todas as dimensões estão em pixels, an
 | `davi/direto.png` | 120 × 96 | 7 | 840 × 96 | 20 | Não |
 | `davi/gancho.png` | 120 × 96 | 7 | 840 × 96 | 20 | Não |
 | `davi/pular_corda.png` | 120 × 96 | 7 | 840 × 96 | 20 | Não |
+| `davi/guarda.png` | 120 × 96 | 4 | 480 × 96 | 4 | Sim |
+| `davi/esquiva.png` | 120 × 96 | 7 | 840 × 96 | 12 | Não |
+| `davi/levar_golpe.png` | 120 × 96 | 5 | 600 × 96 | 20 | Não |
+| `bia/parada.png` | 120 × 96 | 4 | 480 × 96 | 4 | Sim |
+| `bia/guarda.png` | 120 × 96 | 4 | 480 × 96 | 4 | Sim |
+| `bia/jab.png` | 120 × 96 | 7 | 840 × 96 | 14 | Não |
+| `bia/levar_golpe.png` | 120 × 96 | 5 | 600 × 96 | 20 | Não |
 | `dona_cida/parada.png` | 96 × 88 | 4 | 384 × 88 | 4 | Sim |
 | `dona_cida/manopla_segurar.png` | 96 × 88 | 9 | 864 × 88 | 4 | Sim |
 | `dona_cida/manopla_impacto.png` | 96 × 88 | 7 | 672 × 88 | 20 | Não |
@@ -36,7 +43,8 @@ Caminhos relativos a `assets/sprites/`. Todas as dimensões estão em pixels, an
 
 ## Poses e sincronia
 
-- O ponto de apoio fica no centro da borda inferior do quadro. Davi e Vó Zilda olham para a direita. Dona Cida e os clientes olham para a esquerda.
+- O ponto de apoio fica no centro da borda inferior do quadro. Davi e Vó Zilda olham para a direita. Bia, Dona Cida e os clientes olham para a esquerda.
+- No sparring, o 4º quadro do jab da Bia marca o contato e o 4º da esquiva mostra o Davi mais baixo. Em `levar_golpe`, desenhe o recuo máximo no 3º quadro. A guarda se repete enquanto estiver ativa.
 - A bicicleta acompanha Davi em `pedalar`. Inclua a massa em `sovar` e o pacote de pão em `atender`. Deixe o balcão e as prateleiras para a cena.
 - Nos golpes, use a guarda de `parado` nas pontas da tira. O **4º quadro de 7** é a extensão máxima. A luva fica aproximadamente em (108, 45) no jab e no direto, e (108, 52) no gancho, a partir do canto superior esquerdo.
 - Em `pular_corda`, o primeiro quadro é a pose de espera. O 4º mostra o ápice do salto. A cena desenha a corda. Alinhe as mãos em (26, 58) e (94, 58) em repouso e suba ambas 17 px no ápice.
@@ -66,7 +74,7 @@ O gerador usa a grade original e cria somente arquivos ausentes. **A opção `--
 | Camisa do Davi | `#61E8BC` |
 | Luvas e camisa do cliente | `#FF6357` |
 | Pele | `#C17C54`, `#995940` |
-| Manoplas, tênis e camiseta da Vó | `#FFCD6B` |
-| Roupa da Dona Cida | `#985FA4` |
+| Manoplas, tênis e camisetas da Vó e da Bia | `#FFCD6B` |
+| Roupa da Dona Cida e luvas da Bia | `#985FA4` |
 | Massa, pão e reflexos | `#FFDF9D` |
 | Avental, aros e cabelo da Vó | `#E2D9CD` |

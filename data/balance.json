@@ -73,6 +73,33 @@
       "minutos": 30, "energia": 5, "fome": -40, "moral": 2, "dinheiro": -5,
       "atributos": {}
     },
+    "sparring": {
+      "nome": "Sparring com Bia", "lugar": "academia", "minigame": "sparring",
+      "minutos": 60, "energia": -20, "fome": 12, "moral": 0, "dinheiro": 0,
+      "atributos": {"forca": 0.5, "velocidade": 0.5, "resistencia": 0.5, "defesa": 0.5, "tecnica": 0.5},
+      "treino": {
+        "duracao": 60.0, "passos_por_segundo": 120, "tempo_resultado": 3.0, "tempo_impacto": 0.26, "tempo_aviso": 0.55,
+        "stamina": 80, "por_resistencia": 4, "recuperacao": 14, "recuperacao_por_resistencia": 0.6,
+        "custo_guarda": 6, "custo_bloqueio": 9, "retomar_guarda": 20, "lentidao": 1.8,
+        "por_forca": 0.04, "por_velocidade": 0.025, "por_defesa": 0.04, "dano_guardado": 0.2,
+        "acoes": {
+          "jab": {"duracao": 0.45, "custo": 8, "dano": 4},
+          "direto": {"duracao": 0.68, "custo": 14, "dano": 8},
+          "gancho": {"duracao": 0.81, "custo": 18, "dano": 10},
+          "esquiva": {"duracao": 0.62, "custo": 10}
+        },
+        "bia": {
+          "dano": 8, "padrao": [
+            {"fase": "guarda", "tempo": 1.2}, {"fase": "preparo", "tempo": 0.7},
+            {"fase": "jab", "tempo": 0.5}, {"fase": "aberta", "tempo": 1.6},
+            {"fase": "preparo", "tempo": 0.55}, {"fase": "jab", "tempo": 0.5},
+            {"fase": "preparo", "tempo": 0.45}, {"fase": "jab", "tempo": 0.5},
+            {"fase": "aberta", "tempo": 2.0}
+          ]
+        },
+        "meta_dano": 150, "peso_ataque": 0.65, "dano_exausto": 0.35
+      }
+    },
     "saco": {
       "nome": "Saco de pancada", "lugar": "academia",
       "treino": {"intervalo": 1.8, "repeticoes": 10,

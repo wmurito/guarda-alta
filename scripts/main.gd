@@ -3,6 +3,7 @@ extends Control
 
 const CenaTrabalho := preload("res://scripts/cenas/cena_trabalho.gd")
 const CenaTreino := preload("res://scripts/cenas/cena_treino.gd")
+const MINIGAMES := {"sparring": preload("res://scripts/minigames/sparring.gd")}
 const TITULOS_LOCAL := {
 	"padaria": "Padaria da Vó Zilda",
 	"academia": "Academia Estrela",
@@ -20,7 +21,7 @@ const AVISO_PERIODO := {
 
 var _hub: VBoxContainer
 var _menu: VBoxContainer
-var _treino: CenaTreino
+var _treino: Control
 var _hud: Label
 var _quadro: Label
 var _hud_padaria: Label
@@ -175,9 +176,10 @@ func _iniciar_atividade(id: String) -> void:
 	var ativ: Dictionary = GameState.balance["atividades"][id]
 	if ativ.has("treino"):
 		_menu.hide()
-		_treino = CenaTreino.new()
-		_treino.configurar(GameState.p, id)
-		_treino.finished.connect(_encerrar_treino.bind(id))
+		var cena: Variant = MINIGAMES.get(ativ.get("minigame", ""), CenaTreino).new()
+		cena.configurar(GameState.p, id)
+		cena.finished.connect(_encerrar_treino.bind(id))
+		_treino = cena
 		# Com fontes altas, priorize o quadro e a área de jogo após o layout.
 		var painel := _hub.get_parent() as ScrollContainer
 		_treino.resized.connect(painel.ensure_control_visible.bind(_treino), CONNECT_DEFERRED)

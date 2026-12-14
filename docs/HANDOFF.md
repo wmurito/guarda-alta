@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-14 — GPT (T-006)
+
+Sparring com Bia em REVISAR na branch `gpt/T-006-sparring`. Um round por pontos de 60 segundos com fôlego do Davi, padrão da Bia e nota integrada à academia. O sparring é um treino extra e não muda o sorteio do plano. Os ajustes ficam em `atividades.sparring.treino` no balance.json. O guia de arte inclui sete tiras novas.
+
+Validação de 377/377 no Godot 4.4.1 e simulação sem janela pelo hub com nota S. Claude revisa antes do merge. Falta testar a dificuldade em janela.
+
 ## 2026-12-14 — GPT (T-014)
 
 Sprites animados em REVISAR na branch `gpt/T-014-arte-sprites`. As cenas usam as 15 tiras de `assets/sprites/` e o catálogo `data/arte.json`. O artista pode substituir PNGs seguindo [o guia](arte/GUIA.md). O gerador só cria arquivos ausentes por padrão.

@@ -37,6 +37,11 @@ func _init() -> void:
 				base = Vector2i(i * largura + (largura >> 1), dados.altura)
 				var fase := float(i) / maxi(1, n - 1)
 				_desenhar(id, nome, fase, TAU * i / n)
+				if id == "bia":
+					var posicao := Vector2i(i * largura, 0)
+					var quadro := imagem.get_region(Rect2i(posicao, Vector2i(largura, dados.altura)))
+					quadro.flip_x()
+					imagem.blit_rect(quadro, Rect2i(Vector2i.ZERO, quadro.get_size()), posicao)
 			if imagem.save_png(caminho) != OK:
 				push_error("Falha ao gravar " + caminho)
 				quit(1)
@@ -69,17 +74,23 @@ func _desenhar(id: String, nome: String, fase: float, ciclo: float) -> void:
 	var salto := sin(PI * fase) if nome == "pular_corda" else 0.0
 	var acao := sin(PI * fase)
 	var ritmo := (1 - cos(ciclo)) / 2.0
-	var frente := id == "davi" or id == "vo_zilda"
+	var frente := id in ["davi", "vo_zilda", "bia"]
 	var pele := MARROM if id == "dona_cida" else PELE
-	var camisa: Color = {"davi": VERDE, "vo_zilda": OURO, "dona_cida": UVA, "cliente": LUVA}[id]
+	var camisa: Color = {"davi": VERDE, "vo_zilda": OURO, "dona_cida": UVA, "cliente": LUVA, "bia": OURO}[id]
 	var y := -56.0 - 17 * salto
 	if id == "cliente":
 		y += 7
 	if nome == "sovar":
 		y += 5 * ritmo
-	elif nome in ["parado", "parada", "andar"]:
+	elif nome in ["parado", "parada", "andar", "guarda"]:
 		y += ritmo * 2
 	var x := 3 * acao if nome in ["jab", "direto", "gancho"] else 0.0
+	if nome == "esquiva":
+		x -= 9 * acao
+		y += 15 * acao
+	elif nome == "levar_golpe":
+		x -= 10 * acao
+		y -= 3 * acao
 	for lado in [-1, 1]:
 		var passada: float = lado * (13 * sin(ciclo) if nome == "andar" else 11)
 		var pe := Vector2(passada, -4 - 17 * salto)
@@ -93,6 +104,10 @@ func _desenhar(id: String, nome: String, fase: float, ciclo: float) -> void:
 	_caixa(x - 10, y + 19, 21, 4, OURO if id == "dona_cida" else TINTA)
 	_caixa(x - 7, y - 16, 15, 16, pele)
 	var cabelo := PRATA if id == "vo_zilda" else TINTA
+	if id == "bia":
+		_bola(x - 9, y - 17, 6, cabelo)
+		_caixa(x - 15, y - 15, 6, 17, cabelo)
+		_caixa(x - 9, y - 14, 17, 3, UVA)
 	if id in ["vo_zilda", "dona_cida"]:
 		_bola(x + (-9 if frente else 9), y - 16, 6, cabelo)
 	_caixa(x - 8, y - 19, 17, 7, cabelo)
@@ -114,10 +129,10 @@ func _desenhar(id: String, nome: String, fase: float, ciclo: float) -> void:
 	elif id == "cliente":
 		_linha(Vector2(3, y + 6), Vector2(-8 * sin(ciclo), y + 20), 3, pele)
 	else:
-		_bracos(nome, acao, x, y)
+		_bracos(nome, acao, x, y, UVA if id == "bia" else LUVA)
 
 
-func _bracos(nome: String, acao: float, x: float, y: float) -> void:
+func _bracos(nome: String, acao: float, x: float, y: float, luva: Color) -> void:
 	for lado in [-1, 1]:
 		var ombro := Vector2(x + lado * 8, y + 6)
 		if nome == "pular_corda":
@@ -129,9 +144,15 @@ func _bracos(nome: String, acao: float, x: float, y: float) -> void:
 		var alto := nome == "gancho"
 		var mao := Vector2(19 + lado * 5, y - 6 + lado * 4).lerp(Vector2(48, -44 if alto else -51), t)
 		var cotovelo := Vector2(7 + lado * 6, y + 22).lerp(Vector2(26, -36 if alto else -50), t)
+		if nome == "guarda":
+			mao = Vector2(13 + lado * 4, y - 10 + lado * 5)
+			cotovelo = Vector2(13 + lado * 4, y + 12)
+		elif nome in ["esquiva", "levar_golpe"]:
+			mao += Vector2(x, acao * 8)
+			cotovelo.x += x
 		_linha(ombro, cotovelo, 3, PELE)
 		_linha(cotovelo, mao, 3, PELE)
-		_bola(mao.x, mao.y, 6, LUVA)
+		_bola(mao.x, mao.y, 6, luva)
 		_caixa(mao.x - 3, mao.y - 4, 5, 2, CREME)
 
 

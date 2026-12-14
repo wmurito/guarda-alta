@@ -14,7 +14,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 | [T-003](T-003.md) | Balanceamento inicial do balance.json | gemini | T-001 | A FAZER |
 | [T-004](T-004.md) | Minigame de manopla com a Dona Cida | gpt | T-001 | FEITO |
 | [T-005](T-005.md) | Plano do dia da Dona Cida e bônus de constância | gpt | T-001 | FEITO |
-| [T-006](T-006.md) | Sparring simplificado | gpt | T-011 | A FAZER |
+| [T-006](T-006.md) | Sparring simplificado | gpt | T-011 | REVISAR |
 | [T-007](T-007.md) | Diálogos do Arco 1, cenas 1 a 4 (dados) | claude | — | A FAZER |
 | [T-008](T-008.md) | Bíblia da lore: mundo, bairro, personagens e linha do tempo | claude | — | FEITO |
 | [T-009](T-009.md) | Estado da padaria e consequências | gpt | — | FEITO |

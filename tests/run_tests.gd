@@ -29,6 +29,7 @@ func _init() -> void:
 		_teste_pular_periodo,
 		_teste_salvar_e_carregar,
 		_teste_timing,
+		_teste_sparring,
 	]
 	for teste in testes:
 		teste.call()
@@ -179,6 +180,10 @@ func _teste_trabalho() -> void:
 
 func _teste_timing() -> void:
 	preload("res://tests/teste_timing.gd").new().executar(_balance, _checar)
+
+
+func _teste_sparring() -> void:
+	preload("res://tests/teste_sparring.gd").new().executar(_balance, _checar)
 
 
 func _teste_arte() -> void:

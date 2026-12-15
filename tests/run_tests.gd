@@ -18,6 +18,7 @@ func _init() -> void:
 		_teste_cenarios,
 		_teste_dialogo,
 		_teste_locais,
+		_teste_academia,
 		_teste_mapa,
 		_teste_hud,
 		_teste_padaria,
@@ -197,6 +198,10 @@ func _teste_hud() -> void:
 
 func _teste_mapa() -> void:
 	preload("res://tests/teste_mapa.gd").new().executar(_balance, _checar)
+
+
+func _teste_academia() -> void:
+	preload("res://tests/teste_academia.gd").new().executar(_balance, _checar)
 
 
 func _teste_locais() -> void:

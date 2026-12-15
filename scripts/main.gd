@@ -49,6 +49,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _treino != null and _local.academia:
+		_local.academia.atualizar(delta, true)
+		_local.hud.queue_redraw()
 	if _ocupado():
 		return
 	if GameState.p.avancar_tempo(delta):
@@ -195,12 +198,15 @@ func _iniciar_atividade(id: String, nome: String = "") -> void:
 	if ativ.has("treino"):
 		_local.pano_de_fundo(true)
 		var cena: Variant = MINIGAMES.get(ativ.get("minigame", ""), CenaTreino).new()
-		cena.configurar(GameState.p, id)
+		_local.academia.treinar(id)
+		cena.configurar(GameState.p, id, _local.atores)
+		cena.acerto.connect(_local.academia.acerto)
 		cena.finished.connect(_encerrar_treino.bind(id))
 		_treino = cena
 		add_child(_treino)
-		_treino.size = Vector2(608, _treino.custom_minimum_size.y)
-		_treino.position = Vector2(16, 57)
+		_treino.z_index = 401
+		_treino.size = Vector2(600, 78)
+		_treino.position = Vector2(20, 274)
 		return
 	if ativ.has("atributo_trabalho"):
 		_local.hide()

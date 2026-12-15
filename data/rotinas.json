@@ -1,0 +1,25 @@
+{
+  "bia": [
+    {"posicao":[532,186],"animacao":"sparring","olhar":"dir","duracao_min":[12,20]},
+    {"posicao":[262,206],"animacao":"sparring","olhar":"dir","duracao_min":[14,23]}
+  ],
+  "tuta": [
+    {"posicao":[584,184],"animacao":"sparring","olhar":"esq","duracao_min":[12,20]},
+    {"posicao":[420,240],"animacao":"corda","olhar":"esq","duracao_min":[8,14]},
+    {"posicao":[353,178],"animacao":"sentado","olhar":"esq","duracao_min":[6,9]}
+  ],
+  "marcao": [
+    {"posicao":[388,250],"animacao":"pneu","olhar":"dir","duracao_min":[12,20],"quando":{"de":"19:00","marca":"viu_c5"}}
+  ],
+  "dona_cida": [
+    {"posicao":[292,212],"animacao":"instrucoes","olhar":"esq","duracao_min":[5,10]},
+    {"posicao":[440,230],"animacao":"instrucoes","olhar":"dir","duracao_min":[5,10]},
+    {"posicao":[500,252],"animacao":"instrucoes","olhar":"dir","duracao_min":[5,10]}
+  ],
+  "figurante": [
+    {"posicao":[520,292],"animacao":"corda","olhar":"esq","duracao_min":[12,20]}
+  ],
+  "figurante_f": [
+    {"posicao":[92,318],"animacao":"peso","olhar":"dir","duracao_min":[12,20]}
+  ]
+}

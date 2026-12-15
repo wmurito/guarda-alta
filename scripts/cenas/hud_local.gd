@@ -19,6 +19,8 @@ const ICONES := [
 	["00001110","00011100","00111000","01111110","00011100","00111000","00110000","01100000"],
 	["00111100","01111110","11011011","11111111","10111101","11000011","01111110","00111100"],
 ]
+const Rotinas := preload("res://scripts/core/rotinas.gd")
+var rotinas: Rotinas
 var painel: Painel
 var mouse := Vector2(-1, -1)
 var texto_mapa: String
@@ -143,21 +145,39 @@ func _etiqueta(texto: String, centro: float, base: float, fala: bool) -> void:
 	_linha(caixa.position.x, caixa.position.y + 19, texto, caixa.size.x, FUNDO if fala else OURO, 14)
 
 
+func botao_atributos() -> Rect2:
+	return Rect2(552, 319, 36, 34) if rotinas else ATRIBUTOS
+
+
+func botao_pular() -> Rect2:
+	return Rect2(594, 319, 39, 34) if rotinas else PULAR
+
+
 func _draw() -> void:
 	if modelo == null:
 		return
 	_faixa()
+	if rotinas and rotinas.fala != "" and balao == "" and not painel.visible and selecionado.is_empty():
+		var pes: Vector2 = rotinas.posicoes[rotinas.falante]
+		_etiqueta(rotinas.fala, pes.x, pes.y - 85, true)
 	if em_treino:
-		_linha(0, 48, plano(), 640, OURO)
+		if not rotinas:
+			_linha(0, 48, plano(), 640, OURO)
 		return
-	draw_rect(Rect2(0, 312, 640, 48), FUNDO)
-	var foco := ATRIBUTOS.has_point(mouse) or painel.visible
-	draw_rect(ATRIBUTOS, VERDE if foco else Color("#244349"))
-	_linha(ATRIBUTOS.position.x, 341, textos.hud.atributos, ATRIBUTOS.size.x, FUNDO if foco else VERDE, 12)
-	draw_rect(PULAR, OURO if sobre_pular else Color("#373047"))
-	_linha(PULAR.position.x, 341, textos.pular_tecla % textos.pular[p.periodo_atual()],
-		PULAR.size.x, FUNDO if sobre_pular else OURO, 12)
-	if resultado.is_empty():
+	if not rotinas or resultado != "":
+		draw_rect(Rect2(0, 312, 640, 48), FUNDO)
+	var atributos := botao_atributos()
+	var pular := botao_pular()
+	var foco := atributos.has_point(mouse) or painel.visible
+	draw_rect(atributos, VERDE if foco else Color("#244349"))
+	var avancar: String = textos.pular_tecla % textos.pular[p.periodo_atual()]
+	_linha(atributos.position.x, 341, "A" if rotinas else textos.hud.atributos,
+		atributos.size.x, FUNDO if foco else VERDE, 12)
+	draw_rect(pular, OURO if sobre_pular else Color("#373047"))
+	_linha(pular.position.x, 341, "P" if rotinas else avancar, pular.size.x, FUNDO if sobre_pular else OURO, 12)
+	if rotinas and not painel.visible and (foco or sobre_pular):
+		_etiqueta(textos.hud.atributos if foco else avancar, mouse.x, 315, false)
+	if resultado.is_empty() and rotinas == null:
 		var detalhe := ""
 		if modelo.local.cenario == "padaria" and loja != null:
 			detalhe = textos.loja % [loja.caixa, loja.clientela, loja.paes, loja.estoque_massa]
@@ -165,7 +185,7 @@ func _draw() -> void:
 			detalhe = textos.academia % [p.sequencia, p.plano.constancia, roundi(p.plano.bonus() * 100), p.plano.afinidade]
 		_linha(0, 341 if detalhe.is_empty() else 331, textos.ajuda, 370, CLARO, 12)
 		_linha(0, 350, detalhe, 370, OURO, 12)
-	else:
+	elif resultado != "":
 		draw_multiline_string(_fonte, Vector2(8, 331), resultado, HORIZONTAL_ALIGNMENT_LEFT, 354, 12, 2, VERDE)
 	if painel.visible:
 		return
@@ -176,7 +196,7 @@ func _draw() -> void:
 		if balao.is_empty():
 			_etiqueta(rotulo(selecionado), ret.get_center().x, ret.position.y - 4, false)
 	if not balao.is_empty():
-		_etiqueta(balao, modelo.x, chao - p.balance.locais.altura_npc - 16, true)
+		_etiqueta(balao, modelo.posicao.x, modelo.posicao.y - 85 if rotinas else chao - p.balance.locais.altura_npc - 16, true)
 	if _tempo_mudancas > 0:
 		_variacoes()
 
@@ -213,7 +233,7 @@ func _faixa() -> void:
 func _variacoes() -> void:
 	var fase: float = 1.0 - _tempo_mudancas / p.balance.hud.duracao_variacoes
 	var alfa := clampf((1.0 - fase) * 4, 0, 1)
-	var x := 466.0 if modelo.x < 320 else 22.0
+	var x := 466.0 if modelo.posicao.x < 320 else 22.0
 	var y := chao - 6 - _mudancas.size() * 21 - roundf(fase * p.balance.hud.distancia_variacoes)
 	for id in _mudancas:
 		var valor: float = _mudancas[id]

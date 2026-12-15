@@ -1,0 +1,82 @@
+{
+  "davi_corda": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 1,
+    "personagem": "davi",
+    "olha": "dir",
+    "fps": 9,
+    "loop": true,
+    "pulo": true
+  },
+  "davi_sombra": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 2,
+    "personagem": "davi",
+    "olha": "dir",
+    "fps": 7,
+    "loop": true
+  },
+  "davi_andar_luvas": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 3,
+    "personagem": "davi",
+    "olha": "dir",
+    "fps": 10,
+    "loop": true
+  },
+  "dona_cida_instrucoes": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 4,
+    "personagem": "dona_cida",
+    "olha": "dir",
+    "fps": 5,
+    "loop": true
+  },
+  "bia_sparring": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 5,
+    "personagem": "bia",
+    "olha": "dir",
+    "fps": 7,
+    "loop": true
+  },
+  "tuta_sparring": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 6,
+    "personagem": "tuta",
+    "olha": "dir",
+    "fps": 7,
+    "loop": true
+  },
+  "marcao_pneu": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 7,
+    "personagem": "marcao",
+    "olha": "dir",
+    "fps": 6,
+    "loop": true,
+    "cabecas": {
+      "4": [
+        438,
+        17
+      ]
+    }
+  },
+  "figurante_corda": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 8,
+    "personagem": "figurante",
+    "olha": "dir",
+    "fps": 9,
+    "loop": true,
+    "pulo": true
+  },
+  "figurante_f_peso": {
+    "fonte": "folha_treino_v2.png",
+    "painel": 9,
+    "personagem": "figurante_f",
+    "olha": "dir",
+    "fps": 5,
+    "loop": true
+  }
+}

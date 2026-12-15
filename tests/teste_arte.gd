@@ -25,7 +25,6 @@ func executar(balance: Dictionary, checar: Callable) -> void:
 		var lista := ator.sprite_frames
 		checar.call(avisos.is_empty() and ator.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST,
 			"tiras válidas e filtro nearest em " + id)
-		checar.call(ator.scale == Vector2.ONE * dados.escala, "escala de " + id)
 		for nome in dados.animacoes:
 			var anim: Dictionary = dados.animacoes[nome]
 			var n := int(anim.quadros)
@@ -35,7 +34,12 @@ func executar(balance: Dictionary, checar: Callable) -> void:
 			if id in elenco:
 				var caminho := "%s%s/%s.png" % [Personagem.RAIZ, id, nome]
 				checar.call(ultimo.atlas.resource_path == caminho, "tira carregada de " + caminho)
-			checar.call(ultimo.region == Rect2((n - 1) * dados.largura, 0, dados.largura, dados.altura),
+			var largura := int(anim.get("largura", dados.largura))
+			var altura := int(anim.get("altura", dados.altura))
+			ator.animation = nome
+			checar.call(ator.scale == Vector2.ONE * float(anim.get("escala", dados.escala))
+				and ator.offset.y == -altura * 0.5, "escala e base de %s/%s" % [id, nome])
+			checar.call(ultimo.region == Rect2((n - 1) * largura, 0, largura, altura),
 				"último recorte de %s/%s" % [id, nome])
 		ator.free()
 	_testar_falha(catalogo.davi, "ausente_teste.png", "imagem ausente", checar)

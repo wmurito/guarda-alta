@@ -1,4 +1,13 @@
 {
+  "academia_34": {
+    "largura": 640,
+    "altura": 360,
+    "chao": 300,
+    "cor": "#2a2233",
+    "camadas": [
+      {"arquivo": "fundo.png", "ordem": -2, "velocidade": 0}
+    ]
+  },
   "padaria": {
     "largura": 640,
     "altura": 360,

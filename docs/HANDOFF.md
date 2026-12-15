@@ -2,6 +2,19 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — Claude (vista 3/4)
+
+O Murito aprovou a vista 3/4 de cima, no estilo do Punch Club, começando pela academia (referência:
+`docs/arte/brutos/referencia_cena_academia.png`). Academia de bairro: só o elenco fixo e no máximo 1 figurante.
+Folhas brutas em `docs/arte/brutos/` (ignorado pelo Godot). Novo cenário `academia_34` com camada da frente
+do ringue. Falas soltas em `data/dialogos/ambiente.json`.
+
+**Dependências aprovadas pelo Murito (15/12/2026):** Python 3 com Pillow, NumPy e SciPy em `tools/arte/`, só
+para a ferramenta de arte (não entram no jogo). Aseprite/LibreSprite e um servidor MCP de Aseprite são
+opcionais para retoque manual.
+
+Próximo: T-022 → T-025 → T-026.
+
 ## 2026-12-15 — GPT (T-021)
 
 Mapa em REVISAR na branch `gpt/T-021-mapa`. O botão do HUD e M abrem a Vila Estrela. Os períodos já não transportam Davi automaticamente. Portas e mapa usam `scripts/core/mapa.gd`, com tempos em `data/mapa.json` e energia em `balance.locais.energia_viagem`. O save inclui `local_atual`. A quadra segue os gatilhos com dia do Arco 1.

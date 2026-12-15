@@ -22,7 +22,7 @@ Dec 12, 2026 · @Wellington Murito
 
 ## Estrutura do dia e locais
 
-O jogo segue o formato do Punch Club: o bairro é dividido em locais vistos de lado, cada um numa tela. O Davi aparece no cenário e anda até onde o jogador clica. Clicar no forno, no saco de pancada ou numa pessoa faz ele caminhar até lá e começar a ação. Trabalho e treino abrem os minigames curtos de tecla no tempo certo, cuja nota multiplica os ganhos. Para trocar de local, o jogador abre o mapa da Vila Estrela, e a viagem gasta tempo do relógio. Não há mundo aberto: a liberdade está em escolher para onde ir e o que fazer com as horas do dia.
+O jogo segue o formato do Punch Club: o bairro é dividido em locais vistos de cima em ângulo (vista 3/4), cada um numa tela, com o chão ocupando a maior parte da cena. O Davi anda pelo chão em todas as direções, e quem está mais embaixo na tela aparece na frente. Cada local é vivo: o elenco faz sua rotina (treina, trabalha, conversa) e solta falas curtas, sem multidão de figurantes. O jogador clica e o Davi anda até lá. Clicar no forno, no saco de pancada ou numa pessoa faz ele caminhar até lá e começar a ação. Trabalho e treino abrem os minigames curtos de tecla no tempo certo, cuja nota multiplica os ganhos. Para trocar de local, o jogador abre o mapa da Vila Estrela, e a viagem gasta tempo do relógio. Não há mundo aberto: a liberdade está em escolher para onde ir e o que fazer com as horas do dia.
 
 A rotina continua a mesma, agora como horários dos locais:
 

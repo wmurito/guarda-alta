@@ -1,0 +1,17 @@
+{
+  "descricao": "Falas soltas em balão nos locais. Curtas (até 28 caracteres), sem gravar marca. Uma por vez, a cada 8 a 15 s.",
+  "academia": {
+    "dona_cida": ["Guarda alta!", "Queixo pra baixo.", "Respira, menino.", "Mais um round!", "Cotovelo colado!", "Isso. De novo.", "Pé no chão, Tuta!", "Não olha pro chão."],
+    "bia": ["Tá lento, garoto do pão.", "Vem!", "Hmpf.", "Mais rápido.", "Cansou já?"],
+    "tuta": ["Ai!", "Foi de leve, né?", "Tô bem! Tô bem!", "Pausa pra água?", "Essa doeu..."],
+    "marcao": ["Ha!", "Mais um!", "Pneu de caminhão!", "Bora, moleque!", "Uff..."],
+    "davi": ["Ufa...", "Mais um.", "Guarda alta.", "Vai, Davi."]
+  },
+  "padaria": {
+    "vo_zilda": ["Cuidado com o forno!", "Sova com o corpo.", "Tem fiado na caderneta.", "Ô, menino!"],
+    "davi": ["Mais uma fornada.", "Tá quente aqui."]
+  },
+  "praca": {
+    "livia": ["Fica parado aí.", "Essa luz tá boa.", "Sorri, entregador."]
+  }
+}

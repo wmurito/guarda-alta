@@ -54,3 +54,15 @@ Vem antes da T-018, porque o calendário passa a levar o jogador a locais.
 | [T-024](T-024.md) | Conversas curtas dos personagens nos locais | claude | T-017 | A FAZER |
 
 Ordem sugerida para o GPT: T-020 → T-021 → T-022 → T-018 → T-019.
+
+## Sprint 4 — "Vista 3/4 e cena viva"
+
+Meta: a academia vira o primeiro local na vista 3/4 de cima, com o elenco treinando e reagindo. Antes, uma
+ferramenta que limpa as folhas geradas por IA (sem marca de recorte, mesma escala e paleta por personagem).
+
+| Tarefa | Título | Papel | Depende de | Status |
+| --- | --- | --- | --- | --- |
+| [T-025](T-025.md) | Ferramenta de limpeza das folhas de sprite | gpt | — | A FAZER |
+| [T-026](T-026.md) | Academia em vista 3/4: chão, ordem de desenho e rotinas | gpt | T-020, T-025 | A FAZER |
+
+Ordem sugerida para o GPT: T-022 → T-025 → T-026 → T-018 → T-019.

@@ -1,0 +1,35 @@
+{
+  "marcadores": {
+    "padaria": [111, 249],
+    "escadaria": [295, 92],
+    "academia": [103, 96],
+    "praca": [322, 180],
+    "quadra": [505, 107],
+    "oficina": [567, 207],
+    "casa": [421, 276]
+  },
+  "viagem": {
+    "padrao": 15,
+    "pares": {"padaria-escadaria": 5}
+  },
+  "placas_laterais": {"casa": "esquerda"},
+  "textos": {
+    "titulo": "Vila Estrela",
+    "relogio": "Dia %d    ·    %s    ·    Energia %d",
+    "fechar": "Voltar  [M]",
+    "atual": "Aqui · %s",
+    "aberto": "Aberto",
+    "fechado": "Fechado",
+    "bloqueado": "Bloqueado",
+    "tempo": "%d min",
+    "hora": "Abre às %s",
+    "chegada": "Fecha antes da chegada",
+    "evento": "Sem evento hoje",
+    "energia": "Energia insuficiente",
+    "viagem": "Chegada às %s   ·   −%d de energia",
+    "fim": "Não dá tempo de chegar hoje",
+    "viajar": "Viajar  [Enter]",
+    "ajuda": "Selecione um destino com o mouse ou as setas.",
+    "botao": "Mapa [M]"
+  }
+}

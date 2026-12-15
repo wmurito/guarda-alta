@@ -23,6 +23,7 @@ var treinados_hoje: Dictionary = {}
 var trabalhos_hoje: Dictionary = {}
 var experiencia: Dictionary = {}
 var marcas: Dictionary = {}
+var local_atual := ""
 var energia_amanha: float = 80.0
 
 
@@ -32,6 +33,7 @@ func _init(dados_balance: Dictionary) -> void:
 
 
 func reiniciar() -> void:
+	local_atual = ""
 	marcas = {}
 	var inicio: Dictionary = balance["inicio"]
 	dia = 1
@@ -69,9 +71,13 @@ func hora_texto() -> String:
 
 ## Avança o relógio em tempo real. Retorna true se o período mudou.
 func avancar_tempo(segundos_reais: float) -> bool:
+	return avancar_minutos(segundos_reais * float(balance.dia.minutos_por_segundo_real))
+
+
+func avancar_minutos(minutos: float) -> bool:
 	var antes := periodo_atual()
 	var limite := float(balance["dia"]["fim_minuto"])
-	minuto = minf(minuto + segundos_reais * float(balance["dia"]["minutos_por_segundo_real"]), limite)
+	minuto = minf(minuto + minutos, limite)
 	if periodo_atual() == PERIODO_NOITE and antes != PERIODO_NOITE:
 		plano.encerrar()
 	return periodo_atual() != antes
@@ -217,6 +223,7 @@ func virar_dia() -> void:
 			atributos[attr] = maxf(1.0, float(atributos[attr]) - decai)
 	plano.encerrar()
 	dia += 1
+	local_atual = ""
 	plano.iniciar_dia(dia)
 	minuto = float(balance["dia"]["inicio_minuto"])
 	energia = energia_amanha
@@ -236,10 +243,12 @@ func para_dicionario() -> Dictionary:
 		"trabalhos_hoje": trabalhos_hoje.duplicate(),
 		"experiencia": experiencia.duplicate(),
 		"marcas": marcas.duplicate(),
+		"local_atual": local_atual,
 	}
 
 
 func carregar_dicionario(d: Dictionary) -> void:
+	local_atual = d.get("local_atual", "")
 	marcas = (d.get("marcas", {}) as Dictionary).duplicate()
 	var salva: Dictionary = d.get("experiencia", {})
 	for id in experiencia:

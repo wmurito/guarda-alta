@@ -9,8 +9,12 @@ const CenaTrabalho := preload("res://scripts/cenas/cena_trabalho.gd")
 const CenaTreino := preload("res://scripts/cenas/cena_treino.gd")
 const MINIGAMES := {"sparring": preload("res://scripts/minigames/sparring.gd")}
 const Local := preload("res://scripts/cenas/local.gd")
+const Mapa := preload("res://scripts/core/mapa.gd")
+const MapaBairro := preload("res://scripts/cenas/mapa_bairro.gd")
 
 var _local := Local.new()
+var _rotas: Mapa
+var _mapa: MapaBairro
 var _treino: Control
 var _trabalho: CenaTrabalho
 var _dialogo: CenaDialogo
@@ -34,6 +38,11 @@ func _ready() -> void:
 	add_child(_local)
 	_local.hud.loja = GameState.padaria
 	_local.configurar(GameState.p, GameState.carregar_json("res://data/locais.json"), _textos)
+	_rotas = Mapa.new(GameState.carregar_json("res://data/mapa.json"), _local.locais,
+		GameState.carregar_json("res://data/dialogos/arco1.json").cenas)
+	_local.hud.texto_mapa = _rotas.dados.textos.botao
+	_local.abrir_mapa.connect(_abrir_mapa)
+	_local.porta.connect(_viajar)
 	_local.atividade.connect(_iniciar_atividade)
 	_local.conversa.connect(_conversar)
 	_local.pular_periodo.connect(_pular_periodo)
@@ -51,11 +60,25 @@ func _process(delta: float) -> void:
 
 
 func _ocupado() -> bool:
-	return _dialogo != null or _treino != null or _trabalho != null or _resumo != null
+	return _mapa != null or _dialogo != null or _treino != null or _trabalho != null or _resumo != null
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	var alternar: bool = evento.is_pressed() and not evento.is_echo() and (
+		(evento is InputEventKey and evento.keycode == KEY_M) or
+		(evento is InputEventJoypadButton and evento.button_index == JOY_BUTTON_LEFT_SHOULDER))
+	if _mapa != null:
+		if alternar:
+			_fechar_mapa()
+		else:
+			_mapa.entrada(evento)
+		get_viewport().set_input_as_handled()
+		return
 	if _ocupado():
+		return
+	if alternar:
+		_abrir_mapa()
+		get_viewport().set_input_as_handled()
 		return
 	if OS.has_feature("editor") and evento is InputEventKey and evento.pressed and not evento.echo:
 		if evento.keycode == KEY_F3 and tocar_dialogo("c4_a_proposta"):
@@ -68,6 +91,54 @@ func _unhandled_input(evento: InputEvent) -> void:
 			return
 	if _local.entrada(evento):
 		get_viewport().set_input_as_handled()
+
+
+func _abrir_mapa() -> void:
+	_local.suspender()
+	_local.hide()
+	_mapa = MapaBairro.new()
+	_mapa.configurar(_rotas, GameState.p, _local.id_local, _textos.motivos)
+	_mapa.destino_escolhido.connect(_viajar)
+	_mapa.voltar.connect(_fechar_mapa)
+	add_child(_mapa)
+
+
+func _fechar_mapa() -> void:
+	_mapa.queue_free()
+	_mapa = null
+	_local.hud.sobre_mapa = false
+	_local.show()
+
+
+## Para a T-018. A história pode ignorar os bloqueios, mas o trajeto ainda custa tempo.
+func levar_para_evento(destino: String) -> bool:
+	if _ocupado() and _mapa == null:
+		return false
+	return _viajar(destino, true)
+
+
+func _viajar(destino: String, obrigatoria: bool = false) -> bool:
+	var p := GameState.p
+	if not _rotas.locais.has(destino):
+		return false
+	if destino == _local.id_local:
+		if _mapa != null:
+			_fechar_mapa()
+		_local.suspender()
+		return true
+	if not _rotas.viajar(p, _local.id_local, destino, obrigatoria):
+		var motivo := _rotas.impedimento(p, _local.id_local, destino)
+		_local.hud.falar(_rotas.aviso(destino, motivo, _textos.motivos))
+		return false
+	if _mapa != null:
+		_fechar_mapa()
+	if p.dia_acabou():
+		_fim_do_dia(_textos.meia_noite)
+		return false
+	_periodo = p.periodo_atual()
+	_local.abrir(destino, obrigatoria)
+	GameState.salvar_jogo()
+	return true
 
 
 func _conversar(ponto: Dictionary) -> void:
@@ -105,7 +176,6 @@ func _verificar_periodo() -> void:
 	if atual != _periodo:
 		_periodo = atual
 		_local.suspender()
-		_local.abrir_periodo()
 
 
 func _iniciar_atividade(id: String, nome: String = "") -> void:

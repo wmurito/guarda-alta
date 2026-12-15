@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — GPT (T-021)
+
+Mapa em REVISAR na branch `gpt/T-021-mapa`. O botão do HUD e M abrem a Vila Estrela. Os períodos já não transportam Davi automaticamente. Portas e mapa usam `scripts/core/mapa.gd`, com tempos em `data/mapa.json` e energia em `balance.locais.energia_viagem`. O save inclui `local_atual`. A quadra segue os gatilhos com dia do Arco 1.
+
+Para a T-018, o hub expõe `levar_para_evento(destino)`. Retorna falso durante atividade, diálogo ou resumo. O calendário deve coordenar o encerramento dessas cenas antes da viagem obrigatória. Validação com 958/958 verificações no Godot 4.4.1.
+
 ## 2026-12-15 — GPT (T-020)
 
 Locais exploráveis em REVISAR na branch `gpt/T-020-locais`. O hub usa `scripts/cenas/local.gd`, `hud_local.gd` e `scripts/core/exploracao.gd`. Para a T-021, consulte `Exploracao.restricao(quando, p)` e use `_local.abrir(id)`. A passagem de período continua automática enquanto o mapa não entra. F4 no editor alterna os seis locais. F3 permite aceitar o convite da Dona Cida antes de ir à academia. Os demais desbloqueios de história dependem da T-018.

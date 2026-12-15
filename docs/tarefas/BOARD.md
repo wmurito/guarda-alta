@@ -48,7 +48,7 @@ Vem antes da T-018, porque o calendário passa a levar o jogador a locais.
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
 | [T-020](T-020.md) | Locais exploráveis: o Davi anda até onde o jogador clica | gpt | T-015, T-017 | REVISAR |
-| [T-021](T-021.md) | Mapa da Vila Estrela | gpt | T-020 | A FAZER |
+| [T-021](T-021.md) | Mapa da Vila Estrela | gpt | T-020 | REVISAR |
 | [T-022](T-022.md) | HUD no estilo Punch Club | gpt | T-020 | A FAZER |
 | [T-023](T-023.md) | Arte: Davi andando e mapa do bairro | claude + Murito | — | FEITO |
 | [T-024](T-024.md) | Conversas curtas dos personagens nos locais | claude | T-017 | A FAZER |

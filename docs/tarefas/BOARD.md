@@ -9,7 +9,7 @@ Status possíveis: `A FAZER` · `FAZENDO` · `REVISAR` · `FEITO`
 
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
-| [T-001](T-001.md) | Protótipo graybox do dia (base) | claude | — | REVISAR |
+| [T-001](T-001.md) | Protótipo graybox do dia (base) | claude | — | FEITO |
 | [T-002](T-002.md) | Minigame de entrega de bike | gpt | T-001 | FEITO |
 | [T-003](T-003.md) | Balanceamento inicial do balance.json | gemini | T-001 | A FAZER |
 | [T-004](T-004.md) | Minigame de manopla com a Dona Cida | gpt | T-001 | FEITO |
@@ -50,6 +50,7 @@ Vem antes da T-018, porque o calendário passa a levar o jogador a locais.
 | [T-020](T-020.md) | Locais exploráveis: o Davi anda até onde o jogador clica | gpt | T-015, T-017 | A FAZER |
 | [T-021](T-021.md) | Mapa da Vila Estrela | gpt | T-020 | A FAZER |
 | [T-022](T-022.md) | HUD no estilo Punch Club | gpt | T-020 | A FAZER |
-| [T-023](T-023.md) | Arte: Davi andando e mapa do bairro | claude + Murito | — | REVISAR |
+| [T-023](T-023.md) | Arte: Davi andando e mapa do bairro | claude + Murito | — | FEITO |
+| [T-024](T-024.md) | Conversas curtas dos personagens nos locais | claude | T-017 | A FAZER |
 
 Ordem sugerida para o GPT: T-020 → T-021 → T-022 → T-018 → T-019.

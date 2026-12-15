@@ -7,6 +7,18 @@ Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no
 HUD em REVISAR na branch `gpt/T-022-hud`. Toque em A para consultar os atributos ou segure para andar à esquerda. O painel pausa o relógio. As regras de alerta e variação ficam em `scripts/core/necessidades.gd`. Fome acima de 70 reduz os ganhos em 20%, configurável em `balance.hud`. O mapa tem um único Voltar [M].
 
 Godot 4.4.1 validado com 972/972 verificações. Conferi as telas e os controles com save isolado em 640×360.
+## 2026-12-15 — Claude (vista 3/4)
+
+O Murito aprovou a vista 3/4 de cima, no estilo do Punch Club, começando pela academia (referência:
+`docs/arte/brutos/referencia_cena_academia.png`). Academia de bairro: só o elenco fixo e no máximo 1 figurante.
+Folhas brutas em `docs/arte/brutos/` (ignorado pelo Godot). Novo cenário `academia_34` com camada da frente
+do ringue. Falas soltas em `data/dialogos/ambiente.json`.
+
+**Dependências aprovadas pelo Murito (15/12/2026):** Python 3 com Pillow, NumPy e SciPy em `tools/arte/`, só
+para a ferramenta de arte (não entram no jogo). Aseprite/LibreSprite e um servidor MCP de Aseprite são
+opcionais para retoque manual.
+
+Próximo: T-022 → T-025 → T-026.
 
 ## 2026-12-15 — GPT (T-021)
 

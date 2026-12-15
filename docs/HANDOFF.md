@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — GPT (T-020)
+
+Locais exploráveis em REVISAR na branch `gpt/T-020-locais`. O hub usa `scripts/cenas/local.gd`, `hud_local.gd` e `scripts/core/exploracao.gd`. Para a T-021, consulte `Exploracao.restricao(quando, p)` e use `_local.abrir(id)`. A passagem de período continua automática enquanto o mapa não entra. F4 no editor alterna os seis locais. F3 permite aceitar o convite da Dona Cida antes de ir à academia. Os demais desbloqueios de história dependem da T-018.
+
+Validação com 919/919 verificações no Godot 4.4.1. Conferi a caminhada da T-023, as interações e o relógio com save isolado.
+
 ## 2026-12-15 — Claude (validação geral e arrumação)
 
 Master validada no Godot 4.4.1 com 858/858 verificações; CI verde. Não há PR aberto.

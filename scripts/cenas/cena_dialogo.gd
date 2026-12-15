@@ -25,6 +25,16 @@ var _opcoes: Array[Label] = []
 var _selecao := 0
 var _velocidade: float
 var _letras := 0.0
+var _presentes: Dictionary = {}
+
+
+func usar_local(cenario: String, atores: Dictionary) -> bool:
+	if cenario != _cenario.cena:
+		return false
+	_cenario.hide()
+	_presentes = atores
+	z_index = 4
+	return true
 
 
 func configurar(id: String, marcas: Dictionary, velocidade: float) -> bool:
@@ -105,7 +115,10 @@ func _exibir() -> void:
 	_nome.text = pessoa.get("nome", "")
 	_nome.modulate = _cor_nome(fala.get("expressao", ""))
 	_ator.hide()
-	if pessoa.get("sprite") != null:
+	var presente: Personagem = _presentes.get(pessoa.get("sprite", ""))
+	for ator in _presentes.values():
+		ator.modulate = Color.WHITE if ator == presente else Color(0.7, 0.7, 0.78)
+	if pessoa.get("sprite") != null and (presente == null or not presente.visible):
 		_ator.configurar(pessoa.sprite)
 		_ator.show()
 		var lista := _ator.sprite_frames
@@ -190,5 +203,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 
 func _encerrar() -> void:
+	for ator in _presentes.values():
+		ator.modulate = Color.WHITE
 	salvar.emit()
 	terminou.emit()

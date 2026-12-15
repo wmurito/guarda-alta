@@ -2,6 +2,18 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — Claude (validação geral e arrumação)
+
+Master validada no Godot 4.4.1 com 858/858 verificações; CI verde. Não há PR aberto.
+Entraram desde a T-017: diálogos do Arco 1 (T-007), arte final da Dona Cida, do Jaguar, da oficina e do quarto
+(o quarto real substituiu o provisório), trailer em `marketing/trailer/` (ignorado pelo Godot), Sprint 3 com o
+formato Punch Club no GDD e as fichas T-020 a T-023, e a T-023 (Davi andando e mapa da Vila Estrela).
+T-001, T-007 e T-023 marcadas como FEITO.
+
+Próximo: T-020 (GPT). Ordem do GPT: T-020 → T-021 → T-022 → T-018 → T-019. O Gemini pode fazer a T-003
+depois da T-022, quando o jogo já estiver no formato novo. Pendente do Claude: conversas curtas dos NPCs
+(`conversa_vo`, `conversa_bia`, `conversa_tuta`, `conversa_marcao`) usadas pelos locais da T-020.
+
 ## 2026-12-14 — GPT (T-017)
 
 Sistema de diálogo em REVISAR na branch `gpt/T-017-dialogo`. Para a T-018, use `tocar_dialogo(id)` no hub, escute `dialogo_encerrado(id)` e consulte `GameState.p.marcas`. F3 abre a proposta da Dona Cida no editor e grava as escolhas no save atual. O quarto tem fundo provisório e o Jaguar usa uma pose estática de `provocar`.

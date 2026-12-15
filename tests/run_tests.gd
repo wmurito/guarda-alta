@@ -17,6 +17,7 @@ func _init() -> void:
 		_teste_arte,
 		_teste_cenarios,
 		_teste_dialogo,
+		_teste_locais,
 		_teste_padaria,
 		_teste_trabalho,
 		_teste_plano,
@@ -186,6 +187,10 @@ func _teste_timing() -> void:
 
 func _teste_sparring() -> void:
 	preload("res://tests/teste_sparring.gd").new().executar(_balance, _checar)
+
+
+func _teste_locais() -> void:
+	preload("res://tests/teste_locais.gd").new().executar(_balance, _checar)
 
 
 func _teste_dialogo() -> void:

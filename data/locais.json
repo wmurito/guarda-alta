@@ -1,0 +1,172 @@
+{
+  "padaria": {
+    "nome": "Padaria da Vó Zilda",
+    "cenario": "padaria",
+    "x_min": 40,
+    "x_max": 600,
+    "x_inicio": 300,
+    "pontos": [
+      {"id": "balcao", "rotulo": "Balcão", "ret": [0, 150, 205, 110], "x_parada": 170, "atividade": "balcao"},
+      {"id": "vitrine", "rotulo": "Vitrine", "ret": [205, 145, 125, 115], "x_parada": 265, "atividade": "lanche"},
+      {"id": "forno", "rotulo": "Forno", "ret": [450, 70, 110, 190], "x_parada": 470, "atividade": "sovar_massa"},
+      {"id": "cesta", "rotulo": "Cesta de entregas", "ret": [555, 150, 85, 110], "x_parada": 560, "atividade": "entregas"},
+      {"id": "saida", "rotulo": "Sair para a escadaria", "ret": [0, 55, 95, 90], "x_parada": 65, "local": "escadaria"}
+    ],
+    "npcs": [
+      {
+        "id": "vo_zilda",
+        "orientacao_sprite": "dir",
+        "x": 380,
+        "olhar": "esq",
+        "dialogo": "conversa_vo",
+        "quando": {
+          "de": "04:00",
+          "ate": "18:00"
+        },
+        "rotulo": "Vó Zilda",
+        "pensamento": "Ela tá ocupada agora."
+      }
+    ]
+  },
+  "academia": {
+    "nome": "Academia Estrela",
+    "cenario": "academia",
+    "x_min": 60,
+    "x_max": 600,
+    "x_inicio": 90,
+    "quando": {
+      "de": "18:00",
+      "ate": "21:00",
+      "marca": "aceitou_cida"
+    },
+    "pontos": [
+      {"id": "portao", "rotulo": "Portão", "ret": [0, 30, 140, 230], "x_parada": 70, "pensamento": "Ainda tem treino."},
+      {"id": "corda", "rotulo": "Corda", "ret": [160, 90, 75, 160], "x_parada": 200, "atividade": "corda"},
+      {"id": "saco", "rotulo": "Saco de pancada", "ret": [240, 40, 90, 150], "x_parada": 260, "atividade": "saco"},
+      {"id": "quadro", "rotulo": "Quadro: treino do dia", "ret": [400, 50, 130, 90], "x_parada": 460, "plano": true},
+      {"id": "ringue", "rotulo": "Ringue", "ret": [360, 140, 280, 100], "x_parada": 400, "atividade": "sparring"}
+    ],
+    "npcs": [
+      {"id": "dona_cida", "x": 330, "olhar": "dir", "atividade": "manopla", "rotulo": "Dona Cida"},
+      {
+        "id": "bia",
+        "x": 540,
+        "olhar": "esq",
+        "dialogo": "conversa_bia",
+        "quando": {
+          "marca": "viu_c5"
+        },
+        "rotulo": "Bia",
+        "pensamento": "Ela tá ocupada agora."
+      },
+      {
+        "id": "tuta",
+        "x": 150,
+        "olhar": "dir",
+        "dialogo": "conversa_tuta",
+        "quando": {
+          "marca": "viu_c5"
+        },
+        "rotulo": "Tuta",
+        "pensamento": "Ele tá ocupado agora."
+      }
+    ]
+  },
+  "escadaria": {
+    "nome": "Escadaria do Morro",
+    "cenario": "hub_padaria",
+    "x_min": 40,
+    "x_max": 600,
+    "x_inicio": 180,
+    "pontos": [
+      {"id": "entrada_padaria", "rotulo": "Entrar na padaria", "ret": [0, 140, 160, 160], "x_parada": 120, "local": "padaria"},
+      {"id": "escadaria", "rotulo": "212 degraus", "ret": [230, 40, 110, 250], "x_parada": 285, "pensamento": "Um dia eu subo isso correndo."}
+    ],
+    "npcs": [
+      {
+        "id": "marcao",
+        "x": 420,
+        "olhar": "esq",
+        "dialogo": "conversa_marcao",
+        "quando": {
+          "de": "05:00",
+          "ate": "07:00",
+          "marca": "viu_c5"
+        },
+        "rotulo": "Marcão",
+        "pensamento": "Ele tá ocupado agora."
+      }
+    ]
+  },
+  "praca": {
+    "nome": "Praça da Matriz",
+    "cenario": "hub_noite",
+    "x_min": 30,
+    "x_max": 610,
+    "x_inicio": 320,
+    "pontos": [
+      {"id": "banco", "rotulo": "Banco", "ret": [50, 200, 90, 70], "x_parada": 150, "atividade": "livia"},
+      {"id": "barra", "rotulo": "Barra fixa", "ret": [195, 120, 75, 150], "x_parada": 230, "pensamento": "Depois eu volto aqui."},
+      {"id": "pipoqueiro", "rotulo": "Pipoqueiro", "ret": [475, 130, 85, 140], "x_parada": 460, "atividade": "lanche", "periodo": "noite", "acao": "Lanche"},
+      {"id": "voltar", "rotulo": "Voltar para casa", "ret": [573, 85, 67, 172], "x_parada": 575, "local": "casa"}
+    ],
+    "npcs": [
+      {
+        "id": "livia",
+        "x": 110,
+        "olhar": "dir",
+        "dialogo": "c6_livia",
+        "quando": {
+          "de": "19:00",
+          "ate": "23:59",
+          "marca": "viu_c3"
+        },
+        "rotulo": "Lívia",
+        "pensamento": "Ela tá ocupada agora."
+      }
+    ],
+    "quando": {
+      "marca": "viu_c3"
+    }
+  },
+  "casa": {
+    "nome": "Casa do Davi",
+    "cenario": "quarto",
+    "x_min": 60,
+    "x_max": 600,
+    "x_inicio": 330,
+    "pontos": [
+      {"id": "cama", "rotulo": "Cama", "ret": [0, 130, 240, 120], "x_parada": 260, "atividade": "dormir"},
+      {"id": "poster", "rotulo": "Pôster", "ret": [125, 20, 90, 115], "x_parada": 170, "pensamento": "Um dia vai ter um pôster meu."},
+      {"id": "tv", "rotulo": "TV", "ret": [520, 30, 120, 220], "x_parada": 500, "atividade": "lutas_antigas", "acao": "Lutas antigas"},
+      {"id": "saida", "rotulo": "Ir à praça", "ret": [335, 45, 125, 95], "x_parada": 360, "local": "praca"}
+    ]
+  },
+  "oficina": {
+    "nome": "Oficina do Marcão",
+    "cenario": "oficina",
+    "x_min": 60,
+    "x_max": 600,
+    "x_inicio": 100,
+    "quando": {
+      "marca": "viu_c5"
+    },
+    "pontos": [
+      {"id": "pneu", "rotulo": "Pneu pendurado", "ret": [480, 60, 70, 140], "x_parada": 470, "pensamento": "O Marcão bate nisso todo dia?"}
+    ],
+    "npcs": [
+      {
+        "id": "marcao",
+        "x": 330,
+        "olhar": "esq",
+        "dialogo": "conversa_marcao",
+        "quando": {
+          "de": "07:00",
+          "ate": "18:00"
+        },
+        "rotulo": "Marcão",
+        "pensamento": "Ele tá ocupado agora."
+      }
+    ]
+  }
+}

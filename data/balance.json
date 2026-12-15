@@ -1,4 +1,12 @@
 {
+  "locais": {
+    "velocidade_andar": 155,
+    "distancia_npc": 72,
+    "largura_npc": 60,
+    "altura_npc": 146,
+    "duracao_balao": 3.5,
+    "duracao_resultado": 5.0
+  },
   "dialogo": {"caracteres_por_segundo": 36},
   "dia": {
     "inicio_minuto": 240,

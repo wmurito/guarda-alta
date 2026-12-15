@@ -1,0 +1,41 @@
+{
+  "meia_noite": "Meia-noite. Davi capota na cama.",
+  "dormir": "Davi foi dormir tarde.",
+  "destinos": {
+    "padaria": "padaria",
+    "academia": "academia",
+    "noite": "casa"
+  },
+  "pular": {
+    "padaria": "Encerrar expediente",
+    "academia": "Sair da academia",
+    "noite": "Dormir tarde"
+  },
+  "motivos": {
+    "marca": "Ainda não conheço esse lugar.",
+    "hora": "Agora tá fechado.",
+    "padaria": "O expediente é das 4h às 18h.",
+    "academia": "A academia abre das 18h às 21h.",
+    "noite": "Só à noite, depois das 21h.",
+    "limite": "Por hoje já deu. Amanhã eu faço mais.",
+    "energia": "Tô sem energia.",
+    "dinheiro": "Tô sem dinheiro.",
+    "ocupado": "Agora não dá.",
+    "aceitou_cida": "Preciso aceitar o convite da Dona Cida.",
+    "viu_c3": "Preciso ir à noite de lutas primeiro.",
+    "viu_c5": "Ainda não conheço o Marcão."
+  },
+  "plano": "Plano de hoje · %s",
+  "loja": "Caixa R$ %d    Clientela %d    Pães %d    Fornadas amanhã %d",
+  "academia": "Sequência %d    Constância %d (+%d%%)    Afinidade %d",
+  "qualidade": "  —  qualidade %s",
+  "nota": "  —  nota %s (x%.2f)",
+  "afinidade": "  Plano cumprido! +%d afinidade com Dona Cida",
+  "feito": "✓ ",
+  "ajuda": "← → / A D   Andar     Tab / ↑ ↓   Selecionar     Enter   Interagir",
+  "hora": "Dia %d   %s",
+  "status": "R$ %d    Energia %d    Fome %d    Moral %d",
+  "duracao_h": "%dh",
+  "duracao_min": "%d min",
+  "pular_tecla": "%s   [P]"
+}

@@ -1,4 +1,9 @@
 {
+  "hud": {
+    "fome_alta": 70, "multiplicador_fome_alta": 0.8, "animo_baixo": 30,
+    "escala_atributos": 20, "duracao_variacoes": 2.0, "distancia_variacoes": 44,
+    "tempo_segurando_a": 0.18
+  },
   "locais": {
     "energia_viagem": 2,
     "velocidade_andar": 155,

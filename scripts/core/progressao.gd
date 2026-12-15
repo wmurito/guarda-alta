@@ -4,6 +4,7 @@ extends RefCounted
 ## Não depende de nós de cena, então pode ser testada em headless (tests/run_tests.gd).
 
 const Plano := preload("res://scripts/core/plano_do_dia.gd")
+const Necessidades := preload("res://scripts/core/necessidades.gd")
 const PERIODO_PADARIA := "padaria"
 const PERIODO_ACADEMIA := "academia"
 const PERIODO_NOITE := "noite"
@@ -149,17 +150,26 @@ func multiplicador(nota_obtida: String, eh_treino: bool) -> float:
 		var bonus_seq := minf(sequencia * float(cfg_seq["bonus_por_passo"]), float(cfg_seq["bonus_maximo"]))
 		mult *= (1.0 + bonus_seq) * (1.0 + plano.bonus())
 	var cfg_cansaco: Dictionary = balance["cansaco"]
-	if energia < float(cfg_cansaco["energia_baixa"]):
+	if Necessidades.alerta("energia", energia, balance):
 		mult *= float(cfg_cansaco["multiplicador_energia_baixa"])
+	if Necessidades.alerta("fome", fome, balance):
+		mult *= balance.hud.multiplicador_fome_alta
 	var cfg_moral: Dictionary = balance["moral"]
 	mult *= lerpf(float(cfg_moral["multiplicador_minimo"]), float(cfg_moral["multiplicador_maximo"]), clampf(moral / 100.0, 0.0, 1.0))
 	return mult
+
+
+func valores_hud() -> Dictionary:
+	var valores := {"energia": energia, "fome": fome, "moral": moral, "dinheiro": dinheiro}
+	valores.merge(atributos)
+	return valores
 
 
 ## Aplica o resultado de uma atividade. Retorna um resumo para a UI.
 func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 	if limite_atingido(id):
 		return {}
+	var antes := valores_hud()
 	var ativ: Dictionary = balance["atividades"][id]
 	var eh_treino := ativ.has("treino")
 	var nota_obtida := nota(score) if eh_treino else "-"
@@ -209,6 +219,7 @@ func aplicar_atividade(id: String, score: float = 0.5) -> Dictionary:
 		"qualidade": qualidade,
 		"multiplicador": mult,
 		"ganhos": ganhos,
+		"variacoes": Necessidades.variacoes(antes, valores_hud()),
 		"dinheiro": ganho_dinheiro,
 	}
 

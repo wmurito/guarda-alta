@@ -60,7 +60,8 @@ func _process(delta: float) -> void:
 
 
 func _ocupado() -> bool:
-	return _mapa != null or _dialogo != null or _treino != null or _trabalho != null or _resumo != null
+	return _mapa != null or _dialogo != null or _treino != null or _trabalho != null \
+		or _resumo != null or _local.hud.painel.visible
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -74,7 +75,15 @@ func _unhandled_input(evento: InputEvent) -> void:
 			_mapa.entrada(evento)
 		get_viewport().set_input_as_handled()
 		return
-	if _ocupado():
+	if _ocupado() and not _local.hud.painel.visible:
+		if _treino != null and evento is InputEventMouseMotion:
+			_local.hud.mouse = evento.position
+			_local.hud.queue_redraw()
+		return
+	if alternar and _local.hud.painel.visible:
+		_local.hud.alternar_painel()
+	if _local.entrada_painel(evento):
+		get_viewport().set_input_as_handled()
 		return
 	if alternar:
 		_abrir_mapa()
@@ -106,7 +115,7 @@ func _abrir_mapa() -> void:
 func _fechar_mapa() -> void:
 	_mapa.queue_free()
 	_mapa = null
-	_local.hud.sobre_mapa = false
+	_local.hud.mouse = Vector2(-1, -1)
 	_local.show()
 
 
@@ -223,18 +232,7 @@ func _concluir_atividade(id: String, score: float, nome: String = "") -> void:
 	var r := GameState.aplicar_atividade(id, score)
 	if r.is_empty():
 		return
-	var texto := String(r["nome"]) if nome.is_empty() else nome
-	if r.qualidade != "":
-		texto += _textos.qualidade % ("média" if r.qualidade == "media" else String(r.qualidade))
-	elif r["nota"] != "-":
-		texto += _textos.nota % [r["nota"], float(r["multiplicador"])]
-	if r.afinidade_cida > 0:
-		texto += _textos.afinidade % r.afinidade_cida
-	var ganhos: Dictionary = r["ganhos"]
-	for attr in ganhos.keys():
-		texto += "  +%.1f %s" % [float(ganhos[attr]), attr]
-	if int(r["dinheiro"]) != 0:
-		texto += "  %+d R$" % int(r["dinheiro"])
+	var texto := _local.hud.mostrar_resultado(r, nome)
 	if GameState.p.dia_acabou():
 		_fim_do_dia(texto)
 		return

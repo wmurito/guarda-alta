@@ -33,8 +33,28 @@
   "afinidade": "  Plano cumprido! +%d afinidade com Dona Cida",
   "feito": "✓ ",
   "ajuda": "← → / A D   Andar     Tab / ↑ ↓   Selecionar     Enter   Interagir",
-  "hora": "Dia %d   %s",
-  "status": "R$ %d    Energia %d    Fome %d    Moral %d",
+  "hora": "Dia %d · %s",
+  "hud": {
+    "atributos": "Atributos [A]",
+    "fechar": "Fechar [A]",
+    "titulo": "Davi",
+    "luta": "ATRIBUTOS DE LUTA",
+    "experiencia": "EXPERIÊNCIA DE TREINO",
+    "plano": "PLANO DA DONA CIDA",
+    "caixa": "Caixa da padaria",
+    "dinheiro": "R$ %d",
+    "valor": "%s   %d/100",
+    "xp": "%d XP",
+    "nomes": {
+      "fome": "Fome", "energia": "Energia", "moral": "Ânimo", "dinheiro": "R$",
+      "forca": "Força", "velocidade": "Velocidade", "resistencia": "Resistência",
+      "defesa": "Defesa", "tecnica": "Técnica", "coracao": "Coração"
+    },
+    "avisos": {
+      "fome": "Tô morrendo de fome.",
+      "energia": "Tô ficando sem energia."
+    }
+  },
   "duracao_h": "%dh",
   "duracao_min": "%d min",
   "pular_tecla": "%s   [P]"

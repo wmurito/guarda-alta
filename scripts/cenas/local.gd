@@ -20,6 +20,7 @@ var _cenario := preload("res://scripts/arte/cenario.gd").new()
 var _p: Progressao
 var _davi: Personagem
 var _mouse := false
+var _tempo_a := -1.0
 
 
 func configurar(p: Progressao, dados: Dictionary, textos: Dictionary) -> void:
@@ -65,7 +66,7 @@ func abrir(id: String, depuracao: bool = false) -> bool:
 	hud.balao = ""
 	hud.resultado = ""
 	hud.sobre_pular = false
-	hud.sobre_mapa = false
+	hud.mouse = Vector2(-1, -1)
 	_mouse = false
 	for npc in dados.get("npcs", []):
 		var ator := _criar_ator(npc.id, npc.x)
@@ -97,6 +98,7 @@ func pano_de_fundo(ativo: bool) -> void:
 
 
 func suspender() -> void:
+	_tempo_a = -1.0
 	modelo.parar()
 	_davi.repetir("parado")
 	hud.selecionado = {}
@@ -111,8 +113,11 @@ func atualizar(delta: float) -> void:
 	if not hud.selecionado.is_empty() and not modelo.visivel(hud.selecionado):
 		hud.selecionado = {}
 	var eixo := Input.get_axis("ui_left", "ui_right")
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_D):
-		eixo = float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
+	if _tempo_a >= 0:
+		_tempo_a += delta
+	var esquerda: bool = Input.is_key_pressed(KEY_A) and _tempo_a >= _p.balance.hud.tempo_segurando_a
+	if esquerda or Input.is_key_pressed(KEY_D):
+		eixo = float(Input.is_key_pressed(KEY_D)) - float(esquerda)
 	if eixo != 0:
 		_mouse = false
 		hud.selecionado = {}
@@ -127,10 +132,41 @@ func atualizar(delta: float) -> void:
 		_interagir(alvo)
 
 
+## Toque em A consulta os atributos. Segurar A preserva a caminhada da T-020.
+func entrada_painel(evento: InputEvent) -> bool:
+	var aberto := hud.painel.visible
+	var alternar := false
+	if evento is InputEventKey and evento.keycode == KEY_A and not evento.echo:
+		if evento.pressed:
+			_tempo_a = 0.0
+		else:
+			alternar = _tempo_a >= 0 and _tempo_a < _p.balance.hud.tempo_segurando_a
+			_tempo_a = -1.0
+	elif evento is InputEventJoypadButton and evento.button_index == JOY_BUTTON_Y and evento.pressed:
+		alternar = true
+	elif evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_LEFT:
+		if aberto and Hud.MAPA.has_point(evento.position):
+			hud.alternar_painel()
+			abrir_mapa.emit()
+			return true
+		alternar = Hud.ATRIBUTOS.has_point(evento.position) or (aberto and Hud.Painel.FECHAR.has_point(evento.position))
+	elif aberto and evento.is_action_pressed("ui_cancel"):
+		alternar = true
+	elif aberto and evento is InputEventMouseMotion:
+		hud.mouse = evento.position
+		hud.queue_redraw()
+		hud.painel.mouse = evento.position
+		hud.painel.queue_redraw()
+	if alternar:
+		suspender()
+		hud.alternar_painel()
+	return aberto or alternar
+
+
 func entrada(evento: InputEvent) -> bool:
 	if evento is InputEventMouseMotion:
 		_mouse = true
-		hud.sobre_mapa = Hud.MAPA.has_point(evento.position)
+		hud.mouse = evento.position
 		hud.sobre_pular = Hud.PULAR.has_point(evento.position)
 		hud.selecionado = modelo.escolher(evento.position)
 		return false
@@ -139,6 +175,8 @@ func entrada(evento: InputEvent) -> bool:
 			abrir_mapa.emit()
 		elif Hud.PULAR.has_point(evento.position):
 			pular_periodo.emit()
+		elif evento.position.y < 29:
+			return true
 		else:
 			var ponto := modelo.escolher(evento.position)
 			if ponto.is_empty():

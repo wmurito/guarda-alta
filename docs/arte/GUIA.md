@@ -1,6 +1,24 @@
 # Guia de sprites do Guarda Alta
 
-A tela do jogo mede **640 × 360 px**. Desenhe em resolução nativa, com fundo transparente e bordas de pixel nítidas. O jogo amplia os sprites em **2×** com filtro `nearest`. Cada arquivo PNG RGBA contém uma única fileira de quadros, da esquerda para a direita, sem margens entre eles.
+A tela do jogo mede **640 × 360 px**. Desenhe em resolução nativa, com fundo transparente e bordas de pixel nítidas. O jogo usa **2×** na vista lateral e **1×** na vista 3/4 com filtro `nearest`. Cada arquivo PNG RGBA contém uma única fileira de quadros, da esquerda para a direita, sem margens entre eles.
+
+## Gerar tiras da vista 3/4
+
+1. Peça uma folha PNG em fundo cinza uniforme, sem sombra no chão. Mantenha o corpo inteiro e a câmera fixa. Deixe colunas vazias entre poses, inclusive entre cordas e acessórios. Use uma fileira por painel, título em faixa escura acima e linha fina escura embaixo. Uma tira simples dispensa título e moldura. Guarde o original em `docs/arte/brutos/`.
+2. Em `docs/arte/escalas.json`, defina a altura em pé, em pixels, sem acessórios. Mantenha todas as receitas do personagem juntas para calcular uma paleta comum de até 32 cores.
+3. Em `docs/arte/receitas.json`, copie uma entrada e escolha uma chave inédita no formato `personagem_animacao`. A chave `davi_andar_luvas` gera `assets/sprites/davi/andar_luvas.png`. Rodar de novo substitui as tiras das receitas, então guarde retoques manuais à parte.
+4. Indique o PNG em `fonte`. Conte `painel` a partir de 1, da esquerda para a direita e de cima para baixo, ignorando a numeração impressa. Omita o campo para uma tira simples. Registre a direção original em `olha` (`dir` ou `esq`), os quadros por segundo em `fps` e a repetição em `loop`.
+5. Use `"pulo": true` para manter a distância dos pés ao chão do painel. Ative `"efeitos": true` para preservar partículas soltas. Se um acessório esconder a cabeça, indique em `cabecas` o número do quadro a partir de 1 e o par [centro x, topo y] em pixels a partir do canto superior esquerdo da área útil do painel. Veja o quarto quadro de `marcao_pneu`.
+6. Na raiz do projeto, com Python 3.10 ou superior, execute os comandos abaixo. No Windows, use `python` se necessário. Só a ferramenta usa essas bibliotecas.
+
+```sh
+python3 -m pip install -r tools/arte/requirements.txt
+python3 tools/arte/limpar_sprites.py docs/arte/receitas.json
+python3 -m unittest discover -s tools/arte
+./tools/validate.sh
+```
+
+Confira os GIFs em movimento e os PNGs de cada fileira em 4× em `docs/arte/previas/`. Observe a linha dos pés, o pivô da cabeça e os espaços dentro da corda. Se poses se tocarem ou se o fundo tiver textura, corrija a folha e gere novamente. O teste de transparência e paleta complementa a inspeção visual. Versione originais, receitas, escalas, prévias, catálogo, tiras e arquivos de importação.
 
 ## Trocar uma animação
 
@@ -81,7 +99,7 @@ Marcão, Tuta, Lívia, Caio e Jaguar olham para a esquerda. A [tabela técnica](
 
 ## Alterar o formato
 
-Edite `data/arte.json` se precisar mudar o formato. Cada personagem compartilha `largura`, `altura` e `escala` entre suas animações. Ao mudar uma dimensão do quadro, reexporte todas as tiras daquele personagem. Cada entrada de `animacoes` define `arquivo`, `quadros`, `fps` e `loop`. Preserve os identificadores. Prefira quantidades ímpares para poses com um quadro central. Confira o alinhamento dos efeitos antes de alterar a escala.
+Edite `data/arte.json` se precisar mudar o formato. Cada animação herda `largura`, `altura` e `escala` do personagem e pode definir valores próprios. Ao mudar uma dimensão, reexporte as tiras afetadas. Cada entrada de `animacoes` define `arquivo`, `quadros`, `fps` e `loop`. Preserve os identificadores. Prefira quantidades ímpares para poses com um quadro central. Confira o alinhamento dos efeitos antes de alterar a escala.
 
 ## Recuperar os provisórios
 
@@ -138,7 +156,7 @@ Hoje cada fundo contém a cena completa. Quando houver arte separada, exporte ca
 - Se faltar um PNG ou as dimensões estiverem erradas, confira o aviso no console. O jogo usa a
   `cor` do cenário no lugar da camada, com transparência nas sobreposições. Corrija o PNG e reimporte.
 
-Escala dos personagens nos cenários: 2× (o Davi fica com cerca de 150 px de altura na tela).
+Escala dos personagens na vista lateral: 2× (o Davi fica com cerca de 150 px de altura na tela).
 Fichas de referência dos personagens e variações dos cenários: `docs/arte/referencias/`.
 
 Pendências de arte: Davi andando e mapa do bairro (T-023); finalizar `meio` e `frente`;

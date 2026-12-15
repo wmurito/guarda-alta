@@ -34,16 +34,17 @@ func _init() -> void:
 			if FileAccess.file_exists(caminho):
 				continue
 			var n := int(anim.quadros)
-			var largura := int(dados.largura)
-			imagem = Image.create(largura * n, dados.altura, false, Image.FORMAT_RGBA8)
+			var largura := int(anim.get("largura", dados.largura))
+			var altura := int(anim.get("altura", dados.altura))
+			imagem = Image.create(largura * n, altura, false, Image.FORMAT_RGBA8)
 			imagem.fill(Color.TRANSPARENT)
 			for i in n:
-				base = Vector2i(i * largura + (largura >> 1), dados.altura)
+				base = Vector2i(i * largura + (largura >> 1), altura)
 				var fase := float(i) / maxi(1, n - 1)
 				_desenhar(id, nome, fase, TAU * i / n)
 				if id == "bia" or id in ELENCO:
 					var posicao := Vector2i(i * largura, 0)
-					var quadro := imagem.get_region(Rect2i(posicao, Vector2i(largura, dados.altura)))
+					var quadro := imagem.get_region(Rect2i(posicao, Vector2i(largura, altura)))
 					quadro.flip_x()
 					imagem.blit_rect(quadro, Rect2i(Vector2i.ZERO, quadro.get_size()), posicao)
 			if imagem.save_png(caminho) != OK:

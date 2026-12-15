@@ -6,19 +6,32 @@ signal aviso(mensagem: String)
 const CATALOGO := "res://data/arte.json"
 const RAIZ := "res://assets/sprites/"
 
+var _escalas: Dictionary = {}
+
+
+func _init() -> void:
+	animation_changed.connect(_ajustar_pose)
+
+
+func _ajustar_pose() -> void:
+	if not _escalas.has(animation) or not sprite_frames.has_animation(animation):
+		return
+	scale = Vector2.ONE * float(_escalas[animation])
+	offset = Vector2(0, -sprite_frames.get_frame_texture(animation, 0).get_height() * 0.5)
+
 
 func configurar(id: String, dados: Dictionary = {}) -> void:
 	if dados.is_empty():
 		var catalogo: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CATALOGO))
 		dados = catalogo[id]
-	var tamanho := Vector2i(dados.largura, dados.altura)
+	_escalas.clear()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	scale = Vector2.ONE * float(dados.escala)
-	offset = Vector2(0, -tamanho.y * 0.5)
 	var lista := SpriteFrames.new()
 	lista.remove_animation("default")
 	for nome in dados.animacoes:
 		var anim: Dictionary = dados.animacoes[nome]
+		var tamanho := Vector2i(anim.get("largura", dados.largura), anim.get("altura", dados.altura))
+		_escalas[nome] = anim.get("escala", dados.escala)
 		lista.add_animation(nome)
 		lista.set_animation_speed(nome, anim.fps)
 		lista.set_animation_loop(nome, anim.loop)
@@ -31,6 +44,8 @@ func configurar(id: String, dados: Dictionary = {}) -> void:
 			quadro.filter_clip = true
 			lista.add_frame(nome, quadro)
 	sprite_frames = lista
+	animation = dados.animacoes.keys()[0]
+	_ajustar_pose()
 
 
 func _carregar(caminho: String, esperado: Vector2i) -> Texture2D:

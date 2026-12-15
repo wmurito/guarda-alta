@@ -62,7 +62,7 @@ ferramenta que limpa as folhas geradas por IA (sem marca de recorte, mesma escal
 
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
-| [T-025](T-025.md) | Ferramenta de limpeza das folhas de sprite | gpt | — | A FAZER |
+| [T-025](T-025.md) | Ferramenta de limpeza das folhas de sprite | gpt | — | REVISAR |
 | [T-026](T-026.md) | Academia em vista 3/4: chão, ordem de desenho e rotinas | gpt | T-020, T-025 | A FAZER |
 
 Ordem sugerida para o GPT: T-022 → T-025 → T-026 → T-018 → T-019.

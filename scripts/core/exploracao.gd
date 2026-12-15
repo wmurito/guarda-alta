@@ -35,12 +35,14 @@ static func _minuto(hora: String) -> int:
 
 
 ## Intervalo fechado na abertura e aberto no fechamento.
-static func restricao(quando: Dictionary, p: Progressao) -> String:
+static func restricao(quando: Dictionary, p: Progressao, minuto: float = -1) -> String:
+	if minuto < 0:
+		minuto = p.minuto
 	var de := _minuto(quando.get("de", "00:00"))
 	var ate := _minuto(quando.get("ate", "24:00"))
-	var dentro := p.minuto >= de and p.minuto < ate
+	var dentro := minuto >= de and minuto < ate
 	if ate < de:
-		dentro = p.minuto >= de or p.minuto < ate
+		dentro = minuto >= de or minuto < ate
 	if not dentro:
 		return "hora"
 	if quando.has("marca") and p.marcas.get(quando.marca) != quando.get("valor", true):
@@ -80,7 +82,7 @@ func proximo(atual: Dictionary, sentido: int) -> Dictionary:
 func bloqueio(ponto: Dictionary) -> String:
 	var motivo := restricao(local.get("quando", {}), _p)
 	if not motivo.is_empty() and not ponto.has("local"):
-		return "academia" if motivo == "hora" and local.cenario == "academia" else motivo
+		return local.cenario if motivo == "hora" else motivo
 	if not visivel(ponto):
 		return "ocupado"
 	if not ponto.has("atividade"):

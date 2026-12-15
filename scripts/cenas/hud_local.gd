@@ -8,6 +8,9 @@ const OURO := Color("#ffcf80")
 const CLARO := Color("#fff4df")
 const VERDE := Color("#79edca")
 const PULAR := Rect2(478, 319, 155, 34)
+const MAPA := Rect2(390, 319, 80, 34)
+var texto_mapa: String
+var sobre_mapa := false
 
 var textos: Dictionary
 var modelo: Exploracao
@@ -99,6 +102,8 @@ func _draw() -> void:
 		_linha(0, 48, plano(), 640, OURO)
 		return
 	draw_rect(Rect2(0, 312, 640, 48), FUNDO)
+	draw_rect(MAPA, VERDE if sobre_mapa else Color("#244349"))
+	_linha(MAPA.position.x, 341, texto_mapa, MAPA.size.x, FUNDO if sobre_mapa else VERDE)
 	draw_rect(PULAR, OURO if sobre_pular else Color("#373047"))
 	_linha(PULAR.position.x, 341, textos.pular_tecla % textos.pular[p.periodo_atual()],
 		PULAR.size.x, FUNDO if sobre_pular else OURO, 12)
@@ -108,10 +113,10 @@ func _draw() -> void:
 			detalhe = textos.loja % [loja.caixa, loja.clientela, loja.paes, loja.estoque_massa]
 		elif modelo.local.cenario == "academia":
 			detalhe = textos.academia % [p.sequencia, p.plano.constancia, roundi(p.plano.bonus() * 100), p.plano.afinidade]
-		_linha(0, 341 if detalhe.is_empty() else 331, textos.ajuda, 475, CLARO, 12)
-		_linha(0, 350, detalhe, 475, OURO, 12)
+		_linha(0, 341 if detalhe.is_empty() else 331, textos.ajuda, 390, CLARO, 12)
+		_linha(0, 350, detalhe, 390, OURO, 12)
 	else:
-		draw_multiline_string(_fonte, Vector2(8, 331), resultado, HORIZONTAL_ALIGNMENT_LEFT, 462, 12, 2, VERDE)
+		draw_multiline_string(_fonte, Vector2(8, 331), resultado, HORIZONTAL_ALIGNMENT_LEFT, 378, 12, 2, VERDE)
 	if not selecionado.is_empty():
 		var ret := Exploracao.area(selecionado)
 		draw_rect(ret, Color("#ffe8a625"))

@@ -7,8 +7,8 @@
     "noite": "casa"
   },
   "pular": {
-    "padaria": "Encerrar expediente",
-    "academia": "Sair da academia",
+    "padaria": "Avançar até 18h",
+    "academia": "Avançar até 21h",
     "noite": "Dormir tarde"
   },
   "motivos": {

@@ -1,5 +1,6 @@
 {
   "locais": {
+    "energia_viagem": 2,
     "velocidade_andar": 155,
     "distancia_npc": 72,
     "largura_npc": 60,

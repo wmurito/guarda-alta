@@ -4,6 +4,8 @@ extends Control
 signal atividade(id: String, nome: String)
 signal conversa(ponto: Dictionary)
 signal pular_periodo
+signal abrir_mapa
+signal porta(destino: String)
 
 const Exploracao := preload("res://scripts/core/exploracao.gd")
 const Personagem := preload("res://scripts/arte/personagem.gd")
@@ -31,13 +33,14 @@ func configurar(p: Progressao, dados: Dictionary, textos: Dictionary) -> void:
 	add_child(hud)
 	hud.z_index = 3
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	abrir_periodo()
+	if _p.local_atual.is_empty() or not abrir(_p.local_atual, true):
+		abrir_periodo()
 
 
 func abrir_periodo() -> void:
 	var destino: String = hud.textos.destinos[_p.periodo_atual()]
-	if not abrir(destino) and modelo == null:
-		abrir(hud.textos.destinos.padaria)
+	if not abrir(destino):
+		abrir(hud.textos.destinos.noite)
 
 
 func abrir(id: String, depuracao: bool = false) -> bool:
@@ -52,6 +55,8 @@ func abrir(id: String, depuracao: bool = false) -> bool:
 		ator.free()
 	atores.clear()
 	id_local = id
+	if not depuracao:
+		_p.local_atual = id
 	_cenario.configurar(dados.cenario)
 	modelo = Exploracao.new(dados, _p, _cenario.piso())
 	hud.modelo = modelo
@@ -60,6 +65,7 @@ func abrir(id: String, depuracao: bool = false) -> bool:
 	hud.balao = ""
 	hud.resultado = ""
 	hud.sobre_pular = false
+	hud.sobre_mapa = false
 	_mouse = false
 	for npc in dados.get("npcs", []):
 		var ator := _criar_ator(npc.id, npc.x)
@@ -124,11 +130,14 @@ func atualizar(delta: float) -> void:
 func entrada(evento: InputEvent) -> bool:
 	if evento is InputEventMouseMotion:
 		_mouse = true
+		hud.sobre_mapa = Hud.MAPA.has_point(evento.position)
 		hud.sobre_pular = Hud.PULAR.has_point(evento.position)
 		hud.selecionado = modelo.escolher(evento.position)
 		return false
 	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_LEFT:
-		if Hud.PULAR.has_point(evento.position):
+		if Hud.MAPA.has_point(evento.position):
+			abrir_mapa.emit()
+		elif Hud.PULAR.has_point(evento.position):
 			pular_periodo.emit()
 		else:
 			var ponto := modelo.escolher(evento.position)
@@ -184,7 +193,7 @@ func _interagir(ponto: Dictionary) -> void:
 	elif ponto.has("atividade"):
 		atividade.emit(ponto.atividade, ponto.get("acao", ""))
 	elif ponto.has("local"):
-		abrir(ponto.local)
+		porta.emit(ponto.local)
 	elif ponto.has("dialogo"):
 		conversa.emit(ponto)
 	elif ponto.get("plano", false):

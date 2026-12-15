@@ -76,7 +76,8 @@ func entrada(evento: InputEvent) -> void:
 		if evento is InputEventMouseButton and evento.pressed:
 			if evento.button_index == MOUSE_BUTTON_RIGHT or VOLTAR.has_point(_mouse):
 				voltar.emit()
-			elif evento.button_index == MOUSE_BUTTON_LEFT and (alvo != "" or VIAJAR.has_point(_mouse)):
+			elif evento.button_index == MOUSE_BUTTON_LEFT and (alvo != "" or (
+					_selecionado != _origem and VIAJAR.has_point(_mouse))):
 				_confirmar()
 	elif evento.is_action_pressed("ui_cancel"):
 		voltar.emit()
@@ -143,7 +144,9 @@ func _draw() -> void:
 		detalhe = _textos.viagem % [hora, _p.balance.locais.energia_viagem]
 	draw_string(_fonte, Vector2(15, 330), _mapa.locais[_selecionado].nome, HORIZONTAL_ALIGNMENT_LEFT, 475, 14, OURO)
 	draw_string(_fonte, Vector2(15, 347), detalhe, HORIZONTAL_ALIGNMENT_LEFT, 475, 12, CREME)
-	var ativo := motivo.is_empty() and not atual
+	if atual:
+		return
+	var ativo := motivo.is_empty()
 	draw_rect(VIAJAR, VERDE if ativo else Color("#393148"))
-	_linha(VIAJAR.position.x, 340, VIAJAR.size.x, _textos.viajar if ativo else (
-		_textos.fechar if atual else _textos.bloqueado), FUNDO if ativo else APAGADO)
+	_linha(VIAJAR.position.x, 340, VIAJAR.size.x, _textos.viajar if ativo else _textos.bloqueado,
+		FUNDO if ativo else APAGADO)

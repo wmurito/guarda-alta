@@ -1,5 +1,6 @@
 extends Control
 
+signal acerto
 signal finished(score: float)
 
 const Round := preload("res://scripts/core/sparring.gd")
@@ -11,34 +12,20 @@ const VERDE := Color("#61e8bc")
 const VERMELHO := Color("#ff7667")
 
 var luta: Round
-var _cenario := preload("res://scripts/arte/cenario.gd").new()
-var _davi := Personagem.new()
-var _bia := Personagem.new()
+var _davi: Personagem
+var _bia: Personagem
 var _cfg: Dictionary
 var _fim: float
 var _encerrado := false
 
 
-func configurar(p: Progressao, id: String) -> void:
-	custom_minimum_size = Vector2(0, 260)
+func configurar(p: Progressao, id: String, atores: Dictionary = {}) -> void:
+	_davi = atores.get("davi")
+	_bia = atores.get("bia")
 	_cfg = p.balance.atividades[id].treino
 	luta = Round.new(_cfg, p.atributos)
 	_fim = _cfg.tempo_resultado
-	_cenario.configurar("academia")
-	add_child(_cenario)
-	_davi.configurar("davi")
-	_bia.configurar("bia")
-	add_child(_davi)
-	add_child(_bia)
-	resized.connect(_posicionar)
-	_posicionar()
 	_animar()
-
-
-func _posicionar() -> void:
-	_cenario.ajustar(size, 82)
-	_davi.position = Vector2(roundf(size.x / 2) - 60, _cenario.piso())
-	_bia.position = Vector2(roundf(size.x / 2) + 60, _cenario.piso())
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -62,33 +49,29 @@ func _process(delta: float) -> void:
 			set_process_unhandled_input(false)
 			finished.emit(luta.pontuacao())
 		return
+	var pontos := luta.dano_davi
 	luta.avancar(delta, Input.is_action_pressed("ui_accept"))
+	if luta.dano_davi > pontos:
+		acerto.emit()
 	_animar()
 	queue_redraw()
 
 
 func _animar() -> void:
-	if luta.terminou():
-		_cenario.hide()
-		_davi.hide()
-		_bia.hide()
+	if not _davi or luta.terminou():
 		return
+	var fase := 0.0
 	if luta.impacto_davi > 0:
-		_davi.sincronizar("levar_golpe", 1.0 - luta.impacto_davi / _cfg.tempo_impacto)
+		fase = 0.6
+	elif luta.acao == "esquiva":
+		fase = 0.6
 	elif luta.acao != "":
-		_davi.sincronizar(luta.acao, luta.tempo_acao / luta.duracao_acao)
-	else:
-		_davi.repetir("guarda" if luta.guarda else "parado")
-
-	if luta.fase_bia() == "jab":
-		_bia.sincronizar("jab", luta.progresso_bia())
-	elif luta.impacto_bia > 0:
-		_bia.sincronizar("levar_golpe", 1.0 - luta.impacto_bia / _cfg.tempo_impacto)
-	else:
-		_bia.repetir("guarda" if luta.fase_bia() == "guarda" else "parada")
-	_bia.position.x = roundf(size.x / 2) + 60
-	if luta.fase_bia() == "preparo":
-		_bia.position.x += roundf(9 * sin(PI * luta.progresso_bia()))
+		fase = luta.tempo_acao / luta.duracao_acao
+	elif luta.guarda:
+		fase = 0.2
+	_davi.sincronizar("sombra", fase)
+	var golpe := luta.progresso_bia() if luta.fase_bia() == "jab" else 0.0
+	_bia.sincronizar("sparring", 0.6 if luta.impacto_bia > 0 else golpe)
 
 
 func _texto(x: int, y: int, largura: int, texto: String, tamanho: int, cor: Color = Color.WHITE) -> void:
@@ -96,42 +79,24 @@ func _texto(x: int, y: int, largura: int, texto: String, tamanho: int, cor: Colo
 
 
 func _draw() -> void:
-	draw_set_transform(Vector2(roundf(size.x / 2) - 300, 0))
+	draw_rect(Rect2(0, 0, 600, 78), FUNDO)
+	draw_rect(Rect2(0, 0, 600, 2), OURO)
 	if luta.terminou():
-		draw_rect(Rect2(0, 0, 600, 260), FUNDO)
-		_resultado()
+		var titulos := {"empate": "Empate", "davi": "Davi venceu", "bia": "Bia venceu"}
+		_texto(0, 30, 600, titulos[luta.vencedor()], 20, OURO)
+		_texto(0, 58, 600, "Davi  %d   ×   %d  Bia      ·      %d%%" % [
+			roundi(luta.dano_davi), roundi(luta.dano_bia), roundi(100 * luta.pontuacao())], 16)
 		return
-	draw_rect(Rect2(0, 0, 600, 48), FUNDO)
-	draw_rect(Rect2(0, 224, 600, 36), FUNDO)
-	draw_rect(Rect2(0, 48, 177, 57), Color("#211c31cc"))
-	draw_rect(Rect2(423, 48, 177, 46), Color("#211c31cc"))
-	for x in [240, 360]:
-		draw_rect(Rect2(x - 39, _cenario.piso() - 5, 78, 7), FUNDO)
-	_texto(0, 23, 200, "DAVI   %d pts" % roundi(luta.dano_davi), 16, VERDE)
-	_texto(400, 23, 200, "BIA   %d pts" % roundi(luta.dano_bia), 16, OURO)
-	_texto(200, 21, 200, "ROUND  1 / 1", 12)
-	_texto(200, 45, 200, "%02d s" % ceili(luta.restante), 19)
-	draw_rect(Rect2(20, 31, 160, 8), Color("#514261"))
-	draw_rect(Rect2(20, 31, 160 * luta.stamina / luta.capacidade, 8), VERMELHO if luta.exausto else VERDE)
-	_texto(10, 72, 170, "Fôlego  %d" % roundi(luta.stamina), 14)
-	if luta.tempo_aviso > 0:
-		_texto(14, 98, 164, luta.aviso, 15, OURO)
-	if luta.guarda:
-		_texto(14, 191, 164, "Guarda", 14, VERDE)
-	elif luta.exausto:
-		_texto(14, 191, 164, "Recuperando", 14, VERMELHO)
+	_texto(0, 22, 180, "DAVI   %d pts" % roundi(luta.dano_davi), 14, VERDE)
+	_texto(420, 22, 180, "BIA   %d pts" % roundi(luta.dano_bia), 14, OURO)
+	_texto(180, 22, 240, "ROUND 1   ·   %02d s" % ceili(luta.restante), 15)
+	draw_rect(Rect2(20, 34, 140, 7), Color("#514261"))
+	draw_rect(Rect2(20, 34, 140 * luta.stamina / luta.capacidade, 7), VERMELHO if luta.exausto else VERDE)
+	var aviso := "Guarda" if luta.guarda else "Recuperando" if luta.exausto else "Fôlego %d" % roundi(luta.stamina)
+	_texto(180, 44, 240, luta.aviso if luta.tempo_aviso > 0 else aviso, 13, OURO)
 	var sinais := {"guarda": "Guarda", "preparo": "Preparando…", "jab": "Jab!", "aberta": "Aberta"}
 	var fase := luta.fase_bia()
-	var cor := VERDE if fase == "aberta" else OURO if fase == "guarda" else VERMELHO
-	_texto(420, 72, 170, sinais[fase], 15, cor)
+	_texto(420, 44, 180, sinais[fase], 14, VERDE if fase == "aberta" else VERMELHO)
 	if fase == "preparo":
-		draw_rect(Rect2(442, 82, 126 * luta.progresso_bia(), 5), cor)
-	_texto(0, 248, 600, "← Jab     ↑ Direto     → Gancho     ↓ Esquiva     Segure ESPAÇO para guarda", 14)
-
-
-func _resultado() -> void:
-	var titulos := {"empate": "Empate", "davi": "Davi venceu", "bia": "Bia venceu"}
-	_texto(0, 63, 600, "FIM DO ROUND", 16, OURO)
-	_texto(0, 110, 600, titulos[luta.vencedor()], 28)
-	_texto(0, 155, 600, "Davi  %d   ×   %d  Bia" % [roundi(luta.dano_davi), roundi(luta.dano_bia)], 21, VERDE)
-	_texto(0, 204, 600, "Desempenho no treino  %d%%" % roundi(100 * luta.pontuacao()), 16)
+		draw_rect(Rect2(447, 48, 126 * luta.progresso_bia(), 3), VERMELHO)
+	_texto(0, 69, 600, "← Jab     ↑ Direto     → Gancho     ↓ Esquiva     Segure ESPAÇO para guarda", 13)

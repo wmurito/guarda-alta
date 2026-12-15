@@ -31,46 +31,27 @@
   },
   "academia": {
     "nome": "Academia Estrela",
-    "cenario": "academia",
-    "x_min": 60,
-    "x_max": 600,
-    "x_inicio": 90,
-    "quando": {
-      "de": "18:00",
-      "ate": "21:00",
-      "marca": "aceitou_cida"
-    },
+    "cenario": "academia_34",
+    "inicio": [215, 206],
+    "area_chao": [[140,172],[405,172],[454,186],[462,232],[494,251],[604,251],[604,265],[542,295],[512,352],[86,352],[58,300],[128,200]],
+    "obstaculos": [[0,170,62,190],[560,266,80,94],[462,100,178,150],[405,152,44,32],[538,294,102,66]],
+    "acesso": [420,265],
+    "espera_ringue": [444,230], "adversaria": [574,186],
+    "escada": [[450,258],[590,258],[590,240],[520,190]],
+    "frente": {"arquivo":"frente_ringue.png","y":198},
+    "quando": {"de":"18:00","ate":"21:00","marca":"aceitou_cida"},
     "pontos": [
-      {"id": "portao", "rotulo": "Portão", "ret": [0, 30, 140, 230], "x_parada": 70, "pensamento": "Ainda tem treino."},
-      {"id": "corda", "rotulo": "Corda", "ret": [160, 90, 75, 160], "x_parada": 200, "atividade": "corda"},
-      {"id": "saco", "rotulo": "Saco de pancada", "ret": [240, 40, 90, 150], "x_parada": 260, "atividade": "saco"},
-      {"id": "quadro", "rotulo": "Quadro: treino do dia", "ret": [400, 50, 130, 90], "x_parada": 460, "plano": true},
-      {"id": "ringue", "rotulo": "Ringue", "ret": [360, 140, 280, 100], "x_parada": 400, "atividade": "sparring"}
+      {"id":"portao","rotulo":"Portão · Mapa","ret":[0,60,120,190],"parada":[122,222],"olhar":"esq","mapa":true},
+      {"id":"saco","rotulo":"Saco vermelho","ret":[228,76,30,82],"parada":[215,206],"olhar":"dir","atividade":"saco"},
+      {"id":"saco_preto","rotulo":"Saco preto","ret":[270,80,28,78],"parada":[258,206],"olhar":"dir","atividade":"saco"},
+      {"id":"corda","rotulo":"Banco de cordas","ret":[355,150,95,40],"parada":[392,222],"olhar":"esq","atividade":"corda"},
+      {"id":"quadro","rotulo":"Quadro · Plano do dia","ret":[380,70,110,62],"parada":[375,196],"olhar":"dir","plano":true},
+      {"id":"ringue","rotulo":"Ringue","ret":[462,100,178,150],"parada":[520,190],"olhar":"dir","atividade":"sparring"}
     ],
     "npcs": [
-      {"id": "dona_cida", "x": 330, "olhar": "dir", "atividade": "manopla", "rotulo": "Dona Cida"},
-      {
-        "id": "bia",
-        "x": 540,
-        "olhar": "esq",
-        "dialogo": "conversa_bia",
-        "quando": {
-          "marca": "viu_c5"
-        },
-        "rotulo": "Bia",
-        "pensamento": "Ela tá ocupada agora."
-      },
-      {
-        "id": "tuta",
-        "x": 150,
-        "olhar": "dir",
-        "dialogo": "conversa_tuta",
-        "quando": {
-          "marca": "viu_c5"
-        },
-        "rotulo": "Tuta",
-        "pensamento": "Ele tá ocupado agora."
-      }
+      {"id":"dona_cida","atividade":"manopla","rotulo":"Dona Cida"},
+      {"id":"bia","dialogo":"conversa_bia","quando":{"marca":"viu_c5"},"rotulo":"Bia","pensamento":"Ela tá ocupada agora."},
+      {"id":"tuta","dialogo":"conversa_tuta","quando":{"marca":"viu_c5"},"rotulo":"Tuta","pensamento":"Ele tá ocupado agora."}
     ]
   },
   "escadaria": {

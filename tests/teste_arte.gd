@@ -68,25 +68,28 @@ func _testar_falha(davi: Dictionary, arquivo: String, motivo: String, checar: Ca
 func _testar_sincronia(balance: Dictionary, checar: Callable) -> void:
 	for id in ["saco", "corda", "manopla"]:
 		var cena := Cena.new()
-		cena.configurar(Progressao.new(balance), id)
+		var atores := {}
+		for nome in ["davi", "dona_cida"]:
+			var ator := Personagem.new()
+			ator.configurar(nome)
+			atores[nome] = ator
+		cena.configurar(Progressao.new(balance), id, atores)
 		if id == "manopla":
 			cena._process(cena._inicio)
 		cena._process(cena.treino.intervalo / 2.0)
 		if id == "manopla":
-			checar.call(cena._cida.animation == &"manopla_segurar" and _no_meio(cena._cida),
+			checar.call(cena._cida.animation == &"instrucoes" and _no_meio(cena._cida),
 				"manopla estendida no centro da janela")
-		cena._acao = cena.treino.pedido()
-		cena.treino.responder(cena._acao)
+		cena.treino.responder(cena.treino.pedido())
 		cena._mostrar_resultado()
 		cena._animacao = cena._tempo_acao
 		cena._process(cena._tempo_acao / 2.0)
-		var nome: String = "pular_corda" if id == "corda" else cena._acao
+		var nome: String = "corda" if id == "corda" else "sombra"
 		checar.call(cena._davi.animation == nome and _no_meio(cena._davi),
 			"pico da ação acompanha o relógio em " + id)
-		if id == "manopla":
-			checar.call(cena._cida.animation == &"manopla_impacto" and _no_meio(cena._cida),
-				"impacto sincronizado com Davi")
 		cena.free()
+		for ator in atores.values():
+			ator.free()
 
 
 func _no_meio(ator: Personagem) -> bool:

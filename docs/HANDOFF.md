@@ -2,6 +2,10 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — GPT (T-026)
+
+Academia 3/4 em REVISAR na branch `gpt/T-026-academia-3-4`. A entrada continua exigindo `aceitou_cida` e o horário da academia. Para conferir o elenco completo, use `viu_c5` depois das 19h. Dados em `data/locais.json`, `data/rotinas.json` e `balance.locais.academia`. A cena compartilha os atores com os painéis de treino. Nas animações futuras, priorizar descanso e corda do Tuta e golpes individuais em 3/4. Capturas na ficha. Godot 4.4.1 com 1.121 verificações e quatro testes Python verdes.
+
 ## 2026-12-15 — GPT (T-025)
 
 T-025 em REVISAR na branch `gpt/T-025-limpeza-sprites`. As nove tiras 3/4 estão no catálogo em 1×. Para a T-026, use `davi/andar_luvas`, `davi/corda`, `davi/sombra`, `dona_cida/instrucoes`, `bia/sparring`, `tuta/sparring`, `marcao/pneu`, `figurante/corda` e `figurante_f/peso`. Todas olham para a direita. Instruções em `docs/arte/GUIA.md` e prévias em `docs/arte/previas/`. Validação com 4 testes Python e 1.079 verificações do Godot.

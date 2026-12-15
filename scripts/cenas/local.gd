@@ -11,6 +11,8 @@ const Exploracao := preload("res://scripts/core/exploracao.gd")
 const Personagem := preload("res://scripts/arte/personagem.gd")
 const Hud := preload("res://scripts/cenas/hud_local.gd")
 
+const Academia := preload("res://scripts/cenas/academia.gd")
+var academia: Academia
 var locais: Dictionary
 var id_local: String
 var modelo: Exploracao
@@ -32,7 +34,7 @@ func configurar(p: Progressao, dados: Dictionary, textos: Dictionary) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_cenario)
 	add_child(hud)
-	hud.z_index = 3
+	hud.z_index = 400
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if _p.local_atual.is_empty() or not abrir(_p.local_atual, true):
 		abrir_periodo()
@@ -52,6 +54,11 @@ func abrir(id: String, depuracao: bool = false) -> bool:
 	if not depuracao and not motivo.is_empty():
 		_avisar(motivo)
 		return false
+	if academia != null:
+		academia.free()
+		academia = null
+		atores.clear()
+		hud.rotinas = null
 	for ator in atores.values():
 		ator.free()
 	atores.clear()
@@ -68,11 +75,19 @@ func abrir(id: String, depuracao: bool = false) -> bool:
 	hud.sobre_pular = false
 	hud.mouse = Vector2(-1, -1)
 	_mouse = false
+	if dados.has("area_chao"):
+		academia = Academia.new()
+		add_child(academia)
+		academia.configurar(_p, modelo, atores)
+		_davi = atores.davi
+		hud.rotinas = academia.rotinas
+		hud.queue_redraw()
+		return true
 	for npc in dados.get("npcs", []):
 		var ator := _criar_ator(npc.id, npc.x)
 		ator.flip_h = npc.olhar != npc.get("orientacao_sprite", "esq")
 		ator.visible = modelo.visivel(npc)
-	_davi = _criar_ator("davi", modelo.x)
+	_davi = _criar_ator("davi", modelo.posicao.x)
 	_davi.z_index = 2
 	hud.queue_redraw()
 	return true
@@ -89,6 +104,12 @@ func _criar_ator(id: String, x: float) -> Personagem:
 
 
 func pano_de_fundo(ativo: bool) -> void:
+	if academia != null:
+		hud.em_treino = ativo
+		if not ativo:
+			academia.treinar("")
+		hud.queue_redraw()
+		return
 	_davi.visible = not ativo
 	for npc in modelo.local.get("npcs", []):
 		atores[npc.id].visible = not ativo and modelo.visivel(npc)
@@ -100,7 +121,11 @@ func pano_de_fundo(ativo: bool) -> void:
 func suspender() -> void:
 	_tempo_a = -1.0
 	modelo.parar()
-	_davi.repetir("parado")
+	if academia:
+		academia.rotinas.reservado = ""
+		academia.repouso()
+	else:
+		_davi.repetir("parado")
 	hud.selecionado = {}
 	hud.balao = ""
 	hud.sobre_pular = false
@@ -112,22 +137,32 @@ func atualizar(delta: float) -> void:
 		atores[npc.id].visible = modelo.visivel(npc)
 	if not hud.selecionado.is_empty() and not modelo.visivel(hud.selecionado):
 		hud.selecionado = {}
-	var eixo := Input.get_axis("ui_left", "ui_right")
+	var eixo := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if not academia:
+		eixo.y = 0
+	elif Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_S):
+		eixo.y = float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
 	if _tempo_a >= 0:
 		_tempo_a += delta
 	var esquerda: bool = Input.is_key_pressed(KEY_A) and _tempo_a >= _p.balance.hud.tempo_segurando_a
 	if esquerda or Input.is_key_pressed(KEY_D):
-		eixo = float(Input.is_key_pressed(KEY_D)) - float(esquerda)
-	if eixo != 0:
+		eixo.x = float(Input.is_key_pressed(KEY_D)) - float(esquerda)
+	if eixo != Vector2.ZERO:
+		if academia:
+			academia.rotinas.reservado = ""
 		_mouse = false
 		hud.selecionado = {}
 		hud.balao = ""
 	var alvo := modelo.avancar(delta, eixo)
-	_davi.position.x = roundf(modelo.x)
-	_davi.flip_h = modelo.esquerda
-	var andar := modelo.andando and _davi.sprite_frames.has_animation("andar")
-	_davi.repetir("andar" if andar else "parado")
 	hud.atualizar(delta)
+	if academia:
+		academia.atualizar(delta, hud.balao.is_empty() and hud.selecionado.is_empty())
+		if not modelo.andando:
+			academia.rotinas.reservado = ""
+	else:
+		_davi.position.x = roundf(modelo.posicao.x)
+		_davi.flip_h = modelo.esquerda
+		_davi.repetir("andar" if modelo.andando else "parado")
 	if not alvo.is_empty():
 		_interagir(alvo)
 
@@ -149,7 +184,7 @@ func entrada_painel(evento: InputEvent) -> bool:
 			hud.alternar_painel()
 			abrir_mapa.emit()
 			return true
-		alternar = Hud.ATRIBUTOS.has_point(evento.position) or (aberto and Hud.Painel.FECHAR.has_point(evento.position))
+		alternar = hud.botao_atributos().has_point(evento.position) or (aberto and Hud.Painel.FECHAR.has_point(evento.position))
 	elif aberto and evento.is_action_pressed("ui_cancel"):
 		alternar = true
 	elif aberto and evento is InputEventMouseMotion:
@@ -167,13 +202,13 @@ func entrada(evento: InputEvent) -> bool:
 	if evento is InputEventMouseMotion:
 		_mouse = true
 		hud.mouse = evento.position
-		hud.sobre_pular = Hud.PULAR.has_point(evento.position)
+		hud.sobre_pular = hud.botao_pular().has_point(evento.position)
 		hud.selecionado = modelo.escolher(evento.position)
 		return false
 	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_LEFT:
 		if Hud.MAPA.has_point(evento.position):
 			abrir_mapa.emit()
-		elif Hud.PULAR.has_point(evento.position):
+		elif hud.botao_pular().has_point(evento.position):
 			pular_periodo.emit()
 		elif evento.position.y < 29:
 			return true
@@ -181,7 +216,9 @@ func entrada(evento: InputEvent) -> bool:
 			var ponto := modelo.escolher(evento.position)
 			if ponto.is_empty():
 				hud.balao = ""
-				modelo.ir(evento.position.x)
+				if academia:
+					academia.rotinas.reservado = ""
+				modelo.ir(evento.position)
 			else:
 				_destino(ponto)
 		return true
@@ -190,14 +227,14 @@ func entrada(evento: InputEvent) -> bool:
 	if (evento is InputEventKey and evento.keycode == KEY_P) or (
 			evento is InputEventJoypadButton and evento.button_index == JOY_BUTTON_RIGHT_SHOULDER):
 		pular_periodo.emit()
-	elif evento.is_action_pressed("ui_focus_next") or evento.is_action_pressed("ui_down"):
+	elif evento.is_action_pressed("ui_focus_next") or (not academia and evento.is_action_pressed("ui_down")):
 		_selecionar(1)
-	elif evento.is_action_pressed("ui_focus_prev") or evento.is_action_pressed("ui_up"):
+	elif evento.is_action_pressed("ui_focus_prev") or (not academia and evento.is_action_pressed("ui_up")):
 		_selecionar(-1)
 	elif evento.is_action_pressed("ui_accept"):
 		var ponto := hud.selecionado
 		if ponto.is_empty():
-			ponto = modelo.escolher(Vector2(modelo.x, hud.chao - _p.balance.locais.altura_npc / 2))
+			ponto = modelo.escolher(modelo.posicao - Vector2(0, _p.balance.locais.altura_npc / 2))
 		if ponto.is_empty():
 			_selecionar(1)
 		else:
@@ -217,7 +254,9 @@ func _selecionar(sentido: int) -> void:
 func _destino(ponto: Dictionary) -> void:
 	hud.balao = ""
 	hud.selecionado = ponto
-	modelo.ir(ponto.x_parada, ponto)
+	if academia:
+		academia.rotinas.reservado = ponto.id
+	modelo.interagir(ponto)
 
 
 func _avisar(motivo: String) -> void:
@@ -226,7 +265,9 @@ func _avisar(motivo: String) -> void:
 
 func _interagir(ponto: Dictionary) -> void:
 	var motivo := modelo.bloqueio(ponto)
-	if not motivo.is_empty():
+	if ponto.get("mapa", false):
+		abrir_mapa.emit()
+	elif not motivo.is_empty():
 		_avisar(motivo)
 	elif ponto.has("atividade"):
 		atividade.emit(ponto.atividade, ponto.get("acao", ""))

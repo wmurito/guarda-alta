@@ -15,3 +15,7 @@ ffmpeg -i /tmp/etapa1.avi -vf "scale=1280:720:flags=neighbor" -c:v libx264 -crf 
 ```
 
 O AVI do Godot não é versionado (sai com dezenas de MB). Só o MP4 final, com até ~4 MB, entra em `docs/etapas/`.
+
+Para jogar a academia no mesmo ponto da história (19h, convite aceito e `viu_c5`), abra
+`tools/video/gravar_etapa1.tscn` no editor, desligue `roteiro` no Inspetor e rode a cena (F6). Nesse modo o jogo
+salva normalmente se o dia virar (`user://save.json`).

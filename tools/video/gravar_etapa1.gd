@@ -1,6 +1,9 @@
 extends Node
 ## Roteiro do vídeo da Etapa 1: academia às 19h, elenco andando, conversa com o Marcão e treino no saco.
 ## Uso: ver tools/video/LEIAME.md. Não salva o jogo.
+## Com `roteiro` desligado (Inspetor), só prepara a academia e deixa o jogador jogar.
+
+@export var roteiro := true
 
 var _main: Node
 var _t := 0.0
@@ -9,9 +12,13 @@ var _ultimo_tempo := 0.0
 
 
 func _ready() -> void:
-	# A janela ignora o mouse e o teclado reais; só o roteiro joga.
-	get_window().mouse_passthrough = true
-	get_window().unfocusable = true
+	if roteiro:
+		# A janela ignora o mouse e o teclado reais; só o roteiro joga.
+		get_window().mouse_passthrough = true
+		get_window().unfocusable = true
+	else:
+		set_process(false)
+		set_process_input(false)
 	GameState.p.reiniciar()
 	GameState.p.marcas = {"aceitou_cida": true, "viu_c5": true}
 	GameState.p.minuto = 19 * 60 + 2

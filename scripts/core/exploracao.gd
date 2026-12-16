@@ -172,6 +172,21 @@ func ir(para: Vector2, ponto: Dictionary = {}) -> void:
 	andando = destino != posicao
 
 
+func rota_elenco(origem: Vector2, alvo: Vector2) -> Array[Vector2]:
+	var rota: Array[Vector2] = []
+	for ponto in pontos:
+		if ponto.id != "ringue":
+			continue
+		var ringue := area(ponto)
+		if ringue.has_point(origem) != ringue.has_point(alvo):
+			rota.append_array(_escada)
+			if ringue.has_point(origem):
+				rota.reverse()
+		break
+	rota.append(alvo)
+	return rota
+
+
 func no_ringue() -> bool:
 	return not _escada.is_empty() and _degrau == _escada.size()
 

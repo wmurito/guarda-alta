@@ -1,0 +1,503 @@
+{
+  "descricao": "Conversas curtas ao clicar num personagem. Usa o bloco mais avançado cuja marca 'requer' existe (sem 'requer' = sempre) e alterna entre as cenas dele, sem repetir a última. Grava só conversou_<personagem> (não é marca de história).",
+  "conversas": {
+    "vo_zilda": [
+      {
+        "cenas": [
+          "conversa_vo_1",
+          "conversa_vo_2",
+          "conversa_vo_3"
+        ]
+      },
+      {
+        "requer": "viu_c5",
+        "cenas": [
+          "conversa_vo_4",
+          "conversa_vo_3"
+        ]
+      },
+      {
+        "requer": "fim_luta_jaguar",
+        "cenas": [
+          "conversa_vo_5",
+          "conversa_vo_2"
+        ]
+      }
+    ],
+    "bia": [
+      {
+        "requer": "viu_c5",
+        "cenas": [
+          "conversa_bia_1",
+          "conversa_bia_2",
+          "conversa_bia_3"
+        ]
+      },
+      {
+        "requer": "fim_luta_jaguar",
+        "cenas": [
+          "conversa_bia_4",
+          "conversa_bia_3"
+        ]
+      }
+    ],
+    "tuta": [
+      {
+        "requer": "viu_c5",
+        "cenas": [
+          "conversa_tuta_1",
+          "conversa_tuta_2",
+          "conversa_tuta_3"
+        ]
+      },
+      {
+        "requer": "fim_luta_jaguar",
+        "cenas": [
+          "conversa_tuta_4",
+          "conversa_tuta_2"
+        ]
+      }
+    ],
+    "marcao": [
+      {
+        "requer": "viu_c5",
+        "cenas": [
+          "conversa_marcao_1",
+          "conversa_marcao_2",
+          "conversa_marcao_3"
+        ]
+      },
+      {
+        "requer": "fim_luta_jaguar",
+        "cenas": [
+          "conversa_marcao_4",
+          "conversa_marcao_3"
+        ]
+      }
+    ]
+  },
+  "cenas": {
+    "conversa_vo_1": {
+      "titulo": "Vó Zilda",
+      "cenario": "padaria",
+      "falas": [
+        {
+          "quem": "vo_zilda",
+          "texto": "Já comeu alguma coisa? Pega um pão de queijo da vitrine.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "Depois, vó. Tem fornada saindo."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Depois nada. Saco vazio não para em pé."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_vo_zilda",
+        "valor": true
+      }
+    },
+    "conversa_vo_2": {
+      "titulo": "Vó Zilda",
+      "cenario": "padaria",
+      "falas": [
+        {
+          "quem": "vo_zilda",
+          "texto": "O pessoal do mercado novo passou aqui de novo, oferecendo dinheiro.",
+          "expressao": "preocupada"
+        },
+        {
+          "quem": "davi",
+          "texto": "E a senhora?"
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Ofereci um café. Pão eu não vendo pra quem quer fechar a gente.",
+          "expressao": "brava"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_vo_zilda",
+        "valor": true
+      }
+    },
+    "conversa_vo_3": {
+      "titulo": "Vó Zilda",
+      "cenario": "padaria",
+      "falas": [
+        {
+          "quem": "vo_zilda",
+          "texto": "Seu avô sovava cantando. Dizia que a massa sente.",
+          "expressao": "sorrindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "E sente?"
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Sente pressa. Isso ela sente."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_vo_zilda",
+        "valor": true
+      }
+    },
+    "conversa_vo_4": {
+      "titulo": "Vó Zilda",
+      "cenario": "padaria",
+      "falas": [
+        {
+          "quem": "vo_zilda",
+          "texto": "Tá com o olho roxo de novo, menino?",
+          "expressao": "preocupada"
+        },
+        {
+          "quem": "davi",
+          "texto": "Foi treino, vó. A Bia não alivia."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Gostei dessa Bia. Passa gelo e vem me ajudar no balcão.",
+          "expressao": "sorrindo"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_vo_zilda",
+        "valor": true
+      }
+    },
+    "conversa_vo_5": {
+      "titulo": "Vó Zilda",
+      "cenario": "padaria",
+      "falas": [
+        {
+          "quem": "vo_zilda",
+          "texto": "A freguesia só fala da sua luta. Vendi o dobro de sonho.",
+          "expressao": "rindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "Mas eu perdi, vó... ou ganhei, sei lá, foi tudo rápido."
+        },
+        {
+          "quem": "vo_zilda",
+          "texto": "Pro bairro, você ganhou no dia em que subiu."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_vo_zilda",
+        "valor": true
+      }
+    },
+    "conversa_bia_1": {
+      "titulo": "Bia",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "bia",
+          "texto": "Tá olhando o quê? Nunca viu alguém treinar?",
+          "expressao": "provocando"
+        },
+        {
+          "quem": "davi",
+          "texto": "Desculpa. Você é rápida."
+        },
+        {
+          "quem": "bia",
+          "texto": "Sou. E você é devagar. Vai pro saco."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_bia",
+        "valor": true
+      }
+    },
+    "conversa_bia_2": {
+      "titulo": "Bia",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "bia",
+          "texto": "Teu jab sai com aviso. Dá pra ver o ombro mexendo antes.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "davi",
+          "texto": "Sério? Como eu arrumo?"
+        },
+        {
+          "quem": "bia",
+          "texto": "Apanhando de mim até parar de avisar.",
+          "expressao": "provocando"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_bia",
+        "valor": true
+      }
+    },
+    "conversa_bia_3": {
+      "titulo": "Bia",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "bia",
+          "texto": "Ninguém me chamou pra lutar no torneio. Diz que menina não enche ginásio.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "davi",
+          "texto": "Mas você é a melhor daqui."
+        },
+        {
+          "quem": "bia",
+          "texto": "Eu sei. Um dia eles vão saber também."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_bia",
+        "valor": true
+      }
+    },
+    "conversa_bia_4": {
+      "titulo": "Bia",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "bia",
+          "texto": "Vi tua luta. Levantou feio, mas levantou.",
+          "expressao": "seria"
+        },
+        {
+          "quem": "davi",
+          "texto": "Isso foi um elogio?"
+        },
+        {
+          "quem": "bia",
+          "texto": "Não se acostuma, garoto do pão.",
+          "expressao": "provocando"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_bia",
+        "valor": true
+      }
+    },
+    "conversa_tuta_1": {
+      "titulo": "Tuta",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "tuta",
+          "texto": "Parceiro! Sabia que eu já fui campeão?",
+          "expressao": "animado"
+        },
+        {
+          "quem": "davi",
+          "texto": "De boxe?"
+        },
+        {
+          "quem": "tuta",
+          "texto": "De embaixadinha. Mas a coordenação é a mesma, confia.",
+          "expressao": "rindo"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_tuta",
+        "valor": true
+      }
+    },
+    "conversa_tuta_2": {
+      "titulo": "Tuta",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "tuta",
+          "texto": "A Bia me acertou tão forte que eu ouvi o mar.",
+          "expressao": "sem_graca"
+        },
+        {
+          "quem": "davi",
+          "texto": "Aqui não tem mar, Tuta."
+        },
+        {
+          "quem": "tuta",
+          "texto": "Pois é. Pensa na força."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_tuta",
+        "valor": true
+      }
+    },
+    "conversa_tuta_3": {
+      "titulo": "Tuta",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "tuta",
+          "texto": "Sabe por que eu não desisto? Porque em casa ninguém acha que eu consigo.",
+          "expressao": "serio"
+        },
+        {
+          "quem": "davi",
+          "texto": "Eu acho que você consegue."
+        },
+        {
+          "quem": "tuta",
+          "texto": "Aí, viu? Agora já são dois. Contando comigo.",
+          "expressao": "animado"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_tuta",
+        "valor": true
+      }
+    },
+    "conversa_tuta_4": {
+      "titulo": "Tuta",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "tuta",
+          "texto": "Depois da tua luta, metade da escola quer se inscrever aqui.",
+          "expressao": "animado"
+        },
+        {
+          "quem": "davi",
+          "texto": "Sério?"
+        },
+        {
+          "quem": "tuta",
+          "texto": "A outra metade quer te ver apanhar. Mas também conta.",
+          "expressao": "rindo"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_tuta",
+        "valor": true
+      }
+    },
+    "conversa_marcao_1": {
+      "titulo": "Marcão",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "marcao",
+          "texto": "Moleque! Cinco da manhã, escadaria. Não esquece!",
+          "expressao": "rindo"
+        },
+        {
+          "quem": "davi",
+          "texto": "Eu acordo às quatro pra padaria."
+        },
+        {
+          "quem": "marcao",
+          "texto": "Então já tá acordado! Melhor ainda!",
+          "expressao": "rindo"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_marcao",
+        "valor": true
+      }
+    },
+    "conversa_marcao_2": {
+      "titulo": "Marcão",
+      "cenario": "oficina",
+      "falas": [
+        {
+          "quem": "marcao",
+          "texto": "Motor é igual lutador: se não cuidar, uma hora engasga.",
+          "expressao": "serio"
+        },
+        {
+          "quem": "davi",
+          "texto": "E você cuida do seu?"
+        },
+        {
+          "quem": "marcao",
+          "texto": "Trinta e oito anos e ainda batendo em pneu. Tá respondido.",
+          "expressao": "rindo"
+        }
+      ],
+      "fim": {
+        "marca": "conversou_marcao",
+        "valor": true
+      }
+    },
+    "conversa_marcao_3": {
+      "titulo": "Marcão",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "marcao",
+          "texto": "Perdi mais luta do que ganhei, sabia? Mas nunca fugi de nenhuma.",
+          "expressao": "serio"
+        },
+        {
+          "quem": "davi",
+          "texto": "Por que continua treinando?"
+        },
+        {
+          "quem": "marcao",
+          "texto": "Porque ainda falta uma. A que eu vou ganhar direito."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_marcao",
+        "valor": true
+      }
+    },
+    "conversa_marcao_4": {
+      "titulo": "Marcão",
+      "cenario": "academia",
+      "falas": [
+        {
+          "quem": "marcao",
+          "texto": "Aquele Caio do cartaz? Já vi lutar. Parece que bate com raio.",
+          "expressao": "serio"
+        },
+        {
+          "quem": "davi",
+          "texto": "E como se luta contra um raio?"
+        },
+        {
+          "quem": "marcao",
+          "texto": "Não sei. Mas a Cida sabe. Ela sempre sabe."
+        }
+      ],
+      "fim": {
+        "marca": "conversou_marcao",
+        "valor": true
+      }
+    }
+  },
+  "personagens": {
+    "bia": {
+      "nome": "Bia",
+      "sprite": "bia"
+    },
+    "davi": {
+      "nome": "Davi",
+      "sprite": "davi"
+    },
+    "marcao": {
+      "nome": "Marcão",
+      "sprite": "marcao"
+    },
+    "tuta": {
+      "nome": "Tuta",
+      "sprite": "tuta"
+    },
+    "vo_zilda": {
+      "nome": "Vó Zilda",
+      "sprite": "vo_zilda"
+    }
+  }
+}

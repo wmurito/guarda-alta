@@ -2,6 +2,17 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — Claude (plano por etapas)
+
+O Murito instalou o Orca para rodar o Claude Code e o Codex juntos e decidiu validar só no fim de cada etapa.
+Novo plano em `docs/PLANO.md` (5 etapas). Fluxo novo em `AGENTS.md`, na seção "Fluxo por etapas": o Claude
+revisa e faz o merge dos PRs aprovados dentro da etapa, e o Murito valida o relatório e o vídeo no fim. Guia
+do Orca com os prompts iniciais em `docs/agentes/ORCA.md`.
+
+Etapa 1 aberta: T-024 feita (`data/dialogos/conversas.json`); T-027, T-028 e T-029 para o GPT. As folhas
+novas (Davi parado e no saco, elenco andando, Tuta sentado) estão em `docs/arte/brutos/`. Sons gerados por
+script ou CC0 aprovados pelo Murito (registrar em `assets/sons/CREDITOS.md`).
+
 ## 2026-12-15 — GPT (T-026)
 
 Academia 3/4 em REVISAR na branch `gpt/T-026-academia-3-4`. A entrada continua exigindo `aceitou_cida` e o horário da academia. Para conferir o elenco completo, use `viu_c5` depois das 19h. Dados em `data/locais.json`, `data/rotinas.json` e `balance.locais.academia`. A cena compartilha os atores com os painéis de treino. Nas animações futuras, priorizar descanso e corda do Tuta e golpes individuais em 3/4. Capturas na ficha. Godot 4.4.1 com 1.121 verificações e quatro testes Python verdes.

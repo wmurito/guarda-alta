@@ -75,7 +75,7 @@ e o Murito valida no fim.
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
 | [T-024](T-024.md) | Conversas curtas do elenco | claude | T-017 | FEITO |
-| [T-027](T-027.md) | Arte nova limpa e integrada (Davi parado e no saco, elenco andando, Tuta sentado) | gpt | T-025, T-026 | A FAZER |
+| [T-027](T-027.md) | Arte nova limpa e integrada (Davi parado e no saco, elenco andando, Tuta sentado) | gpt | T-025, T-026 | REVISAR |
 | [T-028](T-028.md) | Conversas do elenco, saco que reage e impacto | gpt | T-026, T-024 | A FAZER |
 | [T-029](T-029.md) | Som da academia: efeitos e trilha | gpt | T-027, T-028 | A FAZER |
 

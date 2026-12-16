@@ -81,12 +81,18 @@ func _testar_sincronia(balance: Dictionary, checar: Callable) -> void:
 			checar.call(cena._cida.animation == &"instrucoes" and _no_meio(cena._cida),
 				"manopla estendida no centro da janela")
 		cena.treino.responder(cena.treino.pedido())
-		cena._mostrar_resultado()
 		cena._animacao = cena._tempo_acao
+		cena._mostrar_resultado()
+		if id == "saco":
+			checar.call(cena._davi.animation == &"saco" and cena._davi.frame == 2,
+				"contato no terceiro quadro junto do acerto")
 		cena._process(cena._tempo_acao / 2.0)
 		var nome: String = "corda" if id == "corda" else "sombra"
-		checar.call(cena._davi.animation == nome and _no_meio(cena._davi),
-			"pico da ação acompanha o relógio em " + id)
+		if id == "saco":
+			checar.call(cena._davi.frame == 1, "luva retorna após o contato")
+		else:
+			checar.call(cena._davi.animation == nome and _no_meio(cena._davi),
+				"pico da ação acompanha o relógio em " + id)
 		cena.free()
 		for ator in atores.values():
 			ator.free()

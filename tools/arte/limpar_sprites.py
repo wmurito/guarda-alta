@@ -100,14 +100,16 @@ def executar(arquivo):
         if receita["olha"] not in ("dir", "esq") or receita["fps"] <= 0 or type(receita["loop"]) is not bool:
             raise ValueError(f"{chave}: confira olha, fps e loop")
         fonte = arquivo.parent / "brutos" / receita["fonte"]
-        if fonte not in folhas:
+        chave_fonte = (fonte, "painel" in receita or "linha" in receita)
+        if chave_fonte not in folhas:
             with Image.open(fonte) as imagem:
-                folhas[fonte] = paineis(np.array(imagem.convert("RGB")))
-        numero = receita.get("painel", 1)
-        if not 1 <= numero <= len(folhas[fonte]):
+                rgb = np.array(imagem.convert("RGB"))
+                folhas[chave_fonte] = paineis(rgb) if chave_fonte[1] else [rgb]
+        numero = receita.get("linha", receita.get("painel", 1))
+        if not 1 <= numero <= len(folhas[chave_fonte]):
             raise ValueError(f"{chave}: painel {numero} inexistente")
-        painel = folhas[fonte][numero - 1]
-        poses = list(alinhar(list(reduzir(painel, receita, escalas[personagem]))))
+        painel = folhas[chave_fonte][numero - 1]
+        poses = list(alinhar(list(reduzir(painel, receita, escalas.get(chave, escalas[personagem])))))
         animacoes[chave] = poses
         elenco.setdefault(personagem, []).append(chave)
 
@@ -116,7 +118,7 @@ def executar(arquivo):
         cores = set()
         for chave in chaves:
             try:
-                checar(animacoes[chave], receitas[chave].get("pulo"), escalas[personagem], cores)
+                checar(animacoes[chave], receitas[chave].get("pulo"), escalas.get(chave, escalas[personagem]), cores)
             except ValueError as erro:
                 raise ValueError(f"{chave}: {erro}") from erro
 

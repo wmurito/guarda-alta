@@ -14,6 +14,7 @@ var _velocidade: float
 var _tempo := 0.0
 var _impacto := 0.0
 var _efeitos := Node2D.new()
+var _destinos := {}
 var _ultimas := {}
 var _transicoes := {}
 var _tuta := Node2D.new()
@@ -55,7 +56,7 @@ func _sombra(no: Node2D) -> void:
 
 
 func repouso() -> void:
-	atores.davi.sincronizar("sombra", 0)
+	atores.davi.repetir("parado_34")
 
 
 func treinar(id: String) -> void:
@@ -103,16 +104,22 @@ func _animar(id: String, ator: Personagem, alvo: Vector2, delta: float) -> void:
 	var anim: String = tarefa.animacao
 	if id == "tuta" and anim == "sparring" and alvo.y > frente.z_index:
 		anim = "corda"
-	if id == "bia" and rotinas.treino == "sparring":
+	if id == "tuta":
+		_tuta.visible = false
+	if id == "bia" and rotinas.treino == "sparring" and ator.position == alvo:
 		ator.position = alvo
 		ator.flip_h = true
 		ator.modulate.a = 1
 		return
-	if _ultimas.has(id) and ator.sprite_frames.has_animation("andar") and ator.position != alvo:
+	if _ultimas.has(id) and ator.sprite_frames.has_animation("andar") and _ultimas[id] != alvo:
+		_destinos[id] = alvo
+	if _destinos.has(id):
 		ator.flip_h = alvo.x < ator.position.x
 		ator.repetir("andar")
 		ator.position = ator.position.move_toward(alvo, delta * _velocidade)
 		_ultimas[id] = alvo
+		if ator.position == alvo:
+			_destinos.erase(id)
 		return
 	if _ultimas.has(id) and _ultimas[id] != alvo and rotinas.treino == "":
 		_transicoes[id] = 0.0
@@ -140,33 +147,17 @@ func _animar(id: String, ator: Personagem, alvo: Vector2, delta: float) -> void:
 			foco = rotinas.posicoes.bia
 		ator.flip_h = foco.x < alvo.x
 	if id == "tuta":
-		ator.self_modulate.a = 0 if anim == "sentado" else 1
-		_tuta.visible = anim != "sparring"
+		_tuta.visible = anim == "corda"
 		if anim == "corda":
 			ator.sincronizar("sparring", 0)
 			ator.position.y -= roundf(6 * maxf(0, sin(_tempo * 9)))
 			return
 		if anim == "sentado":
-			ator.sincronizar("sparring", 0.6)
-			return
+			ator.flip_h = false
 	ator.repetir(anim)
 
 
 func _acessorios() -> void:
-	var ator: Personagem = atores.tuta
-	if ator.position.y < frente.z_index:
-		# A tira disponível é de sparring. Apoia o tronco no banco e dobra as pernas.
-		var quadro := ator.sprite_frames.get_frame_texture("sparring", 0)
-		_tuta.draw_set_transform(Vector2.ZERO, 0, Vector2(-1, 1))
-		_tuta.draw_texture_rect_region(quadro, Rect2(-30, -68, 60, 42), Rect2(0, 0, 60, 42))
-		for x in [-6, 5]:
-			var perna := PackedVector2Array([Vector2(x, -29), Vector2(x + 5, -22), Vector2(x + 4, -9)])
-			_tuta.draw_polyline(perna, Color("#211c31"), 9)
-			_tuta.draw_polyline(perna, Color("#d28950"), 5)
-			_tuta.draw_rect(Rect2(x + 1, -13, 7, 8), Color("#efdeb4"))
-			_tuta.draw_rect(Rect2(x, -7, 12, 5), Color("#211c31"))
-			_tuta.draw_rect(Rect2(x + 1, -6, 10, 3), Color("#efe2be"))
-		return
 	var curva := PackedVector2Array()
 	for i in 33:
 		var a := PI * i / 32

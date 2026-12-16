@@ -42,8 +42,8 @@
     "quando": {"de":"18:00","ate":"21:00","marca":"aceitou_cida"},
     "pontos": [
       {"id":"portao","rotulo":"Portão · Mapa","ret":[0,60,120,190],"parada":[122,222],"olhar":"esq","mapa":true},
-      {"id":"saco","rotulo":"Saco vermelho","ret":[228,76,30,82],"parada":[215,206],"olhar":"dir","atividade":"saco"},
-      {"id":"saco_preto","rotulo":"Saco preto","ret":[270,80,28,78],"parada":[258,206],"olhar":"dir","atividade":"saco"},
+      {"id":"saco","rotulo":"Saco vermelho","ret":[228,76,30,82],"parada":[215,195],"olhar":"dir","atividade":"saco"},
+      {"id":"saco_preto","rotulo":"Saco preto","ret":[270,80,28,78],"parada":[258,195],"olhar":"dir","atividade":"saco"},
       {"id":"corda","rotulo":"Banco de cordas","ret":[355,150,95,40],"parada":[392,222],"olhar":"esq","atividade":"corda"},
       {"id":"quadro","rotulo":"Quadro · Plano do dia","ret":[380,70,110,62],"parada":[375,196],"olhar":"dir","plano":true},
       {"id":"ringue","rotulo":"Ringue","ret":[462,100,178,150],"parada":[520,190],"olhar":"dir","atividade":"sparring"}

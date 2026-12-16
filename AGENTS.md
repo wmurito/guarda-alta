@@ -56,27 +56,35 @@ tools\validate.ps1             # Windows
 O script importa o projeto, roda os testes e abre a cena principal por alguns segundos sem
 janela. Tarefa só está pronta com **0 testes falhando e 0 erros de script**.
 
-## Fluxo entre agentes (manual)
+## Fluxo por etapas (Orca)
 
-O Murito distribui as tarefas manualmente. Cada agente segue este fluxo:
+O trabalho segue `docs/PLANO.md`, em etapas grandes. O Claude e o GPT rodam juntos no Orca, cada um na sua
+worktree. **Dentro de uma etapa não se espera o Murito**: ele valida no fim de cada etapa.
 
-1. O quadro fica em `docs/tarefas/BOARD.md`. Cada tarefa tem uma ficha `docs/tarefas/T-XXX.md`.
-2. Trabalhe só na tarefa que o Murito passou. Mude o status para `FAZENDO` no BOARD e na ficha.
-3. Crie a branch `<agente>/T-XXX-resumo` (ex.: `gpt/T-002-entrega-bike`).
-4. Ao terminar: rode a validação, faça commit `T-XXX: descrição`, mude o status para `REVISAR`,
-   preencha o "Registro de execução" da ficha e abra um PR para a `master` com "T-XXX" no título.
-5. **O Claude valida** todo PR de código: roda a validação, revisa contra este arquivo e o GDD e
-   escreve a "Revisão" na ficha. Aprovado → o Murito faz o merge e o status vira `FEITO`.
-   Reprovado → volta para `A FAZER` com os apontamentos.
-6. PRs escritos pelo próprio Claude (lore e diálogos) são revisados pelo Murito.
+1. O quadro fica em `docs/tarefas/BOARD.md`; cada tarefa tem uma ficha `docs/tarefas/T-XXX.md`.
+   O Claude abre as fichas da etapa antes de ela começar.
+2. **GPT:** pega a próxima tarefa `A FAZER` da etapa atual (na ordem do plano), muda para `FAZENDO`, cria a
+   branch `gpt/T-XXX-resumo`, implementa, roda a validação, faz `git fetch` + `git merge origin/master`,
+   commit `T-XXX: descrição`, status `REVISAR`, preenche o "Registro de execução" e abre o PR com "T-XXX" no
+   título. Em seguida já pode começar a próxima tarefa da etapa que não dependa da anterior.
+3. **Claude:** revisa cada PR do GPT (validação, este arquivo, o GDD, critérios de aceite, captura da tela)
+   e escreve a "Revisão" na ficha.
+   - Aprovado → o Claude faz o merge (`gh pr merge --merge`) e marca `FEITO`.
+   - Reprovado → comenta no PR com apontamentos objetivos; o GPT corrige na mesma branch.
+4. **Lore e diálogos:** o Claude escreve e faz o merge do que é dele, desde que siga o enredo aprovado no GDD.
+   Mudança de enredo, de personagem ou de regra de jogo vai para o relatório de fim de etapa e espera o Murito.
+5. **Fim de etapa:** o Claude escreve `docs/etapas/ETAPA-N.md` com o relatório (formato em `docs/PLANO.md`),
+   gera o vídeo da etapa e avisa o Murito. A etapa seguinte só começa com o OK do Murito.
+6. **Arte:** o Claude manda ao Murito, no começo da etapa, um lote único de prompts. As folhas geradas vão para
+   `docs/arte/brutos/` e o GPT as limpa com `tools/arte/limpar_sprites.py`.
 7. Ao fim de cada sessão, atualize `docs/HANDOFF.md`.
-8. Decisões de design que mudam o GDD: proponha na ficha e espere o OK do Murito.
+8. Ninguém faz push direto na `master`; tudo passa por PR, mesmo os do Claude.
 
 ## Papéis
 
 | Agente | Papel | Faz |
 | --- | --- | --- |
-| Claude (Claude Code / claude.ai) | História, lore e validação | Escreve a história, os diálogos e a lore (`docs/lore/`, `data/dialogos/`); valida e revisa os PRs de código; mantém o quadro |
+| Claude (Claude Code no Orca / claude.ai) | História, lore, validação e plano | Escreve a história, os diálogos e a lore (`docs/lore/`, `data/dialogos/`); revisa e faz o merge dos PRs aprovados; mantém o plano, o quadro e os relatórios de etapa |
 | GPT-6 Astra (Codex / ChatGPT) | Desenvolvimento | Implementa todo o código: minigames, cenas, UI, sistemas e ferramentas |
 | Gemini 4 Neon (Antigravity) | Testes de jogo | Joga as entregas no editor, reporta bugs e sugere ajustes de balanceamento |
-| Murito | Dono do produto | Distribui as tarefas, aprova design, faz o merge, joga e dá feedback |
+| Murito | Dono do produto | Aprova o plano e cada etapa no fim, gera a arte em lote, aprova mudanças de enredo e de design |

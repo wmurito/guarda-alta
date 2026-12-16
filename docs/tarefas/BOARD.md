@@ -47,11 +47,11 @@ Vem antes da T-018, porque o calendário passa a levar o jogador a locais.
 
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
-| [T-020](T-020.md) | Locais exploráveis: o Davi anda até onde o jogador clica | gpt | T-015, T-017 | REVISAR |
-| [T-021](T-021.md) | Mapa da Vila Estrela | gpt | T-020 | REVISAR |
-| [T-022](T-022.md) | HUD no estilo Punch Club | gpt | T-020 | REVISAR |
+| [T-020](T-020.md) | Locais exploráveis: o Davi anda até onde o jogador clica | gpt | T-015, T-017 | FEITO |
+| [T-021](T-021.md) | Mapa da Vila Estrela | gpt | T-020 | FEITO |
+| [T-022](T-022.md) | HUD no estilo Punch Club | gpt | T-020 | FEITO |
 | [T-023](T-023.md) | Arte: Davi andando e mapa do bairro | claude + Murito | — | FEITO |
-| [T-024](T-024.md) | Conversas curtas dos personagens nos locais | claude | T-017 | A FAZER |
+| [T-024](T-024.md) | Conversas curtas dos personagens nos locais | claude | T-017 | FEITO |
 
 Ordem sugerida para o GPT: T-020 → T-021 → T-022 → T-018 → T-019.
 
@@ -62,7 +62,22 @@ ferramenta que limpa as folhas geradas por IA (sem marca de recorte, mesma escal
 
 | Tarefa | Título | Papel | Depende de | Status |
 | --- | --- | --- | --- | --- |
-| [T-025](T-025.md) | Ferramenta de limpeza das folhas de sprite | gpt | — | REVISAR |
-| [T-026](T-026.md) | Academia em vista 3/4: chão, ordem de desenho e rotinas | gpt | T-020, T-025 | REVISAR |
+| [T-025](T-025.md) | Ferramenta de limpeza das folhas de sprite | gpt | — | FEITO |
+| [T-026](T-026.md) | Academia em vista 3/4: chão, ordem de desenho e rotinas | gpt | T-020, T-025 | FEITO |
 
 Ordem sugerida para o GPT: T-022 → T-025 → T-026 → T-018 → T-019.
+
+## Etapa 1 — "Academia completa e viva" (plano em `docs/PLANO.md`)
+
+Daqui em diante o trabalho segue as etapas do plano. Dentro de cada etapa, o Claude revisa e faz o merge,
+e o Murito valida no fim.
+
+| Tarefa | Título | Papel | Depende de | Status |
+| --- | --- | --- | --- | --- |
+| [T-024](T-024.md) | Conversas curtas do elenco | claude | T-017 | FEITO |
+| [T-027](T-027.md) | Arte nova limpa e integrada (Davi parado e no saco, elenco andando, Tuta sentado) | gpt | T-025, T-026 | A FAZER |
+| [T-028](T-028.md) | Conversas do elenco, saco que reage e impacto | gpt | T-026, T-024 | A FAZER |
+| [T-029](T-029.md) | Som da academia: efeitos e trilha | gpt | T-027, T-028 | A FAZER |
+
+Ordem para o GPT: T-027 → T-028 → T-029. As tarefas T-018 e T-019 passam para a Etapa 2.
+

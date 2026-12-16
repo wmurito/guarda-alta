@@ -1,7 +1,7 @@
 extends Control
 ## Treino integrado à academia. A animação segue o relógio da regra de acerto.
 
-signal acerto
+signal acerto(nota: String)
 signal finished(score: float)
 
 const Timing := preload("res://scripts/core/timing_golpe.gd")
@@ -86,7 +86,7 @@ func _mostrar_resultado(atraso: bool = false) -> void:
 	_resultado = treino.resultado
 	if _resultado in ["bom", "perfeito"]:
 		_atualizar_sprites()
-		acerto.emit()
+		acerto.emit(_resultado)
 	_aviso = _tempo_resultado
 	if treino.id == "manopla":
 		var grupos := {"perfeito": "acerto_perfeito", "bom": "acerto", "erro": "erro"}

@@ -118,6 +118,13 @@ func _cena(locais: Dictionary, p: Progressao) -> void:
 	var frente := cena.academia.frente
 	checar.call(frente.texture != null and atores.bia.z_index < frente.z_index
 		and atores.davi.z_index > frente.z_index, "ordem real das camadas no ringue")
+	var conversas := []
+	cena.conversa.connect(func(ponto: Dictionary) -> void: conversas.append(ponto.id))
+	for id in ["bia", "tuta", "marcao"]:
+		var ponto := cena.modelo.escolher(atores[id].position - Vector2(0, 30))
+		cena._destino(ponto)
+		cena.atualizar(5)
+		checar.call(not conversas.is_empty() and conversas.back() == id, "clique e conversa com " + id)
 	var ids := []
 	cena.atividade.connect(func(id: String, _nome: String) -> void: ids.append(id))
 	for ponto in cena.modelo.pontos:

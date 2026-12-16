@@ -5,6 +5,11 @@ const Rotinas := preload("res://scripts/core/rotinas.gd")
 const Exploracao := preload("res://scripts/core/exploracao.gd")
 const Personagem := preload("res://scripts/arte/personagem.gd")
 
+const Pendulo := preload("res://scripts/core/pendulo.gd")
+var _sacos: Array[Sprite2D] = []
+var _pendulos: Array[Pendulo] = []
+var _atingido: Sprite2D
+var _piscar := false
 var rotinas: Rotinas
 var atores: Dictionary
 var frente := Sprite2D.new()
@@ -25,6 +30,17 @@ func configurar(p: Progressao, modelo: Exploracao, elenco: Dictionary) -> void:
 	_velocidade = p.balance.locais.velocidade_andar
 	_cfg = p.balance.locais.academia
 	atores = elenco
+	var dados_sacos: Dictionary = modelo.local.sacos
+	for x in dados_sacos.centros:
+		var saco := Sprite2D.new()
+		saco.texture = load("res://assets/cenarios/academia_34/saco_%d.png" % x)
+		saco.centered = false
+		saco.offset.x = dados_sacos.deslocamento
+		saco.position = Vector2(x, dados_sacos.altura_corrente)
+		saco.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		add_child(saco)
+		_sacos.append(saco)
+		_pendulos.append(Pendulo.new(_cfg.pendulo))
 	var dados: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rotinas.json"))
 	var falas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogos/ambiente.json"))
 	rotinas = Rotinas.new(p, dados, falas.academia)
@@ -68,8 +84,15 @@ func treinar(id: String) -> void:
 	atualizar(0, true)
 
 
-func acerto() -> void:
+func acerto(nota: String = "bom") -> void:
 	_impacto = _cfg.tempo_impacto
+	_atingido = null
+	if rotinas.treino == "saco":
+		var indice := int(atores.davi.position.x > _sacos[0].position.x)
+		_atingido = _sacos[indice]
+		_pendulos[indice].golpear(nota)
+		_piscar = _cfg.impacto.ativo and _cfg.impacto.piscar
+	_efeitos.queue_redraw()
 
 
 func atualizar(delta: float, pode_falar: bool) -> void:
@@ -92,9 +115,20 @@ func atualizar(delta: float, pode_falar: bool) -> void:
 					repouso()
 		else:
 			_animar(id, ator, alvo, delta)
+			if ator.animation == &"andar":
+				for ponto in _modelo.pontos:
+					if ponto.id == id:
+						ponto.ret = [ator.position.x - 18, ator.position.y - 70, 36, 71]
 		ator.z_index = Rotinas.ordem(ator.position)
 	_impacto = maxf(0, _impacto - delta)
-	position.x = roundf(_cfg.tremida * sin(_impacto * 90)) if _impacto > _cfg.tempo_impacto * 0.8 else 0
+	for i in _sacos.size():
+		_pendulos[i].avancar(delta)
+		_sacos[i].rotation = _pendulos[i].angulo
+		_sacos[i].modulate = Color(2, 2, 2) if _piscar and _sacos[i] == _atingido else Color.WHITE
+	_piscar = false
+	var efeito: Dictionary = _cfg.impacto
+	var tremer: bool = efeito.ativo and _impacto > _cfg.tempo_impacto * (1 - efeito.fracao_tremida)
+	position.x = roundf(_cfg.tremida * sin(_impacto * efeito.frequencia_tremida)) if tremer else 0
 	_efeitos.queue_redraw()
 	_tuta.queue_redraw()
 
@@ -189,9 +223,13 @@ func _ambiente() -> void:
 		return
 	var fase: float = 1 - _impacto / _cfg.tempo_impacto
 	var pos: Vector2 = atores.davi.position
-	for i in 9:
-		var poeira := Vector2((i - 4) * (2 + 4 * fase), -fase * (9 + i % 4 * 6))
-		_efeitos.draw_rect(Rect2(pos + poeira, Vector2(2, 2)), Color(1, 0.85, 0.55, 1 - fase))
+	if _atingido and _cfg.impacto.ativo:
+		var contato := _atingido.position + Exploracao.vetor(_modelo.local.sacos.contato)
+		var total := int(_cfg.impacto.poeira)
+		for i in total:
+			var rumo := Vector2.LEFT.rotated(PI * (i + 1) / (total + 1))
+			var poeira: Vector2 = contato + rumo * fase * _cfg.impacto.velocidade
+			_efeitos.draw_rect(Rect2(poeira.round(), Vector2(2, 2)), Color(1, 0.85, 0.55, 1 - fase))
 	var texto := "+1 Técnica"
 	var ponto := pos + Vector2(-40, -76 - roundf(fase * 26))
 	_efeitos.draw_string_outline(ThemeDB.fallback_font, ponto, texto, 1, 80, 13, 4, Color("#211c31"))

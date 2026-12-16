@@ -19,6 +19,7 @@ func _init() -> void:
 		_teste_dialogo,
 		_teste_locais,
 		_teste_academia,
+		_teste_interacoes,
 		_teste_mapa,
 		_teste_hud,
 		_teste_padaria,
@@ -218,3 +219,26 @@ func _teste_arte() -> void:
 
 func _teste_cenarios() -> void:
 	preload("res://tests/teste_cenarios.gd").new().executar(_checar)
+
+
+func _teste_interacoes() -> void:
+	var conversas := preload("res://scripts/core/conversas.gd").new()
+	var dados: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogos/conversas.json"))
+	for id: String in dados.conversas:
+		var blocos: Array = dados.conversas[id]
+		var inicial := conversas.escolher(id, blocos, {})
+		_checar(inicial.is_empty() == (id != "vo_zilda"), "acesso inicial de " + id)
+		var marcas := {"viu_c5": true}
+		var primeira := conversas.escolher(id, blocos, marcas)
+		_checar(primeira != conversas.escolher(id, blocos, marcas), "alternância de " + id)
+		marcas.fim_luta_jaguar = true
+		_checar(conversas.escolher(id, blocos, marcas) in blocos.back().cenas, "epílogo de " + id)
+	var anterior := 0.0
+	for nota in ["fraco", "bom", "perfeito"]:
+		var saco := preload("res://scripts/core/pendulo.gd").new(_balance.locais.academia.pendulo)
+		saco.golpear(nota)
+		saco.avancar(0.12)
+		_checar(-saco.angulo > anterior, "intensidade " + nota)
+		anterior = -saco.angulo
+		saco.avancar(5)
+		_checar(absf(saco.angulo) < 0.001, "saco em repouso")

@@ -38,6 +38,7 @@
     "acesso": [420,265],
     "espera_ringue": [444,230], "adversaria": [574,186],
     "escada": [[450,258],[590,258],[590,240],[520,190]],
+    "sacos": {"centros":[241,281],"altura_corrente":17,"deslocamento":-16,"contato":[-10,128]},
     "frente": {"arquivo":"frente_ringue.png","y":198},
     "quando": {"de":"18:00","ate":"21:00","marca":"aceitou_cida"},
     "pontos": [

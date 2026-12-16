@@ -30,12 +30,13 @@ func configurar(p: Progressao, modelo: Exploracao, elenco: Dictionary) -> void:
 	_velocidade = p.balance.locais.velocidade_andar
 	_cfg = p.balance.locais.academia
 	atores = elenco
-	for x in [241, 281]:
+	var dados_sacos: Dictionary = modelo.local.sacos
+	for x in dados_sacos.centros:
 		var saco := Sprite2D.new()
 		saco.texture = load("res://assets/cenarios/academia_34/saco_%d.png" % x)
 		saco.centered = false
-		saco.offset.x = -16
-		saco.position = Vector2(x, 17)
+		saco.offset.x = dados_sacos.deslocamento
+		saco.position = Vector2(x, dados_sacos.altura_corrente)
 		saco.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		add_child(saco)
 		_sacos.append(saco)
@@ -223,7 +224,7 @@ func _ambiente() -> void:
 	var fase: float = 1 - _impacto / _cfg.tempo_impacto
 	var pos: Vector2 = atores.davi.position
 	if _atingido and _cfg.impacto.ativo:
-		var contato := _atingido.position + Vector2(-10, 128)
+		var contato := _atingido.position + Exploracao.vetor(_modelo.local.sacos.contato)
 		var total := int(_cfg.impacto.poeira)
 		for i in total:
 			var rumo := Vector2.LEFT.rotated(PI * (i + 1) / (total + 1))

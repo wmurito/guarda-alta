@@ -28,6 +28,12 @@ func executar(balance: Dictionary, verificar: Callable) -> void:
 
 func _movimento(m: Exploracao, p: Progressao) -> void:
 	var inicio := m.posicao
+	var dentro := Exploracao.vetor(m.local.adversaria)
+	var subida := m.rota_elenco(inicio, dentro)
+	var descida := m.rota_elenco(dentro, inicio)
+	for i in m.local.escada.size():
+		var degrau := Exploracao.vetor(m.local.escada[i])
+		checar.call(subida[i] == degrau and descida[-2 - i] == degrau, "escada do elenco " + str(i))
 	for i in 8:
 		m.posicao = inicio
 		var eixo := Vector2.from_angle(i * PI / 4)

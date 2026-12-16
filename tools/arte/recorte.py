@@ -86,6 +86,14 @@ def reduzir(painel, receita, altura):
             # Sombras finas ligadas às solas não formam uma plataforma.
             faixa = slice(pe - len(rgb) // 12, None)
             mascara[faixa] &= nd.binary_opening(mascara, iterations=2)[faixa]
+        if receita.get("personagem") == "davi":
+            rgb = rgb.copy()
+            cabelo = rgb[:topo + int((pe - topo) * .16)]
+            escuro = cabelo.max(2) < 112
+            tom = cabelo.mean(2)[escuro].astype("uint8")
+            cabelo[escuro] = np.column_stack((tom * .7, tom * .8, tom + 22))
+        if receita.get("luvas_chao"):
+            mascara[:pe - (pe - topo) // 3] = principal[:pe - (pe - topo) // 3]
         poses.append((rgb, mascara, fundo, centro, topo, pe))
     chao = max(p[-1] for p in poses)
     for rgb, mascara, fundo, centro, topo, pe in poses:

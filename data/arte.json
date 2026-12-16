@@ -18,7 +18,9 @@
       "pular_corda": {"arquivo": "pular_corda.png", "quadros": 7, "fps": 20, "loop": false},
       "corda": {"arquivo": "corda.png", "quadros": 6, "fps": 9, "loop": true, "largura": 54, "altura": 80, "escala": 1, "olha": "dir"},
       "sombra": {"arquivo": "sombra.png", "quadros": 6, "fps": 7, "loop": true, "largura": 66, "altura": 70, "escala": 1, "olha": "dir"},
-      "andar_luvas": {"arquivo": "andar_luvas.png", "quadros": 8, "fps": 10, "loop": true, "largura": 46, "altura": 72, "escala": 1, "olha": "dir"}
+      "andar_luvas": {"arquivo": "andar_luvas.png", "quadros": 8, "fps": 10, "loop": true, "largura": 46, "altura": 72, "escala": 1, "olha": "dir"},
+      "parado_34": {"arquivo": "parado_34.png", "quadros": 4, "fps": 4, "loop": true, "largura": 32, "altura": 72, "escala": 1, "olha": "dir"},
+      "saco": {"arquivo": "saco.png", "quadros": 6, "fps": 10, "loop": false, "largura": 52, "altura": 70, "escala": 1, "olha": "dir"}
     }
   },
   "bia": {
@@ -30,7 +32,8 @@
       "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
       "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 14, "loop": false},
       "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false},
-      "sparring": {"arquivo": "sparring.png", "quadros": 6, "fps": 7, "loop": true, "largura": 52, "altura": 64, "escala": 1, "olha": "dir"}
+      "sparring": {"arquivo": "sparring.png", "quadros": 6, "fps": 7, "loop": true, "largura": 52, "altura": 64, "escala": 1, "olha": "dir"},
+      "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true, "largura": 36, "altura": 66, "escala": 1, "olha": "dir"}
     }
   },
   "dona_cida": {
@@ -41,7 +44,8 @@
       "parada": {"arquivo": "parada.png", "quadros": 4, "fps": 4, "loop": true},
       "manopla_segurar": {"arquivo": "manopla_segurar.png", "quadros": 9, "fps": 4, "loop": true},
       "manopla_impacto": {"arquivo": "manopla_impacto.png", "quadros": 7, "fps": 20, "loop": false},
-      "instrucoes": {"arquivo": "instrucoes.png", "quadros": 6, "fps": 5, "loop": true, "largura": 62, "altura": 74, "escala": 1, "olha": "dir"}
+      "instrucoes": {"arquivo": "instrucoes.png", "quadros": 6, "fps": 5, "loop": true, "largura": 62, "altura": 74, "escala": 1, "olha": "dir"},
+      "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true, "largura": 42, "altura": 74, "escala": 1, "olha": "dir"}
     }
   },
   "vo_zilda": {
@@ -73,7 +77,8 @@
       "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
       "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 20, "loop": false},
       "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false},
-      "pneu": {"arquivo": "pneu.png", "quadros": 6, "fps": 6, "loop": true, "largura": 78, "altura": 94, "escala": 1, "olha": "dir"}
+      "pneu": {"arquivo": "pneu.png", "quadros": 6, "fps": 6, "loop": true, "largura": 78, "altura": 94, "escala": 1, "olha": "dir"},
+      "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true, "largura": 70, "altura": 84, "escala": 1, "olha": "dir"}
     }
   },
   "tuta": {
@@ -87,7 +92,9 @@
       "guarda": {"arquivo": "guarda.png", "quadros": 4, "fps": 4, "loop": true},
       "jab": {"arquivo": "jab.png", "quadros": 7, "fps": 20, "loop": false},
       "levar_golpe": {"arquivo": "levar_golpe.png", "quadros": 5, "fps": 20, "loop": false},
-      "sparring": {"arquivo": "sparring.png", "quadros": 6, "fps": 7, "loop": true, "largura": 60, "altura": 64, "escala": 1, "olha": "dir"}
+      "sparring": {"arquivo": "sparring.png", "quadros": 6, "fps": 7, "loop": true, "largura": 60, "altura": 64, "escala": 1, "olha": "dir"},
+      "andar": {"arquivo": "andar.png", "quadros": 8, "fps": 10, "loop": true, "largura": 40, "altura": 64, "escala": 1, "olha": "dir"},
+      "sentado": {"arquivo": "sentado.png", "quadros": 4, "fps": 4, "loop": true, "largura": 62, "altura": 50, "escala": 1, "olha": "esq"}
     }
   },
   "livia": {

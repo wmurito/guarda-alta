@@ -51,6 +51,11 @@ func _atualizar_sprites() -> void:
 	if not _davi:
 		return
 	var fase := 1.0 - _animacao / _tempo_acao if _animacao > 0 else 0.0
+	if treino.id == "saco":
+		var inicio := 3 * (treino.indice % 2)
+		var contato := _animacao > 0 and _resultado in ["bom", "perfeito"]
+		_davi.sincronizar("saco", (inicio + (roundi(2 * (1 - fase)) if contato else 0)) / 5.0)
+		return
 	_davi.sincronizar("corda" if treino.id == "corda" else "sombra", fase)
 	if _cida:
 		_cida.sincronizar("instrucoes", treino.tempo / treino.intervalo)
@@ -80,6 +85,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 func _mostrar_resultado(atraso: bool = false) -> void:
 	_resultado = treino.resultado
 	if _resultado in ["bom", "perfeito"]:
+		_atualizar_sprites()
 		acerto.emit()
 	_aviso = _tempo_resultado
 	if treino.id == "manopla":

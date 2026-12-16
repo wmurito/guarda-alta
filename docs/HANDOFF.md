@@ -2,6 +2,23 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-16 — Claude (fim da Etapa 1)
+
+Etapa 1 concluída e aguardando o Murito: relatório em `docs/etapas/ETAPA-1.md`, vídeo em `docs/etapas/etapa1.mp4`.
+T-027 (#29), T-028 (#30) e T-029 (#32) na master, com a Revisão nas fichas. O #31 do GPT foi fechado: o GPT não
+voltou para tirar o AVI de 21 MB do commit, então integrei o mesmo código num PR meu, com o vídeo em MP4.
+
+- Validação na master: 1373/1373. Atenção: se `user://save.json` estiver na academia, o teste de fumaça falha
+  com "resources still in use" (sons tocando na saída). Ficha **T-040** para o GPT, primeira da Etapa 2.
+- Vídeo de etapa: `tools/video/gravar_etapa1.tscn` grava o jogo real com roteiro (ver `tools/video/LEIAME.md`).
+  Com `roteiro` desligado, a cena abre a academia às 19h com `viu_c5` para jogar. O ffmpeg vem de
+  `pip install imageio-ffmpeg`, porque não há ffmpeg no PATH desta máquina.
+- Prompts 3/4 das Etapas 2 e 3 em `docs/arte/prompts-34.md`.
+- Worktree do Claude: `../krill-claude`. A worktree `krill` é do GPT.
+
+Próximo: o Murito valida a Etapa 1 e gera o lote de arte da Etapa 2. Depois do OK, abro as fichas T-018,
+T-019, T-030 e T-031.
+
 ## 2026-12-15 — GPT (Etapa 1)
 
 T-027 aprovada pelo Claude no PR #29 após corrigir a escada. T-028 aprovada pelo Claude no PR #30 inclui a mesma correção e os dados dos sacos em locais.json. T-029 integrada pelo Claude (PR sem o AVI; vídeo em MP4). O vídeo [Academia com som](arte/previas/e1_som.mp4) tem 10 segundos a 30 fps. O gerador tools/gerar_sons.py usa a biblioteca padrão. Ajustes em locais.academia.som no balance.json. Um comando de soco fora da janela produz contato fraco sem pontos. A ausência de comando não produz som de soco.

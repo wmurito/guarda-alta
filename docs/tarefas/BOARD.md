@@ -80,4 +80,11 @@ e o Murito valida no fim.
 | [T-029](T-029.md) | Som da academia: efeitos e trilha | gpt | T-027, T-028 | FEITO |
 
 Ordem para o GPT: T-027 → T-028 → T-029. As tarefas T-018 e T-019 passam para a Etapa 2.
+Etapa 1 concluída em 16/12/2026; relatório em `docs/etapas/ETAPA-1.md`, aguardando o Murito.
+
+## Etapa 2 — "Arco 1 jogável do começo ao fim" (aguarda o OK do Murito na Etapa 1)
+
+| Tarefa | Título | Papel | Depende de | Status |
+| --- | --- | --- | --- | --- |
+| [T-040](T-040.md) | Liberar os canais de som ao sair do jogo | gpt | T-029 | A FAZER |
 

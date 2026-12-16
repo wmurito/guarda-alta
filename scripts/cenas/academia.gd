@@ -10,6 +10,7 @@ var _sacos: Array[Sprite2D] = []
 var _pendulos: Array[Pendulo] = []
 var _atingido: Sprite2D
 var _piscar := false
+var som := preload("res://scripts/cenas/som_academia.gd").new()
 var rotinas: Rotinas
 var atores: Dictionary
 var frente := Sprite2D.new()
@@ -58,6 +59,8 @@ func configurar(p: Progressao, modelo: Exploracao, elenco: Dictionary) -> void:
 		sombra.show_behind_parent = true
 		ator.add_child(sombra)
 		sombra.draw.connect(_sombra.bind(sombra))
+	add_child(som)
+	som.configurar(_cfg.som, atores)
 	atores.tuta.add_child(_tuta)
 	_tuta.draw.connect(_acessorios)
 	_efeitos.z_index = 370
@@ -76,6 +79,7 @@ func repouso() -> void:
 
 
 func treinar(id: String) -> void:
+	som.treinar(id)
 	rotinas.treino = id
 	rotinas.reservado = ""
 	_impacto = 0
@@ -84,19 +88,35 @@ func treinar(id: String) -> void:
 	atualizar(0, true)
 
 
+func efeito(nome: String) -> void:
+	if nome == "fraco" and rotinas.treino == "saco":
+		_pendulos[_indice_saco()].golpear(nome)
+	som.tocar(nome)
+
+
+func _indice_saco() -> int:
+	return int(atores.davi.position.x > _sacos[0].position.x)
+
+
 func acerto(nota: String = "bom") -> void:
 	_impacto = _cfg.tempo_impacto
 	_atingido = null
 	if rotinas.treino == "saco":
-		var indice := int(atores.davi.position.x > _sacos[0].position.x)
+		var indice := _indice_saco()
 		_atingido = _sacos[indice]
+		som.tocar(nota)
 		_pendulos[indice].golpear(nota)
 		_piscar = _cfg.impacto.ativo and _cfg.impacto.piscar
+	elif rotinas.treino in ["sparring", "manopla"]:
+		som.tocar("luva")
 	_efeitos.queue_redraw()
 
 
 func atualizar(delta: float, pode_falar: bool) -> void:
+	var anterior := sin(_tempo * 9)
 	_tempo += delta
+	if _tuta.visible and anterior > 0 and sin(_tempo * 9) <= 0:
+		som.tocar("corda")
 	rotinas.atualizar(_modelo)
 	rotinas.conversar(delta, pode_falar)
 	for id: String in atores:

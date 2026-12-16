@@ -204,6 +204,7 @@ func _iniciar_atividade(id: String, nome: String = "") -> void:
 		var cena: Variant = MINIGAMES.get(ativ.get("minigame", ""), CenaTreino).new()
 		_local.academia.treinar(id)
 		cena.configurar(GameState.p, id, _local.atores)
+		cena.efeito.connect(_local.academia.efeito)
 		cena.acerto.connect(_local.academia.acerto)
 		cena.finished.connect(_encerrar_treino.bind(id))
 		_treino = cena

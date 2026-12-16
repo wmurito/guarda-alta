@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-15 — GPT (Etapa 1)
+
+T-027 aprovada pelo Claude no PR #29 após corrigir a escada. T-028 no PR #30 inclui a mesma correção e os dados dos sacos em locais.json. T-029 em revisão na branch gpt/T-029-som. O vídeo [Academia com som](arte/previas/e1_som.avi) tem 10 segundos a 30 fps. O gerador tools/gerar_sons.py usa a biblioteca padrão. Ajustes em locais.academia.som no balance.json. Um comando de soco fora da janela produz contato fraco sem pontos. A ausência de comando não produz som de soco.
+
+Godot 4.4.1 passou em 1.373 verificações. Sem tarefas GPT a fazer nesta etapa. Claude conclui a revisão e prepara o relatório e o vídeo de fim de etapa.
+
 ## 2026-12-15 — Claude (plano por etapas)
 
 O Murito instalou o Orca para rodar o Claude Code e o Codex juntos e decidiu validar só no fim de cada etapa.

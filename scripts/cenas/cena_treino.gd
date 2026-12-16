@@ -1,6 +1,7 @@
 extends Control
 ## Treino integrado à academia. A animação segue o relógio da regra de acerto.
 
+signal efeito(nome: String)
 signal acerto(nota: String)
 signal finished(score: float)
 
@@ -53,7 +54,7 @@ func _atualizar_sprites() -> void:
 	var fase := 1.0 - _animacao / _tempo_acao if _animacao > 0 else 0.0
 	if treino.id == "saco":
 		var inicio := 3 * (treino.indice % 2)
-		var contato := _animacao > 0 and _resultado in ["bom", "perfeito"]
+		var contato := _animacao > 0
 		_davi.sincronizar("saco", (inicio + (roundi(2 * (1 - fase)) if contato else 0)) / 5.0)
 		return
 	_davi.sincronizar("corda" if treino.id == "corda" else "sombra", fase)
@@ -87,6 +88,9 @@ func _mostrar_resultado(atraso: bool = false) -> void:
 	if _resultado in ["bom", "perfeito"]:
 		_atualizar_sprites()
 		acerto.emit(_resultado)
+	elif treino.id == "saco" and not atraso:
+		_atualizar_sprites()
+		efeito.emit("fraco")
 	_aviso = _tempo_resultado
 	if treino.id == "manopla":
 		var grupos := {"perfeito": "acerto_perfeito", "bom": "acerto", "erro": "erro"}

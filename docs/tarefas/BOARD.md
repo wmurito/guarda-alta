@@ -76,7 +76,7 @@ e o Murito valida no fim.
 | --- | --- | --- | --- | --- |
 | [T-024](T-024.md) | Conversas curtas do elenco | claude | T-017 | FEITO |
 | [T-027](T-027.md) | Arte nova limpa e integrada (Davi parado e no saco, elenco andando, Tuta sentado) | gpt | T-025, T-026 | FEITO |
-| [T-028](T-028.md) | Conversas do elenco, saco que reage e impacto | gpt | T-026, T-024 | REVISAR |
+| [T-028](T-028.md) | Conversas do elenco, saco que reage e impacto | gpt | T-026, T-024 | FEITO |
 | [T-029](T-029.md) | Som da academia: efeitos e trilha | gpt | T-027, T-028 | REVISAR |
 
 Ordem para o GPT: T-027 → T-028 → T-029. As tarefas T-018 e T-019 passam para a Etapa 2.

@@ -6,7 +6,7 @@ ao vídeo da etapa. Fluxo detalhado em `AGENTS.md` ("Fluxo por etapas") e `docs/
 
 | Etapa | Nome | Resultado que o Murito valida | Status |
 | --- | --- | --- | --- |
-| 1 | Academia completa e viva | A academia em 3/4 como na referência: todo mundo animado, andando, conversando, saco reagindo, som | EM ANDAMENTO |
+| 1 | Academia completa e viva | A academia em 3/4 como na referência: todo mundo animado, andando, conversando, saco reagindo, som | VALIDAR ([relatório](etapas/ETAPA-1.md)) |
 | 2 | Arco 1 jogável do começo ao fim | Do dia 1 às 4h até a luta contra o Jaguar e o epílogo, sem atalhos de depuração | A FAZER |
 | 3 | O bairro inteiro em 3/4 | Padaria, casa, praça, escadaria, oficina e quadra na vista 3/4, vivos | A FAZER |
 | 4 | Acabamento e demo pública | Menu, opções, saves, tutorial, música, balanceamento, build Windows e página de divulgação | A FAZER |
@@ -21,10 +21,10 @@ ao vídeo da etapa. Fluxo detalhado em `AGENTS.md` ("Fluxo por etapas") e `docs/
 | Tarefa | Quem | Entrega |
 | --- | --- | --- |
 | [T-024](tarefas/T-024.md) | Claude | Conversas curtas do elenco (`data/dialogos/conversas.json`) — **feita** |
-| [T-027](tarefas/T-027.md) | GPT | Arte nova limpa e integrada: Davi parado e socando o saco, elenco andando, Tuta sentado |
-| [T-028](tarefas/T-028.md) | GPT | Conversas ao clicar no elenco, saco que reage ao soco, poeira e tremida |
-| [T-029](tarefas/T-029.md) | GPT | Som: efeitos (soco, corda, marreta, passos, sino) e trilha da academia |
-| E1-FIM | Claude | Relatório da etapa + vídeo de 30 s da academia + lista do que o Murito precisa gerar para a Etapa 3 |
+| [T-027](tarefas/T-027.md) | GPT | Arte nova limpa e integrada: Davi parado e socando o saco, elenco andando, Tuta sentado — **feita** |
+| [T-028](tarefas/T-028.md) | GPT | Conversas ao clicar no elenco, saco que reage ao soco, poeira e tremida — **feita** |
+| [T-029](tarefas/T-029.md) | GPT | Som: efeitos (soco, corda, marreta, passos, sino) e trilha da academia — **feita** |
+| E1-FIM | Claude | Relatório da etapa + vídeo de 30 s da academia + lista do que o Murito precisa gerar para a Etapa 3 — **feito** ([ETAPA-1](etapas/ETAPA-1.md)) |
 
 **Pronto quando:** as 4 tarefas estão na `master`, a validação passa, e o vídeo da etapa mostra a academia
 sem nenhum personagem "teleportando" ou parado o tempo todo.
@@ -35,6 +35,7 @@ sem nenhum personagem "teleportando" ou parado o tempo todo.
 
 | Tarefa | Quem | Entrega |
 | --- | --- | --- |
+| [T-040](tarefas/T-040.md) | GPT | Liberar os canais de som ao sair do jogo (achado da revisão da T-029) |
 | T-018 | GPT | Calendário da história (gatilhos por dia, hora, local e marca; eventos obrigatórios pelo mapa) |
 | T-019 | GPT | Luta-tutorial na Noite de Lutas e luta oficial contra o Jaguar |
 | T-030 | Claude | Revisão de texto de todas as cenas jogando de verdade; ajustes de ritmo e falas |
@@ -42,7 +43,7 @@ sem nenhum personagem "teleportando" ou parado o tempo todo.
 | E2-FIM | Claude | Relatório + vídeo do Arco 1 inteiro acelerado + roteiro de teste para o Gemini |
 
 **Arte pedida ao Murito no início da etapa (um lote só):** Jaguar em 3/4 (parado, andando, golpes, levando
-golpe, caindo) e o apresentador. O Claude manda os prompts prontos.
+golpe, caindo) e o apresentador. Prompts prontos em `docs/arte/prompts-34.md`.
 
 ## Etapa 3 — O bairro inteiro em 3/4
 

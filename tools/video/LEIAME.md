@@ -1,8 +1,8 @@
 # Vídeo de etapa
 
 Grava o jogo de verdade com o gravador do Godot (`--write-movie`), seguindo um roteiro em GDScript. O roteiro
-coloca o jogo no ponto certo da história, faz os cliques e aperta as teclas no tempo certo. Ele não salva o
-jogo e ignora o mouse, o teclado e o controle reais durante a gravação.
+coloca o jogo no ponto certo da história, faz os cliques e aperta as teclas no tempo certo. No fim, ele devolve
+o save do jogador como estava e ignora o mouse, o teclado e o controle reais durante a gravação.
 
 ```
 # 1) Gravar (abre uma janela por ~35 s; 1050 quadros a 30 fps)

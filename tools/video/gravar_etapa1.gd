@@ -1,6 +1,6 @@
 extends Node
 ## Roteiro do vídeo da Etapa 1: academia às 19h, elenco andando, conversa com o Marcão e treino no saco.
-## Uso: ver tools/video/LEIAME.md. Não salva o jogo.
+## Uso: ver tools/video/LEIAME.md. Devolve o save do jogador como estava ao sair.
 ## Com `roteiro` desligado (Inspetor), só prepara a academia e deixa o jogador jogar.
 
 @export var roteiro := true
@@ -9,6 +9,7 @@ var _main: Node
 var _t := 0.0
 var _passo := 0
 var _ultimo_tempo := 0.0
+var _save_original: Variant = null
 
 
 func _ready() -> void:
@@ -16,6 +17,9 @@ func _ready() -> void:
 		# A janela ignora o mouse e o teclado reais; só o roteiro joga.
 		get_window().mouse_passthrough = true
 		get_window().unfocusable = true
+		# As conversas salvam o jogo; guarda o save do jogador para devolver no fim.
+		if FileAccess.file_exists(GameState.CAMINHO_SAVE):
+			_save_original = FileAccess.get_file_as_string(GameState.CAMINHO_SAVE)
 	else:
 		set_process(false)
 		set_process_input(false)
@@ -25,6 +29,15 @@ func _ready() -> void:
 	GameState.p.local_atual = "academia"
 	_main = load("res://scenes/main.tscn").instantiate()
 	add_child(_main)
+
+
+func _exit_tree() -> void:
+	if not roteiro:
+		return
+	if _save_original == null:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.CAMINHO_SAVE))
+	else:
+		FileAccess.open(GameState.CAMINHO_SAVE, FileAccess.WRITE).store_string(_save_original)
 
 
 func _input(evento: InputEvent) -> void:

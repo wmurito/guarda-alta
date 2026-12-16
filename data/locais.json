@@ -51,6 +51,7 @@
     "npcs": [
       {"id":"dona_cida","atividade":"manopla","rotulo":"Dona Cida"},
       {"id":"bia","dialogo":"conversa_bia","quando":{"marca":"viu_c5"},"rotulo":"Bia","pensamento":"Ela tá ocupada agora."},
+      {"id":"marcao","dialogo":"conversa_marcao","rotulo":"Marcão","quando":{"marca":"viu_c5","de":"19:00"}},
       {"id":"tuta","dialogo":"conversa_tuta","quando":{"marca":"viu_c5"},"rotulo":"Tuta","pensamento":"Ele tá ocupado agora."}
     ]
   },

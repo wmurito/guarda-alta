@@ -29,11 +29,11 @@ var _presentes: Dictionary = {}
 
 
 func usar_local(cenario: String, atores: Dictionary) -> bool:
-	if cenario != _cenario.cena:
+	if cenario.trim_suffix("_34") != _cenario.cena.trim_suffix("_34"):
 		return false
 	_cenario.hide()
 	_presentes = atores
-	z_index = 4
+	z_index = 500
 	return true
 
 

@@ -15,7 +15,9 @@
     "academia": {
       "chance_figurante": 0.65, "distancia_minima": 35, "distancia_conversa": 43, "tempo_transicao": 0.35,
       "intervalo_fala": [8, 15], "tempo_fala": 2.5, "peso_cida_treino": 5,
-      "ambiente": true, "tempo_impacto": 0.62, "tremida": 2
+      "ambiente": true, "tempo_impacto": 0.62, "tremida": 2,
+      "impacto": {"ativo": true, "piscar": true, "poeira": 3, "velocidade": 26, "frequencia_tremida": 90, "fracao_tremida": 0.2},
+      "pendulo": {"frequencia": 1.45, "amortecimento": 3.2, "impulso": {"fraco": -0.52, "bom": -0.82, "perfeito": -1.24}}
     }
   },
   "dialogo": {"caracteres_por_segundo": 36},

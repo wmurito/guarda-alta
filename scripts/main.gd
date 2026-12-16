@@ -12,6 +12,8 @@ const Local := preload("res://scripts/cenas/local.gd")
 const Mapa := preload("res://scripts/core/mapa.gd")
 const MapaBairro := preload("res://scripts/cenas/mapa_bairro.gd")
 
+var _conversas := preload("res://scripts/core/conversas.gd").new()
+var _blocos: Dictionary
 var _local := Local.new()
 var _rotas: Mapa
 var _mapa: MapaBairro
@@ -35,6 +37,7 @@ func _ready() -> void:
 	_eventos = GameState.carregar_json("res://data/dialogos/eventos_padaria.json").eventos
 	_textos = GameState.carregar_json("res://data/interface_locais.json")
 	_periodo = GameState.p.periodo_atual()
+	_blocos = GameState.carregar_json("res://data/dialogos/conversas.json").conversas
 	add_child(_local)
 	_local.hud.loja = GameState.padaria
 	_local.configurar(GameState.p, GameState.carregar_json("res://data/locais.json"), _textos)
@@ -154,7 +157,8 @@ func _viajar(destino: String, obrigatoria: bool = false) -> bool:
 
 
 func _conversar(ponto: Dictionary) -> void:
-	if not tocar_dialogo(ponto.dialogo):
+	var id := _conversas.escolher(ponto.id, _blocos.get(ponto.id, []), GameState.p.marcas)
+	if not tocar_dialogo(ponto.dialogo if id.is_empty() else id):
 		_local.hud.falar(ponto.get("pensamento", _textos.motivos.ocupado))
 
 

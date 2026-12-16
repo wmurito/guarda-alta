@@ -112,14 +112,24 @@ func _animar(id: String, ator: Personagem, alvo: Vector2, delta: float) -> void:
 		ator.modulate.a = 1
 		return
 	if _ultimas.has(id) and ator.sprite_frames.has_animation("andar") and _ultimas[id] != alvo:
-		_destinos[id] = alvo
+		if not _destinos.has(id):
+			_destinos[id] = _modelo.rota_elenco(ator.position, alvo)
 	if _destinos.has(id):
-		ator.flip_h = alvo.x < ator.position.x
+		var rota: Array[Vector2] = _destinos[id]
+		var distancia := delta * _velocidade
 		ator.repetir("andar")
-		ator.position = ator.position.move_toward(alvo, delta * _velocidade)
-		_ultimas[id] = alvo
-		if ator.position == alvo:
-			_destinos.erase(id)
+		while not rota.is_empty():
+			var passo := rota[0]
+			if passo.x != ator.position.x:
+				ator.flip_h = passo.x < ator.position.x
+			var antes := ator.position
+			ator.position = antes.move_toward(passo, distancia)
+			if ator.position != passo:
+				return
+			distancia = maxf(0, distancia - antes.distance_to(passo))
+			rota.pop_front()
+		_ultimas[id] = ator.position
+		_destinos.erase(id)
 		return
 	if _ultimas.has(id) and _ultimas[id] != alvo and rotinas.treino == "":
 		_transicoes[id] = 0.0

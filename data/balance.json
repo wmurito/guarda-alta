@@ -17,6 +17,11 @@
       "intervalo_fala": [8, 15], "tempo_fala": 2.5, "peso_cida_treino": 5,
       "ambiente": true, "tempo_impacto": 0.62, "tremida": 2,
       "impacto": {"ativo": true, "piscar": true, "poeira": 3, "velocidade": 26, "frequencia_tremida": 90, "fracao_tremida": 0.2},
+      "som": {
+        "barras": {"Musica": -13, "Efeitos": -6, "Ambiente": -20},
+        "fontes": {"ventilador": [350, 38], "rua": [48, 158]},
+        "alcance": 260, "silencio": -60, "rampa_db": 100
+      },
       "pendulo": {"frequencia": 1.45, "amortecimento": 3.2, "impulso": {"fraco": -0.52, "bom": -0.82, "perfeito": -1.24}}
     }
   },

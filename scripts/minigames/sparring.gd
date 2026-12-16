@@ -1,5 +1,6 @@
 extends Control
 
+signal efeito(nome: String)
 signal acerto
 signal finished(score: float)
 
@@ -15,6 +16,7 @@ var luta: Round
 var _davi: Personagem
 var _bia: Personagem
 var _cfg: Dictionary
+var _exausto := false
 var _fim: float
 var _encerrado := false
 
@@ -49,8 +51,16 @@ func _process(delta: float) -> void:
 			set_process_unhandled_input(false)
 			finished.emit(luta.pontuacao())
 		return
+	var recebido := luta.dano_bia
 	var pontos := luta.dano_davi
 	luta.avancar(delta, Input.is_action_pressed("ui_accept"))
+	if luta.terminou():
+		efeito.emit("sino")
+	if luta.exausto and not _exausto:
+		efeito.emit("uff")
+	_exausto = luta.exausto
+	if luta.dano_bia > recebido:
+		efeito.emit("luva")
 	if luta.dano_davi > pontos:
 		acerto.emit()
 	_animar()

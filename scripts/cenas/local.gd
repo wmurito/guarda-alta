@@ -206,6 +206,8 @@ func entrada(evento: InputEvent) -> bool:
 		hud.selecionado = modelo.escolher(evento.position)
 		return false
 	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_LEFT:
+		if academia:
+			academia.som.tocar("clique")
 		if Hud.MAPA.has_point(evento.position):
 			abrir_mapa.emit()
 		elif hud.botao_pular().has_point(evento.position):
@@ -247,6 +249,8 @@ func entrada(evento: InputEvent) -> bool:
 func _selecionar(sentido: int) -> void:
 	hud.balao = ""
 	hud.sobre_pular = false
+	if academia:
+		academia.som.tocar("clique")
 	hud.selecionado = modelo.proximo({} if _mouse else hud.selecionado, sentido)
 	_mouse = false
 

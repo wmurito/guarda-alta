@@ -116,6 +116,21 @@ func _cena(locais: Dictionary, p: Progressao) -> void:
 	cena.configurar(p, locais, _ler("interface_locais"))
 	var atores := cena.atores
 	var frente := cena.academia.frente
+	var som := cena.academia.som
+	for barra in ["Musica", "Ambiente", "Efeitos"]:
+		checar.call(AudioServer.get_bus_index(barra) >= 0, "barramento " + barra)
+	for canal: AudioStreamPlayer in som.get_children():
+		var onda := canal.stream as AudioStreamWAV
+		checar.call(onda != null and onda.get_length() > 0 and
+			(onda.loop_mode == AudioStreamWAV.LOOP_FORWARD) == (canal.bus != &"Efeitos"),
+			"áudio e repetição " + canal.stream.resource_path)
+	var pos: Vector2 = atores.davi.position
+	atores.davi.position = Vector2(48, 158)
+	som._atenuar()
+	var perto: float = som._fontes.rua.volume_db
+	atores.davi.position = pos
+	som._atenuar()
+	checar.call(som._fontes.rua.volume_db < perto, "rua diminui longe da entrada")
 	checar.call(frente.texture != null and atores.bia.z_index < frente.z_index
 		and atores.davi.z_index > frente.z_index, "ordem real das camadas no ringue")
 	var conversas := []

@@ -44,7 +44,8 @@ docs/HANDOFF.md          Estado atual do projeto para o próximo agente
    `signal finished(score: float)` com score de 0.0 a 1.0, e é registrado em `scripts/main.gd`.
 4. Toda regra nova em `scripts/core/` ganha pelo menos um teste em `tests/run_tests.gd`.
 5. Sem dependências externas nem plugins sem aprovação registrada no `docs/HANDOFF.md`.
-   Nada que gere custo (runner maior no CI, LFS, artefatos, serviços pagos): ver `docs/CUSTOS.md`.
+   Nada que gere custo (GitHub Actions, LFS, Codespaces, serviços pagos): ver `docs/CUSTOS.md`.
+   Não existe CI: a validação local é obrigatória e o resultado vai colado no PR.
 6. Arquivos pequenos e focados. Se um script passar de ~300 linhas, divida.
 
 ## Como validar (obrigatório antes de concluir qualquer tarefa)

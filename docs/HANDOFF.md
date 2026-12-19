@@ -2,6 +2,12 @@
 
 Atualize este arquivo ao fim de cada sessão de qualquer agente. Mais recente no topo.
 
+## 2026-12-19 — Claude (sem GitHub Actions)
+
+A pedido do Murito, o GitHub Actions foi removido (`.github/workflows/`) e toda ação passa a ser manual:
+validação local com `./tools/validate.sh` (resultado colado no PR), merge e builds feitos à mão. Regras em
+`docs/CUSTOS.md`. Não criar workflows, LFS, Codespaces ou qualquer serviço pago.
+
 ## 2026-12-16 — Claude (fim da Etapa 1)
 
 Etapa 1 concluída e aguardando o Murito: relatório em `docs/etapas/ETAPA-1.md`, vídeo em `docs/etapas/etapa1.mp4`.

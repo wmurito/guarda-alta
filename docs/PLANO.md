@@ -67,7 +67,7 @@ golpe, caindo) e o apresentador. Prompts prontos em `docs/arte/prompts-34.md`.
 | T-003 | Gemini | Balanceamento jogando 25 dias |
 | T-036 | GPT | Menu inicial, opções (volume, tela cheia, idioma), 3 slots de save, pausa |
 | T-037 | GPT | Tutorial leve dentro da história; textos de ajuda |
-| T-038 | GPT | Build Windows exportada pelo CI; ícone e nome do executável |
+| T-038 | GPT | Script de exportação local da build Windows (Godot na máquina do Murito); ícone e nome do executável |
 | T-039 | Claude | Textos da página da loja/itch.io, descrição, capturas e trailer final |
 | E4-FIM | Claude | Relatório + build da demo |
 

@@ -1,12 +1,31 @@
 name: Validar projeto Godot
 
+# Feito para não gerar custo (ver docs/CUSTOS.md):
+# - roda só em PR para a master e no push da master, não em cada push de branch;
+# - ignora mudanças só de documentação, arte bruta e marketing;
+# - cancela a execução anterior do mesmo PR quando chega um commit novo;
+# - limite de 10 minutos por execução; só runner padrão (ubuntu-latest), nunca runner maior;
+# - não guarda artefatos nem cache.
 on:
-  push:
   pull_request:
+    branches: [master]
+    paths-ignore: ["docs/**", "marketing/**", "**/*.md"]
+  push:
+    branches: [master]
+    paths-ignore: ["docs/**", "marketing/**", "**/*.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: validar-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   validar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # O repositório usa o formato SHA-256 do Git, que o actions/checkout não suporta.
       # Por isso o código é baixado com git clone direto.
